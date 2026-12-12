@@ -1,0 +1,18 @@
+{
+  "name": "입결밴드 - 19개 대학 이동 볼린저 밴드",
+  "short_name": "입결밴드",
+  "description": "19개 주요 대학 2020~2026 정시 3개년 이동 볼린저 밴드 및 평가원 수능 과목별 도수분포 분석",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#8B0029",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

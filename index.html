@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>입결밴드 · 19개 대학 이동 볼린저 밴드 &amp; 수능 도수분포 분석</title>
+  <meta name="description" content="구글 스타일 성적 입력으로 19개 주요 대학 3개년 이동 볼린저 밴드(안전·적정·소신·도전·위험)와 2025 수능 과목별 도수분포 위 내 성적 위치를 즉시 확인하세요." />
+  <meta name="theme-color" content="#8B0029" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="입결밴드" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="입결밴드 · 19개 대학 이동 볼린저 밴드 &amp; 수능 도수분포" />
+  <meta property="og:description" content="성적만 입력하면 19개 주요 대학 정시 볼린저 밴드와 수능 도수분포 위 내 위치를 바로 확인합니다." />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root { --brand: #8B0029; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      background-color: #ffffff;
+      color: #202124;
+    }
+    .google-shadow { box-shadow: 0 1px 6px rgba(32, 33, 36, 0.14); }
+    .google-shadow:focus-within, .google-shadow:hover { box-shadow: 0 2px 10px rgba(32, 33, 36, 0.22); }
+    .brand-bg { background-color: var(--brand); }
+    .brand-text { color: var(--brand); }
+    .tab-active {
+      color: var(--brand);
+      border-bottom: 2px solid var(--brand);
+      font-weight: 600;
+    }
+    .pill-active {
+      background-color: var(--brand) !important;
+      color: #ffffff !important;
+      border-color: var(--brand) !important;
+    }
+    .scroll-thin::-webkit-scrollbar { height: 5px; width: 6px; }
+    .scroll-thin::-webkit-scrollbar-thumb { background: #dadce0; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div id="loadingOverlay" class="fixed inset-0 z-50 bg-white/95 flex flex-col items-center justify-center gap-3 p-6 text-center">
+    <div class="w-10 h-10 rounded-full border-4 border-gray-200 border-t-rose-800 animate-spin"></div>
+    <div id="loadingMsg" class="text-sm font-semibold text-gray-700">19개 대학 입결 · 수능 도수분포 데이터를 불러오는 중...</div>
+    <div id="loadingErr" class="hidden max-w-md text-xs text-red-600 bg-red-50 border border-red-200 rounded-xl p-3"></div>
+  </div>
+
+  <!-- Toast Notification (replaces alert) -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-gray-900 text-white text-xs font-medium shadow-lg"></div>
+
+  <!-- Minimal Google-Style Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-gray-200">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <button id="brandBtn" type="button" class="flex items-center gap-2 text-left focus:outline-none">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full brand-bg text-white font-bold text-sm transition-colors">입</span>
+        <div>
+          <span class="text-lg font-bold tracking-tight text-gray-900">입결밴드</span>
+          <span id="headerUnivBadge" class="ml-1.5 text-xs font-semibold px-2 py-0.5 rounded-full bg-gray-100 brand-text border border-gray-200">19개 대학 통합</span>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <button id="modeStdBtn" type="button" class="px-3 py-1.5 text-xs font-medium rounded-full border border-gray-300 transition pill-active">표준점수</button>
+        <button id="modePctBtn" type="button" class="px-3 py-1.5 text-xs font-medium rounded-full border border-gray-300 text-gray-700 hover:bg-gray-50 transition">백분위</button>
+        <button id="bookmarkBtn" type="button" class="px-3 py-1.5 text-xs font-medium rounded-full border border-gray-300 text-gray-700 hover:bg-gray-50 transition">☆ 관심저장</button>
+        <button id="copySummaryBtn" type="button" class="px-3 py-1.5 text-xs font-medium rounded-full border border-gray-300 text-gray-700 hover:bg-gray-50 transition">결과 복사</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-4 space-y-4">
+
+    <!-- 19-University Quick Selector Strip -->
+    <section class="bg-gray-50/80 rounded-2xl border border-gray-200/80 px-3 py-2.5">
+      <div id="univBar" class="flex items-center gap-1.5 overflow-x-auto scroll-thin pb-0.5"></div>
+    </section>
+
+    <!-- Google-Style Unified Search & Score Input Card -->
+    <section class="bg-white rounded-3xl border border-gray-200 google-shadow p-4 sm:p-5 transition">
+      <div class="space-y-3.5">
+
+        <!-- Cross-University Search Bar -->
+        <div class="relative">
+          <label for="targetSearch" class="block text-xs font-semibold text-gray-500 mb-1.5">
+            19개 대학 · 1,692개 모집단위 · 633개 계층 통합 검색 (예: 서울대 의예과, 연세대 경영, 고려대 컴퓨터, 한양대 반도체)
+          </label>
+          <div class="relative flex items-center">
+            <svg class="w-4 h-4 text-gray-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" />
+            </svg>
+            <input id="targetSearch" type="text" autocomplete="off"
+              placeholder="대학명 또는 학과명을 입력하세요..."
+              class="w-full pl-10 pr-9 py-2.5 text-sm rounded-full border border-gray-300 focus:outline-none focus:border-gray-700 focus:ring-2 focus:ring-gray-100" />
+            <button id="clearSearchBtn" type="button" aria-label="검색어 지우기"
+              class="absolute right-3 text-gray-400 hover:text-gray-600 text-sm font-bold px-1">×</button>
+          </div>
+          <div id="searchDropdown" class="hidden absolute left-0 right-0 mt-1.5 bg-white border border-gray-200 rounded-2xl shadow-lg max-h-72 overflow-y-auto scroll-thin z-40"></div>
+        </div>
+
+        <!-- Score Inputs: Standard Score Mode -->
+        <div id="stdInputGroup" class="grid grid-cols-2 sm:grid-cols-12 gap-2.5 items-end">
+          <div class="sm:col-span-2">
+            <label for="korStd" class="block text-xs font-semibold text-gray-500 mb-1">국어 표점</label>
+            <input id="korStd" type="number" min="41" max="139" step="1" value="129"
+              class="w-full px-3 py-2 text-sm rounded-xl border border-gray-300 text-right font-semibold focus:outline-none focus:border-gray-700" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="mathStd" class="block text-xs font-semibold text-gray-500 mb-1">수학 표점</label>
+            <input id="mathStd" type="number" min="61" max="140" step="1" value="128"
+              class="w-full px-3 py-2 text-sm rounded-xl border border-gray-300 text-right font-semibold focus:outline-none focus:border-gray-700" />
+          </div>
+          <div class="col-span-2 sm:col-span-3">
+            <label for="inq1Subj" class="block text-xs font-semibold text-gray-500 mb-1">탐구1 (과목 · 표점)</label>
+            <div class="flex gap-1.5">
+              <select id="inq1Subj" aria-label="탐구1 과목" class="flex-1 min-w-0 px-2.5 py-2 text-xs rounded-xl border border-gray-300 bg-white focus:outline-none focus:border-gray-700"></select>
+              <input id="inq1Std" type="number" min="20" max="80" step="1" value="68" aria-label="탐구1 표준점수"
+                class="w-20 shrink-0 px-2.5 py-2 text-sm rounded-xl border border-gray-300 text-right font-semibold focus:outline-none focus:border-gray-700" />
+            </div>
+          </div>
+          <div class="col-span-2 sm:col-span-3">
+            <label for="inq2Subj" class="block text-xs font-semibold text-gray-500 mb-1">탐구2 (과목 · 표점)</label>
+            <div class="flex gap-1.5">
+              <select id="inq2Subj" aria-label="탐구2 과목" class="flex-1 min-w-0 px-2.5 py-2 text-xs rounded-xl border border-gray-300 bg-white focus:outline-none focus:border-gray-700"></select>
+              <input id="inq2Std" type="number" min="20" max="80" step="1" value="65" aria-label="탐구2 표준점수"
+                class="w-20 shrink-0 px-2.5 py-2 text-sm rounded-xl border border-gray-300 text-right font-semibold focus:outline-none focus:border-gray-700" />
+            </div>
+          </div>
+          <div class="col-span-2 sm:col-span-2">
+            <button id="analyzeBtn" type="button"
+              class="w-full py-2.5 px-4 rounded-xl brand-bg text-white text-sm font-semibold hover:opacity-95 active:scale-[0.99] transition">
+              분석하기
+            </button>
+          </div>
+        </div>
+
+        <!-- Score Inputs: Percentile Direct Mode -->
+        <div id="pctInputGroup" class="hidden grid grid-cols-2 sm:grid-cols-5 gap-2.5 items-end">
+          <div>
+            <label for="korPct" class="block text-xs font-semibold text-gray-500 mb-1">국어 백분위</label>
+            <input id="korPct" type="number" min="0" max="100" step="0.5" value="94"
+              class="w-full px-3 py-2 text-sm rounded-xl border border-gray-300 text-right font-semibold focus:outline-none focus:border-gray-700" />
+          </div>
+          <div>
+            <label for="mathPct" class="block text-xs font-semibold text-gray-500 mb-1">수학 백분위</label>
+            <input id="mathPct" type="number" min="0" max="100" step="0.5" value="94.5"
+              class="w-full px-3 py-2 text-sm rounded-xl border border-gray-300 text-right font-semibold focus:outline-none focus:border-gray-700" />
+          </div>
+          <div>
+            <label for="inq1Pct" class="block text-xs font-semibold text-gray-500 mb-1">탐구1 백분위</label>
+            <input id="inq1Pct" type="number" min="0" max="100" step="0.5" value="96"
+              class="w-full px-3 py-2 text-sm rounded-xl border border-gray-300 text-right font-semibold focus:outline-none focus:border-gray-700" />
+          </div>
+          <div>
+            <label for="inq2Pct" class="block text-xs font-semibold text-gray-500 mb-1">탐구2 백분위</label>
+            <input id="inq2Pct" type="number" min="0" max="100" step="0.5" value="95"
+              class="w-full px-3 py-2 text-sm rounded-xl border border-gray-300 text-right font-semibold focus:outline-none focus:border-gray-700" />
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <button id="analyzePctBtn" type="button"
+              class="w-full py-2.5 px-4 rounded-xl brand-bg text-white text-sm font-semibold hover:opacity-95 active:scale-[0.99] transition">
+              분석하기
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bookmarks & Quick Tier Chips -->
+      <div id="bookmarkStrip" class="hidden mt-3 pt-2.5 border-t border-gray-100 flex flex-wrap items-center gap-1.5"></div>
+    </section>
+
+    <!-- KPI Summary Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="bg-white rounded-2xl border border-gray-200 p-4">
+        <div class="text-xs font-medium text-gray-500">내 국·수·탐 평균백분위</div>
+        <div id="kpiStudentAvg" class="mt-1 text-2xl font-bold text-gray-900">-</div>
+        <div id="kpiStudentSub" class="mt-0.5 text-xs text-gray-500">-</div>
+      </div>
+      <div class="bg-white rounded-2xl border border-gray-200 p-4">
+        <div class="text-xs font-medium text-gray-500">선택 대상 최신 중심선(MA3)</div>
+        <div id="kpiTargetMa" class="mt-1 text-2xl font-bold text-gray-900">-</div>
+        <div id="kpiTargetMeta" class="mt-0.5 text-xs text-gray-500 truncate">-</div>
+      </div>
+      <div class="bg-white rounded-2xl border border-gray-200 p-4">
+        <div class="text-xs font-medium text-gray-500">적용 표준편차 (σ) · 편차(Z)</div>
+        <div id="kpiTargetSd" class="mt-1 text-2xl font-bold text-gray-900">-</div>
+        <div id="kpiTargetZ" class="mt-0.5 text-xs text-gray-500">-</div>
+      </div>
+      <div class="bg-white rounded-2xl border border-gray-200 p-4 flex flex-col justify-between">
+        <div class="text-xs font-medium text-gray-500">볼린저 밴드 지원 판정</div>
+        <div class="mt-1">
+          <span id="kpiVerdictBadge" class="inline-block px-3 py-1 rounded-full text-sm font-bold">-</span>
+        </div>
+        <div id="kpiVerdictNote" class="mt-1 text-xs text-gray-500">-</div>
+      </div>
+    </section>
+
+    <!-- Chart 1: Selected University 3-Year Rolling Bollinger Band -->
+    <section class="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5">
+      <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+        <div>
+          <h2 id="bbChartTitle" class="text-base sm:text-lg font-bold text-gray-900">3개년 이동평균 볼린저 밴드</h2>
+          <p id="bbChartSubtitle" class="text-xs text-gray-500 mt-0.5">직전 포함 3개년 이동평균(MA3) · ±1σ(적정/소신) · ±1.5σ(안전/도전) · ±2σ(상한/위험)</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-xs text-gray-400">표준편차 기준:</span>
+          <button type="button" data-sd="self" class="sd-btn px-2.5 py-1 text-xs rounded-full border border-gray-300 pill-active transition">자체 3년 이동 σ</button>
+          <button type="button" data-sd="hum" class="sd-btn px-2.5 py-1 text-xs rounded-full border border-gray-300 text-gray-700 hover:bg-gray-50 transition">대조군 문과 σ</button>
+          <button type="button" data-sd="nat" class="sd-btn px-2.5 py-1 text-xs rounded-full border border-gray-300 text-gray-700 hover:bg-gray-50 transition">대조군 이과 σ</button>
+          <button type="button" data-sd="all" class="sd-btn px-2.5 py-1 text-xs rounded-full border border-gray-300 text-gray-700 hover:bg-gray-50 transition">대조군 전체 σ</button>
+        </div>
+      </div>
+
+      <div class="relative h-80 sm:h-96">
+        <canvas id="bollingerChart"></canvas>
+      </div>
+
+      <!-- Latest 5-Zone Strategy Threshold Bar -->
+      <div class="mt-4 grid grid-cols-3 sm:grid-cols-7 gap-2 text-center">
+        <div class="rounded-xl bg-red-50 border border-red-100 p-2">
+          <div class="text-[11px] font-semibold text-red-700">위험 (-2σ)</div>
+          <div id="zM2" class="text-sm font-bold text-red-900 mt-0.5">-</div>
+        </div>
+        <div class="rounded-xl bg-orange-50 border border-orange-100 p-2">
+          <div class="text-[11px] font-semibold text-orange-700">도전 (-1.5σ)</div>
+          <div id="zM15" class="text-sm font-bold text-orange-900 mt-0.5">-</div>
+        </div>
+        <div class="rounded-xl bg-amber-50 border border-amber-100 p-2">
+          <div class="text-[11px] font-semibold text-amber-700">소신 (-1σ)</div>
+          <div id="zM1" class="text-sm font-bold text-amber-900 mt-0.5">-</div>
+        </div>
+        <div class="rounded-xl bg-slate-100 border border-slate-200 p-2">
+          <div class="text-[11px] font-semibold text-slate-700">중심선 (MA3)</div>
+          <div id="zMA" class="text-sm font-bold text-slate-900 mt-0.5">-</div>
+        </div>
+        <div class="rounded-xl bg-blue-50 border border-blue-100 p-2">
+          <div class="text-[11px] font-semibold text-blue-700">적정 (+1σ)</div>
+          <div id="zP1" class="text-sm font-bold text-blue-900 mt-0.5">-</div>
+        </div>
+        <div class="rounded-xl bg-emerald-50 border border-emerald-100 p-2">
+          <div class="text-[11px] font-semibold text-emerald-700">안전 (+1.5σ)</div>
+          <div id="zP15" class="text-sm font-bold text-emerald-900 mt-0.5">-</div>
+        </div>
+        <div class="rounded-xl bg-emerald-50 border border-emerald-100 p-2 col-span-3 sm:col-span-1">
+          <div class="text-[11px] font-semibold text-emerald-700">상한 (+2σ)</div>
+          <div id="zP2" class="text-sm font-bold text-emerald-900 mt-0.5">-</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chart 2: Official KICE 2025 CSAT Subject Frequency Distribution -->
+    <section class="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-3 mb-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-gray-900">2025 수능 과목별 표준점수 도수분포도</h2>
+          <p class="text-xs text-gray-500 mt-0.5">한국교육과정평가원 공식 채점결과 원자료 기준 · 학생 성적 위치 표시</p>
+        </div>
+        <div class="flex items-center gap-4 text-sm">
+          <button type="button" data-dist="kor" class="dist-tab pb-1.5 tab-active">국어</button>
+          <button type="button" data-dist="math" class="dist-tab pb-1.5 text-gray-500 hover:text-gray-800">수학</button>
+          <button type="button" data-dist="inq1" class="dist-tab pb-1.5 text-gray-500 hover:text-gray-800">탐구1</button>
+          <button type="button" data-dist="inq2" class="dist-tab pb-1.5 text-gray-500 hover:text-gray-800">탐구2</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
+        <div class="rounded-xl bg-gray-50 px-3 py-2">
+          <div class="text-[11px] text-gray-500">선택 과목 · 응시인원</div>
+          <div id="distSubjInfo" class="text-sm font-bold text-gray-900 mt-0.5">-</div>
+        </div>
+        <div class="rounded-xl bg-gray-50 px-3 py-2">
+          <div class="text-[11px] text-gray-500">학생 표준점수 · 백분위</div>
+          <div id="distScoreInfo" class="text-sm font-bold brand-text mt-0.5">-</div>
+        </div>
+        <div class="rounded-xl bg-gray-50 px-3 py-2">
+          <div class="text-[11px] text-gray-500">동점자 수 (도수)</div>
+          <div id="distCountInfo" class="text-sm font-bold text-gray-900 mt-0.5">-</div>
+        </div>
+        <div class="rounded-xl bg-gray-50 px-3 py-2">
+          <div class="text-[11px] text-gray-500">상위 누적 인원 (비율)</div>
+          <div id="distCumInfo" class="text-sm font-bold text-gray-900 mt-0.5">-</div>
+        </div>
+      </div>
+
+      <div class="relative h-72">
+        <canvas id="distChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Cross-University 19-Univ Scanner -->
+    <section class="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <div>
+          <h2 class="text-base font-bold text-gray-900">내 성적 기준 19개 대학 지원 가능 학과 스캐너</h2>
+          <p class="text-xs text-gray-500 mt-0.5">행을 클릭하면 상단 볼린저 밴드 차트가 해당 대학·모집단위로 즉시 전환됩니다.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="groupFilter" aria-label="대학군 필터" class="px-2.5 py-1 text-xs rounded-full border border-gray-300 bg-white">
+            <option value="all">전체 19개 대학</option>
+            <option value="current">현재 선택 대학만</option>
+            <option value="SKY">SKY (서울·연세·고려)</option>
+            <option value="서성한">서성한 (서강·성균관·한양)</option>
+            <option value="중경외시">중경외시 (중앙·경희·외대·시립)</option>
+            <option value="건동숙홍이">건동숙홍이 (이화·건국·동국·숙명·홍익)</option>
+            <option value="지거국·인하">지거국·인하 (인하·부산·경북·충북)</option>
+          </select>
+          <select id="broadFilter" aria-label="계열 필터" class="px-2.5 py-1 text-xs rounded-full border border-gray-300 bg-white">
+            <option value="all">전체 계열</option>
+            <option value="문과(인문)">문과(인문)</option>
+            <option value="이과(자연)">이과(자연)</option>
+            <option value="융합(무전공)">융합(무전공)</option>
+            <option value="예체능">예체능</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 mb-3">
+        <button type="button" data-zfilter="all" class="zfilter-btn px-2.5 py-1 text-xs rounded-full border border-gray-300 pill-active">전체 구간</button>
+        <button type="button" data-zfilter="안전" class="zfilter-btn px-2.5 py-1 text-xs rounded-full border border-gray-300 text-gray-700 hover:bg-gray-50">초안전·안전</button>
+        <button type="button" data-zfilter="적정" class="zfilter-btn px-2.5 py-1 text-xs rounded-full border border-gray-300 text-gray-700 hover:bg-gray-50">적정</button>
+        <button type="button" data-zfilter="소신" class="zfilter-btn px-2.5 py-1 text-xs rounded-full border border-gray-300 text-gray-700 hover:bg-gray-50">소신</button>
+        <button type="button" data-zfilter="도전" class="zfilter-btn px-2.5 py-1 text-xs rounded-full border border-gray-300 text-gray-700 hover:bg-gray-50">도전</button>
+        <button type="button" data-zfilter="위험" class="zfilter-btn px-2.5 py-1 text-xs rounded-full border border-gray-300 text-gray-700 hover:bg-gray-50">위험·고위험</button>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left border-collapse">
+          <thead>
+            <tr class="border-b border-gray-200 text-gray-500 bg-gray-50">
+              <th class="py-2 px-2.5 font-semibold">대학</th>
+              <th class="py-2 px-2.5 font-semibold">전형별 모집단위</th>
+              <th class="py-2 px-2 font-semibold hidden sm:table-cell">단과대학</th>
+              <th class="py-2 px-2 font-semibold">계열</th>
+              <th class="py-2 px-2 font-semibold text-right">최신 실제</th>
+              <th class="py-2 px-2 font-semibold text-right">중심(MA3)</th>
+              <th class="py-2 px-2 font-semibold text-right">σ</th>
+              <th class="py-2 px-2.5 font-semibold text-center">판정</th>
+            </tr>
+          </thead>
+          <tbody id="scannerBody" class="divide-y divide-gray-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-gray-100 py-4 text-center text-xs text-gray-400">
+    입결밴드 3단계 · 19개 주요 대학 2020~2026 정시 이동 볼린저 밴드 &amp; 2025 평가원 수능 도수분포 통합 웹서비스
+  </footer>
+
+  <script>
+    let ALL19 = null;
+    let CSAT_DATA = null;
+    let YEARS = [];
+    let UNIV_BY_NAME = {};
+    let INQ_SUBJECTS = [];
+    const globalSearchIndex = [];
+
+
+    const state = {
+      inputMode: "std",
+      sdMode: "self",
+      distTab: "kor",
+      groupFilter: "all",
+      broadFilter: "all",
+      zoneFilter: "all",
+      univ: "고려대",
+      targetType: "dept", // "dept" or "tier"
+      targetKey: "[일반전형] 경영대학",
+      korStd: 129,
+      mathStd: 128,
+      inq1Subj: "생활과 윤리",
+      inq1Std: 68,
+      inq2Subj: "사회·문화",
+      inq2Std: 65,
+      korPct: 94.0,
+      mathPct: 94.5,
+      inq1Pct: 96.0,
+      inq2Pct: 95.0,
+      bookmarks: [], // [{univ, type, key, label}]
+    };
+
+    let bollingerChart = null;
+    let distChart = null;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 2400);
+    }
+
+    function saveState() {
+      try { localStorage.setItem("ipgyeol_band_19univ_v1", JSON.stringify(state)); } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem("ipgyeol_band_19univ_v1");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          Object.assign(state, parsed);
+          if (!Array.isArray(state.bookmarks)) state.bookmarks = [];
+          if (!UNIV_BY_NAME[state.univ]) state.univ = "고려대";
+        }
+      } catch (e) {}
+    }
+
+    function lookupCsat(subj, scoreVal) {
+      const ds = CSAT_DATA[subj];
+      if (!ds || !ds.points.length) return { score: scoreVal, count: 0, cum: 0, pct: 0, topPct: 100, total: 0 };
+      const s = Math.round(Number(scoreVal) || 0);
+      let best = ds.points[0], minDiff = Math.abs(best[0] - s);
+      for (const pt of ds.points) {
+        const d = Math.abs(pt[0] - s);
+        if (d < minDiff) { minDiff = d; best = pt; }
+      }
+      return { score: best[0], count: best[1], cum: best[2], pct: best[3], topPct: best[4], total: ds.total };
+    }
+
+    function lookupScoreByPct(subj, targetPct) {
+      const ds = CSAT_DATA[subj];
+      if (!ds || !ds.points.length) return { score: 100, count: 0, cum: 0, pct: targetPct, topPct: 100 - targetPct, total: 0 };
+      const p = Number(targetPct) || 0;
+      let best = ds.points[0], minDiff = Math.abs(best[3] - p);
+      for (const pt of ds.points) {
+        const d = Math.abs(pt[3] - p);
+        if (d < minDiff) { minDiff = d; best = pt; }
+      }
+      return { score: best[0], count: best[1], cum: best[2], pct: best[3], topPct: best[4], total: ds.total };
+    }
+
+    function computeStudentMetrics() {
+      if (state.inputMode === "std") {
+        const k = lookupCsat("국어", state.korStd);
+        const m = lookupCsat("수학", state.mathStd);
+        const i1 = lookupCsat(state.inq1Subj, state.inq1Std);
+        const i2 = lookupCsat(state.inq2Subj, state.inq2Std);
+        const avgPct = (k.pct + m.pct + (i1.pct + i2.pct) / 2) / 3;
+        return { avgPct: Number(avgPct.toFixed(2)), kor: k, math: m, inq1: i1, inq2: i2 };
+      } else {
+        const kp = Math.max(0, Math.min(100, Number(state.korPct) || 0));
+        const mp = Math.max(0, Math.min(100, Number(state.mathPct) || 0));
+        const i1p = Math.max(0, Math.min(100, Number(state.inq1Pct) || 0));
+        const i2p = Math.max(0, Math.min(100, Number(state.inq2Pct) || 0));
+        const avgPct = (kp + mp + (i1p + i2p) / 2) / 3;
+        return {
+          avgPct: Number(avgPct.toFixed(2)),
+          kor: { ...lookupScoreByPct("국어", kp), pct: kp },
+          math: { ...lookupScoreByPct("수학", mp), pct: mp },
+          inq1: { ...lookupScoreByPct(state.inq1Subj, i1p), pct: i1p },
+          inq2: { ...lookupScoreByPct(state.inq2Subj, i2p), pct: i2p },
+        };
+      }
+    }
+
+    function getTargetObject() {
+      const uObj = UNIV_BY_NAME[state.univ] || ALL19.univs[0];
+      if (state.targetType === "dept") {
+        const found = uObj.d.find(arr => arr[0] === state.targetKey);
+        if (found) {
+          return {
+            uObj, kind: "dept", key: found[0],
+            title: `${uObj.u} ${found[0]}`,
+            shortTitle: found[0],
+            meta: `${uObj.f} · ${found[1]} · ${found[2]} · ${found[3]}`,
+            actual: found[4], ma3: found[5], sd3: found[6],
+          };
+        }
+      } else {
+        const [tier, label] = state.targetKey.split("|");
+        const found = uObj.t.find(arr => arr[0] === tier && arr[1] === label);
+        if (found) {
+          return {
+            uObj, kind: "tier", key: `${found[0]}|${found[1]}`,
+            title: found[1].startsWith(uObj.u) ? found[1] : `${uObj.u} ${found[1]}`,
+            shortTitle: found[1],
+            meta: `${uObj.f} · ${found[0]} 계층 평균`,
+            actual: found[2], ma3: found[3], sd3: found[4],
+          };
+        }
+      }
+      // Fallback to first tier (대학 전체)
+      const ft = uObj.t[0];
+      state.targetType = "tier";
+      state.targetKey = `${ft[0]}|${ft[1]}`;
+      return {
+        uObj, kind: "tier", key: state.targetKey,
+        title: ft[1], shortTitle: ft[1],
+        meta: `${uObj.f} · 전체 평균`,
+        actual: ft[2], ma3: ft[3], sd3: ft[4],
+      };
+    }
+
+    function getActiveSdArray(uObj, selfSd) {
+      if (state.sdMode === "hum") return uObj.ctrl.hum || selfSd;
+      if (state.sdMode === "nat") return uObj.ctrl.nat || selfSd;
+      if (state.sdMode === "all") return uObj.ctrl.all || selfSd;
+      return selfSd;
+    }
+
+    function getLatestIdx(arr) {
+      for (let i = arr.length - 1; i >= 0; i--) {
+        if (arr[i] !== null && arr[i] !== undefined) return i;
+      }
+      return arr.length - 1;
+    }
+
+    function classifyZone(score, ma, sd) {
+      if (ma === null || ma === undefined) return { label: "데이터없음", group: "기타", badgeClass: "bg-gray-100 text-gray-600", z: null };
+      const s = (sd === null || sd === undefined) ? 0 : sd;
+      const diff = score - ma;
+      if (s === 0) {
+        if (diff >= 0.5) return { label: "안전", group: "안전", badgeClass: "bg-emerald-100 text-emerald-800", z: null };
+        if (diff >= 0) return { label: "적정", group: "적정", badgeClass: "bg-blue-100 text-blue-800", z: null };
+        if (diff >= -0.5) return { label: "소신", group: "소신", badgeClass: "bg-amber-100 text-amber-800", z: null };
+        return { label: "도전", group: "도전", badgeClass: "bg-orange-100 text-orange-800", z: null };
+      }
+      const z = diff / s;
+      if (z > 1.5) return { label: "초안전", group: "안전", badgeClass: "bg-emerald-600 text-white", z };
+      if (z > 1.0) return { label: "안전", group: "안전", badgeClass: "bg-emerald-100 text-emerald-800", z };
+      if (z >= 0) return { label: "적정", group: "적정", badgeClass: "bg-blue-100 text-blue-800", z };
+      if (z >= -1.0) return { label: "소신", group: "소신", badgeClass: "bg-amber-100 text-amber-800", z };
+      if (z >= -1.5) return { label: "도전", group: "도전", badgeClass: "bg-orange-100 text-orange-800", z };
+      if (z >= -2.0) return { label: "위험", group: "위험", badgeClass: "bg-red-100 text-red-800", z };
+      return { label: "고위험", group: "위험", badgeClass: "bg-red-600 text-white", z };
+    }
+
+    function renderUnivBar() {
+      const bar = document.getElementById("univBar");
+      bar.innerHTML = ALL19.univs.map(u => {
+        const active = u.u === state.univ;
+        return `<button type="button" data-univ="${u.u}"
+          class="univ-pill shrink-0 px-3 py-1.5 text-xs font-medium rounded-full border transition ${active ? "pill-active" : "bg-white border-gray-200 text-gray-700 hover:bg-gray-100"}">${u.u}</button>`;
+      }).join("");
+    }
+
+    function renderBookmarkStrip() {
+      const strip = document.getElementById("bookmarkStrip");
+      const bmBtn = document.getElementById("bookmarkBtn");
+      const isSaved = state.bookmarks.some(b => b.univ === state.univ && b.type === state.targetType && b.key === state.targetKey);
+      bmBtn.textContent = isSaved ? "★ 저장됨" : "☆ 관심저장";
+      bmBtn.classList.toggle("pill-active", isSaved);
+
+      if (!state.bookmarks.length) {
+        strip.classList.add("hidden");
+        return;
+      }
+      strip.classList.remove("hidden");
+      strip.innerHTML = `<span class="text-xs text-gray-400 mr-1">★ 관심학과:</span>` + state.bookmarks.map((b, idx) => `
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded-full bg-gray-100 text-gray-800">
+          <button type="button" data-bm-idx="${idx}" class="bm-jump hover:underline font-medium">${b.label}</button>
+          <button type="button" data-bm-del="${idx}" class="bm-del text-gray-400 hover:text-red-600 ml-0.5 font-bold" aria-label="삭제">×</button>
+        </span>
+      `).join("");
+    }
+
+    function renderAll() {
+      saveState();
+      const target = getTargetObject();
+      const uObj = target.uObj;
+      document.documentElement.style.setProperty("--brand", uObj.c);
+      document.getElementById("headerUnivBadge").textContent = `${uObj.u} · ${uObj.g}`;
+      renderUnivBar();
+      renderBookmarkStrip();
+
+      const metrics = computeStudentMetrics();
+      const sdArr = getActiveSdArray(uObj, target.sd3);
+      const latIdx = getLatestIdx(target.ma3);
+      const latYr = YEARS[latIdx];
+      const latMa = target.ma3[latIdx];
+      const latSd = sdArr[latIdx] !== null && sdArr[latIdx] !== undefined ? sdArr[latIdx] : 0;
+      const verdict = classifyZone(metrics.avgPct, latMa, latSd);
+
+      document.getElementById("kpiStudentAvg").textContent = metrics.avgPct.toFixed(2);
+      document.getElementById("kpiStudentSub").textContent =
+        `국 ${metrics.kor.pct.toFixed(1)} · 수 ${metrics.math.pct.toFixed(1)} · 탐평균 ${((metrics.inq1.pct + metrics.inq2.pct) / 2).toFixed(1)}`;
+      document.getElementById("kpiTargetMa").textContent = latMa !== null ? latMa.toFixed(2) : "-";
+      document.getElementById("kpiTargetMeta").textContent = `${target.title} (${latYr} 기준)`;
+
+      const sdModeLabel = { self: "자체 3년 이동 σ", hum: `${uObj.u} 문과 σ`, nat: `${uObj.u} 이과 σ`, all: `${uObj.u} 전체 σ` }[state.sdMode];
+      document.getElementById("kpiTargetSd").textContent = `σ = ${latSd.toFixed(2)}`;
+      document.getElementById("kpiTargetZ").textContent =
+        verdict.z !== null ? `${sdModeLabel} · Z = ${verdict.z >= 0 ? "+" : ""}${verdict.z.toFixed(2)}σ` : `${sdModeLabel} · 차이 ${(metrics.avgPct - (latMa || 0)).toFixed(2)}`;
+
+      const vBadge = document.getElementById("kpiVerdictBadge");
+      vBadge.textContent = verdict.label;
+      vBadge.className = `inline-block px-3 py-1 rounded-full text-sm font-bold ${verdict.badgeClass}`;
+      document.getElementById("kpiVerdictNote").textContent =
+        latMa !== null ? `중심선 대비 ${(metrics.avgPct - latMa) >= 0 ? "+" : ""}${(metrics.avgPct - latMa).toFixed(2)}p` : "데이터 부족";
+
+      const fmt = v => (latMa !== null ? v.toFixed(2) : "-");
+      document.getElementById("zM2").textContent = fmt(latMa - 2 * latSd);
+      document.getElementById("zM15").textContent = fmt(latMa - 1.5 * latSd);
+      document.getElementById("zM1").textContent = fmt(latMa - latSd);
+      document.getElementById("zMA").textContent = fmt(latMa);
+      document.getElementById("zP1").textContent = fmt(latMa + latSd);
+      document.getElementById("zP15").textContent = fmt(latMa + 1.5 * latSd);
+      document.getElementById("zP2").textContent = fmt(latMa + 2 * latSd);
+
+      document.getElementById("bbChartTitle").textContent = `${target.title} · 3개년 이동 볼린저 밴드`;
+      document.getElementById("bbChartSubtitle").textContent = `${target.meta} | 적용 기준: ${sdModeLabel}`;
+
+      const calcBand = mult => target.ma3.map((m, i) => {
+        if (m === null || m === undefined) return null;
+        const s = sdArr[i] !== null && sdArr[i] !== undefined ? sdArr[i] : 0;
+        return Number((m + mult * s).toFixed(2));
+      });
+      const p2 = calcBand(2), p15 = calcBand(1.5), p1 = calcBand(1);
+      const m1 = calcBand(-1), m15 = calcBand(-1.5), m2 = calcBand(-2);
+      const studentLine = YEARS.map(() => metrics.avgPct);
+      const studentPoint = YEARS.map((_, i) => (i === latIdx ? metrics.avgPct : null));
+
+      const allVals = [...target.actual, ...p2, ...m2, metrics.avgPct].filter(v => v !== null && v !== undefined && !isNaN(v));
+      const yMin = Math.max(0, Math.floor(Math.min(...allVals) - 1.5));
+      const yMax = Math.min(102, Math.ceil(Math.max(...allVals) + 1.5));
+
+      const ctxBB = document.getElementById("bollingerChart").getContext("2d");
+      if (bollingerChart) bollingerChart.destroy();
+      bollingerChart = new Chart(ctxBB, {
+        type: "line",
+        data: {
+          labels: YEARS.map(String),
+          datasets: [
+            { label: "+2σ 상한", data: p2, borderColor: "rgba(16, 185, 129, 0.35)", borderWidth: 1, borderDash: [3, 3], pointRadius: 0, fill: false, tension: 0.25 },
+            { label: "+1.5σ 안전", data: p15, borderColor: "rgba(16, 185, 129, 0.75)", backgroundColor: "rgba(16, 185, 129, 0.08)", borderWidth: 1.5, pointRadius: 0, fill: "+1", tension: 0.25 },
+            { label: "+1σ 적정", data: p1, borderColor: "rgba(59, 130, 246, 0.8)", backgroundColor: "rgba(59, 130, 246, 0.09)", borderWidth: 1.5, pointRadius: 0, fill: "+1", tension: 0.25 },
+            { label: "중심선(3년 MA)", data: target.ma3, borderColor: "#334155", borderWidth: 2, borderDash: [6, 4], pointRadius: 2.5, pointBackgroundColor: "#334155", fill: false, tension: 0.25 },
+            { label: "-1σ 소신", data: m1, borderColor: "rgba(245, 158, 11, 0.85)", backgroundColor: "rgba(245, 158, 11, 0.09)", borderWidth: 1.5, pointRadius: 0, fill: "-1", tension: 0.25 },
+            { label: "-1.5σ 도전", data: m15, borderColor: "rgba(249, 115, 22, 0.85)", backgroundColor: "rgba(249, 115, 22, 0.09)", borderWidth: 1.5, pointRadius: 0, fill: "-1", tension: 0.25 },
+            { label: "-2σ 위험", data: m2, borderColor: "rgba(239, 68, 68, 0.8)", backgroundColor: "rgba(239, 68, 68, 0.08)", borderWidth: 1.2, borderDash: [3, 3], pointRadius: 0, fill: "-1", tension: 0.25 },
+            { label: "실제 입결(70%컷)", data: target.actual, borderColor: uObj.c, backgroundColor: uObj.c, borderWidth: 3, pointRadius: 4, pointHoverRadius: 6, fill: false, tension: 0.2 },
+            { label: "내 성적 기준선", data: studentLine, borderColor: "#2563EB", borderWidth: 1.8, borderDash: [5, 5], pointRadius: 0, fill: false },
+            { label: "내 성적 위치", data: studentPoint, borderColor: "#1D4ED8", backgroundColor: "#2563EB", pointStyle: "rectRot", pointRadius: 9, pointHoverRadius: 11, showLine: false },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 }, padding: 10 } },
+            tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y !== null ? ctx.parsed.y.toFixed(2) : "-"}` } }
+          },
+          scales: {
+            y: { min: yMin, max: yMax, title: { display: true, text: "백분위 (70%컷)", font: { size: 11 } }, grid: { color: "#f1f5f9" } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+
+      renderDistChart(metrics, uObj.c);
+      renderScanner(metrics);
+    }
+
+    function renderDistChart(metrics, accentColor) {
+      let subjName = "국어", info = metrics.kor;
+      if (state.distTab === "math") { subjName = "수학"; info = metrics.math; }
+      else if (state.distTab === "inq1") { subjName = state.inq1Subj; info = metrics.inq1; }
+      else if (state.distTab === "inq2") { subjName = state.inq2Subj; info = metrics.inq2; }
+
+      const ds = CSAT_DATA[subjName];
+      if (!ds) return;
+
+      document.getElementById("distSubjInfo").textContent = `${subjName} (${ds.total.toLocaleString()}명)`;
+      document.getElementById("distScoreInfo").textContent = `표점 ${info.score} · 백분위 ${info.pct.toFixed(1)}`;
+      document.getElementById("distCountInfo").textContent = `${info.count.toLocaleString()}명`;
+      document.getElementById("distCumInfo").textContent = `${info.cum.toLocaleString()}명 (상위 ${info.topPct.toFixed(2)}%)`;
+
+      const labels = ds.points.map(p => String(p[0]));
+      const counts = ds.points.map(p => p[1]);
+      const studentMarker = ds.points.map(p => (p[0] === info.score ? p[1] : null));
+      const barColors = ds.points.map(p => (p[0] === info.score ? accentColor : "rgba(148, 163, 184, 0.35)"));
+
+      const ctxD = document.getElementById("distChart").getContext("2d");
+      if (distChart) distChart.destroy();
+      distChart = new Chart(ctxD, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [
+            { type: "bar", label: "응시 인원(명)", data: counts, backgroundColor: barColors, borderRadius: 2, barPercentage: 0.95, categoryPercentage: 0.95 },
+            { type: "line", label: "내 성적 위치", data: studentMarker, borderColor: accentColor, backgroundColor: accentColor, pointStyle: "circle", pointRadius: 8, pointHoverRadius: 10, showLine: false }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: items => `${subjName} 표준점수 ${items[0].label}점`,
+                label: ctx => {
+                  const pt = ds.points[ctx.dataIndex];
+                  return pt ? `도수: ${pt[1].toLocaleString()}명 | 누적: ${pt[2].toLocaleString()}명 (상위 ${pt[4]}%, 백분위 ${pt[3]})` : "";
+                }
+              }
+            }
+          },
+          scales: {
+            x: { title: { display: true, text: "표준점수", font: { size: 11 } }, grid: { display: false }, ticks: { maxTicksLimit: 16, font: { size: 10 } } },
+            y: { title: { display: true, text: "응시 인원(명)", font: { size: 11 } }, grid: { color: "#f1f5f9" }, ticks: { font: { size: 10 } } }
+          }
+        }
+      });
+    }
+
+    function renderScanner(metrics) {
+      const tbody = document.getElementById("scannerBody");
+      const items = [];
+      for (const uObj of ALL19.univs) {
+        if (state.groupFilter === "current" && uObj.u !== state.univ) continue;
+        if (state.groupFilter !== "all" && state.groupFilter !== "current" && uObj.g !== state.groupFilter) continue;
+        for (const d of uObj.d) {
+          if (state.broadFilter !== "all" && d[3] !== state.broadFilter) continue;
+          const latIdx = getLatestIdx(d[5]);
+          const act = d[4][latIdx], ma = d[5][latIdx];
+          if (act === null || ma === null) continue;
+          const sdArr = state.sdMode === "self" ? d[6] : getActiveSdArray(uObj, d[6]);
+          const sdVal = sdArr[latIdx] !== null && sdArr[latIdx] !== undefined ? sdArr[latIdx] : 0;
+          const v = classifyZone(metrics.avgPct, ma, sdVal);
+          if (state.zoneFilter !== "all" && v.group !== state.zoneFilter) continue;
+          items.push({ uObj, d, act, ma, sdVal, v, diff: Math.abs(metrics.avgPct - ma) });
+        }
+      }
+      items.sort((a, b) => a.diff - b.diff);
+      const top = items.slice(0, 35);
+
+      if (!top.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-gray-400">선택한 필터 조건에 해당하는 모집단위가 없습니다.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = top.map(({ uObj, d, act, ma, sdVal, v }) => {
+        const isSel = state.univ === uObj.u && state.targetType === "dept" && state.targetKey === d[0];
+        return `
+          <tr data-u="${uObj.u}" data-dept="${d[0].replace(/"/g, "&quot;")}" class="scanner-row cursor-pointer hover:bg-gray-50 transition ${isSel ? "bg-gray-100 font-semibold" : ""}">
+            <td class="py-2 px-2.5 font-semibold" style="color:${uObj.c}">${uObj.u}</td>
+            <td class="py-2 px-2.5 text-gray-900">${d[0]}</td>
+            <td class="py-2 px-2 text-gray-500 hidden sm:table-cell">${d[1]}</td>
+            <td class="py-2 px-2 text-gray-600">${d[3]}</td>
+            <td class="py-2 px-2 text-right font-mono">${act.toFixed(2)}</td>
+            <td class="py-2 px-2 text-right font-mono font-semibold">${ma.toFixed(2)}</td>
+            <td class="py-2 px-2 text-right font-mono text-gray-500">${sdVal.toFixed(2)}</td>
+            <td class="py-2 px-2.5 text-center"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${v.badgeClass}">${v.label}</span></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function buildGlobalSearchIndex() {
+      globalSearchIndex.length = 0;
+      for (const uObj of ALL19.univs) {
+        for (const t of uObj.t) {
+          const lbl = t[1].startsWith(uObj.u) ? t[1] : `${uObj.u} ${t[1]}`;
+          globalSearchIndex.push({ univ: uObj.u, type: "tier", key: `${t[0]}|${t[1]}`, label: lbl, sub: `${uObj.u} · ${t[0]} 평균`, search: `${uObj.u} ${uObj.f} ${t[1]} ${t[0]}`.toLowerCase() });
+        }
+        for (const d of uObj.d) {
+          globalSearchIndex.push({ univ: uObj.u, type: "dept", key: d[0], label: `${uObj.u} ${d[0]}`, sub: `${d[1]} · ${d[3]}`, search: `${uObj.u} ${uObj.f} ${d[0]} ${d[1]} ${d[2]} ${d[3]}`.toLowerCase() });
+        }
+      }
+    }
+
+    function renderDropdown(query) {
+      const dd = document.getElementById("searchDropdown");
+      const tokens = (query || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let matched;
+      if (!tokens.length) {
+        // Show current university's top items first
+        matched = globalSearchIndex.filter(it => it.univ === state.univ).slice(0, 20);
+      } else {
+        matched = globalSearchIndex.filter(it => tokens.every(tok => it.search.includes(tok))).slice(0, 25);
+      }
+      if (!matched.length) {
+        dd.innerHTML = `<div class="px-4 py-3 text-xs text-gray-400">일치하는 대학·모집단위가 없습니다.</div>`;
+      } else {
+        dd.innerHTML = matched.map(it => `
+          <button type="button" data-sel-u="${it.univ}" data-sel-type="${it.type}" data-sel-key="${it.key.replace(/"/g, "&quot;")}" data-sel-label="${it.label.replace(/"/g, "&quot;")}"
+            class="dd-item w-full text-left px-4 py-2 hover:bg-gray-50 flex items-center justify-between gap-2 border-b border-gray-50 last:border-0">
+            <span class="text-sm text-gray-900 font-medium truncate">${it.label}</span>
+            <span class="text-[11px] text-gray-400 shrink-0">${it.sub}</span>
+          </button>
+        `).join("");
+      }
+      dd.classList.remove("hidden");
+    }
+
+    function copyTextFallback(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("분석 요약이 클립보드에 복사되었습니다.")).catch(() => legacyCopy(text));
+      } else {
+        legacyCopy(text);
+      }
+    }
+
+    function legacyCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast("분석 요약이 클립보드에 복사되었습니다."); } catch (e) { showToast("복사에 실패했습니다."); }
+      document.body.removeChild(ta);
+    }
+
+    function init() {
+      loadState();
+      const s1 = document.getElementById("inq1Subj");
+      const s2 = document.getElementById("inq2Subj");
+      const opts = INQ_SUBJECTS.map(n => `<option value="${n}">${n}</option>`).join("");
+      s1.innerHTML = opts;
+      s2.innerHTML = opts;
+
+      document.getElementById("korStd").value = state.korStd;
+      document.getElementById("mathStd").value = state.mathStd;
+      s1.value = INQ_SUBJECTS.includes(state.inq1Subj) ? state.inq1Subj : INQ_SUBJECTS[0];
+      s2.value = INQ_SUBJECTS.includes(state.inq2Subj) ? state.inq2Subj : INQ_SUBJECTS[1];
+      document.getElementById("inq1Std").value = state.inq1Std;
+      document.getElementById("inq2Std").value = state.inq2Std;
+      document.getElementById("korPct").value = state.korPct;
+      document.getElementById("mathPct").value = state.mathPct;
+      document.getElementById("inq1Pct").value = state.inq1Pct;
+      document.getElementById("inq2Pct").value = state.inq2Pct;
+      document.getElementById("targetSearch").value = getTargetObject().title;
+
+      const applyMode = mode => {
+        state.inputMode = mode;
+        document.getElementById("stdInputGroup").classList.toggle("hidden", mode !== "std");
+        document.getElementById("pctInputGroup").classList.toggle("hidden", mode !== "pct");
+        document.getElementById("modeStdBtn").classList.toggle("pill-active", mode === "std");
+        document.getElementById("modePctBtn").classList.toggle("pill-active", mode === "pct");
+        renderAll();
+      };
+      document.getElementById("modeStdBtn").addEventListener("click", () => applyMode("std"));
+      document.getElementById("modePctBtn").addEventListener("click", () => applyMode("pct"));
+      document.getElementById("brandBtn").addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        document.getElementById("targetSearch").focus();
+      });
+
+      // Bookmark toggle
+      document.getElementById("bookmarkBtn").addEventListener("click", () => {
+        const t = getTargetObject();
+        const idx = state.bookmarks.findIndex(b => b.univ === state.univ && b.type === state.targetType && b.key === state.targetKey);
+        if (idx >= 0) {
+          state.bookmarks.splice(idx, 1);
+          showToast("관심학과에서 삭제했습니다.");
+        } else {
+          state.bookmarks.unshift({ univ: state.univ, type: state.targetType, key: state.targetKey, label: t.title });
+          if (state.bookmarks.length > 10) state.bookmarks.pop();
+          showToast("관심학과에 저장했습니다.");
+        }
+        saveState();
+        renderBookmarkStrip();
+      });
+
+      document.getElementById("bookmarkStrip").addEventListener("click", e => {
+        const jBtn = e.target.closest(".bm-jump");
+        if (jBtn) {
+          const b = state.bookmarks[Number(jBtn.dataset.bmIdx)];
+          if (!b) return;
+          state.univ = b.univ;
+          state.targetType = b.type;
+          state.targetKey = b.key;
+          document.getElementById("targetSearch").value = b.label;
+          renderAll();
+          return;
+        }
+        const dBtn = e.target.closest(".bm-del");
+        if (dBtn) {
+          state.bookmarks.splice(Number(dBtn.dataset.bmDel), 1);
+          saveState();
+          renderBookmarkStrip();
+        }
+      });
+
+      // Copy summary
+      document.getElementById("copySummaryBtn").addEventListener("click", () => {
+        const m = computeStudentMetrics();
+        const t = getTargetObject();
+        const sdArr = getActiveSdArray(t.uObj, t.sd3);
+        const li = getLatestIdx(t.ma3);
+        const v = classifyZone(m.avgPct, t.ma3[li], sdArr[li]);
+        const summary = `[입결밴드 분석] ${t.title} | 내 평균백분위: ${m.avgPct.toFixed(2)} (국 ${m.kor.pct.toFixed(1)}, 수 ${m.math.pct.toFixed(1)}, 탐평균 ${((m.inq1.pct + m.inq2.pct)/2).toFixed(1)}) | ${YEARS[li]} 중심선(MA3): ${t.ma3[li].toFixed(2)} (σ=${(sdArr[li]||0).toFixed(2)}) | 판정: ${v.label}`;
+        copyTextFallback(summary);
+      });
+
+      // University Quick Selector Bar
+      document.getElementById("univBar").addEventListener("click", e => {
+        const btn = e.target.closest(".univ-pill");
+        if (!btn) return;
+        const uname = btn.dataset.univ;
+        const uObj = UNIV_BY_NAME[uname];
+        if (!uObj) return;
+        state.univ = uname;
+        state.targetType = "tier";
+        state.targetKey = `${uObj.t[0][0]}|${uObj.t[0][1]}`;
+        document.getElementById("targetSearch").value = uObj.t[0][1];
+        renderAll();
+      });
+
+      const syncAndRender = () => {
+        state.korStd = Number(document.getElementById("korStd").value) || 100;
+        state.mathStd = Number(document.getElementById("mathStd").value) || 100;
+        state.inq1Subj = s1.value;
+        state.inq1Std = Number(document.getElementById("inq1Std").value) || 50;
+        state.inq2Subj = s2.value;
+        state.inq2Std = Number(document.getElementById("inq2Std").value) || 50;
+        state.korPct = Number(document.getElementById("korPct").value) || 0;
+        state.mathPct = Number(document.getElementById("mathPct").value) || 0;
+        state.inq1Pct = Number(document.getElementById("inq1Pct").value) || 0;
+        state.inq2Pct = Number(document.getElementById("inq2Pct").value) || 0;
+        renderAll();
+      };
+      document.getElementById("analyzeBtn").addEventListener("click", syncAndRender);
+      document.getElementById("analyzePctBtn").addEventListener("click", syncAndRender);
+      ["korStd", "mathStd", "inq1Subj", "inq1Std", "inq2Subj", "inq2Std", "korPct", "mathPct", "inq1Pct", "inq2Pct"].forEach(id => {
+        document.getElementById(id).addEventListener("change", syncAndRender);
+      });
+
+      // Global Autocomplete
+      const searchEl = document.getElementById("targetSearch");
+      const ddEl = document.getElementById("searchDropdown");
+      searchEl.addEventListener("focus", () => renderDropdown(searchEl.value));
+      searchEl.addEventListener("input", () => renderDropdown(searchEl.value));
+      document.getElementById("clearSearchBtn").addEventListener("click", () => {
+        searchEl.value = "";
+        renderDropdown("");
+        searchEl.focus();
+      });
+      ddEl.addEventListener("click", e => {
+        const btn = e.target.closest(".dd-item");
+        if (!btn) return;
+        state.univ = btn.dataset.selU;
+        state.targetType = btn.dataset.selType;
+        state.targetKey = btn.dataset.selKey;
+        searchEl.value = btn.dataset.selLabel;
+        ddEl.classList.add("hidden");
+        renderAll();
+      });
+      document.addEventListener("click", e => {
+        if (!e.target.closest("#targetSearch") && !e.target.closest("#searchDropdown") && !e.target.closest("#clearSearchBtn")) {
+          ddEl.classList.add("hidden");
+        }
+      });
+
+      // SD basis toggles
+      document.querySelectorAll(".sd-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.sdMode = btn.dataset.sd;
+          document.querySelectorAll(".sd-btn").forEach(b => b.classList.toggle("pill-active", b === btn));
+          renderAll();
+        });
+      });
+
+      // Dist tabs
+      document.querySelectorAll(".dist-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.distTab = btn.dataset.dist;
+          document.querySelectorAll(".dist-tab").forEach(b => {
+            b.classList.toggle("tab-active", b === btn);
+            b.classList.toggle("text-gray-500", b !== btn);
+          });
+          renderDistChart(computeStudentMetrics(), UNIV_BY_NAME[state.univ].c);
+        });
+      });
+
+      // Scanner filters
+      document.getElementById("groupFilter").addEventListener("change", e => {
+        state.groupFilter = e.target.value;
+        renderScanner(computeStudentMetrics());
+      });
+      document.getElementById("broadFilter").addEventListener("change", e => {
+        state.broadFilter = e.target.value;
+        renderScanner(computeStudentMetrics());
+      });
+      document.querySelectorAll(".zfilter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.zoneFilter = btn.dataset.zfilter;
+          document.querySelectorAll(".zfilter-btn").forEach(b => b.classList.toggle("pill-active", b === btn));
+          renderScanner(computeStudentMetrics());
+        });
+      });
+      document.getElementById("scannerBody").addEventListener("click", e => {
+        const row = e.target.closest(".scanner-row");
+        if (!row) return;
+        state.univ = row.dataset.u;
+        state.targetType = "dept";
+        state.targetKey = row.dataset.dept;
+        searchEl.value = `${state.univ} ${state.targetKey}`;
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      applyMode(state.inputMode);
+    }
+
+    async function bootstrap() {
+      try {
+        const [r1, r2] = await Promise.all([
+          fetch("./data/all19_bollinger_data.json"),
+          fetch("./data/csat_2025_dist.json"),
+        ]);
+        if (!r1.ok || !r2.ok) throw new Error(`HTTP ${r1.status}/${r2.status}`);
+        ALL19 = await r1.json();
+        CSAT_DATA = await r2.json();
+        YEARS = ALL19.years;
+        UNIV_BY_NAME = Object.fromEntries(ALL19.univs.map(u => [u.u, u]));
+        INQ_SUBJECTS = Object.keys(CSAT_DATA).filter(k => k !== "국어" && k !== "수학");
+        buildGlobalSearchIndex();
+        init();
+        document.getElementById("loadingOverlay").classList.add("hidden");
+      } catch (err) {
+        document.getElementById("loadingMsg").textContent = "데이터를 불러오지 못했습니다.";
+        const errEl = document.getElementById("loadingErr");
+        errEl.textContent = "GitHub Pages(HTTPS)에 배포하거나 로컬 폴더에서 'python3 -m http.server 8000' 실행 후 http://localhost:8000 으로 열어주세요. (" + err.message + ")";
+        errEl.classList.remove("hidden");
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", bootstrap);
+  </script>
+</body>
+</html>
