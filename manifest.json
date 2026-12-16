@@ -1,18 +1,31 @@
 {
-  "name": "입결밴드 - 19개 대학 이동 볼린저 밴드",
+  "name": "입결밴드 - 재수아비 19개 대학 이동 볼린저 밴드",
   "short_name": "입결밴드",
-  "description": "19개 주요 대학 2020~2026 정시 3개년 이동 볼린저 밴드 및 평가원 수능 과목별 도수분포 분석",
+  "description": "재수아비 공식 웹·앱 서비스. 19개 주요 대학 2020~2026 정시 3개년 이동 볼린저 밴드, 2025 평가원 수능 도수분포, 가·나·다군 지원 포트폴리오 및 D-Day 알림.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#8B0029",
+  "orientation": "portrait-primary",
+  "background_color": "#111827",
+  "theme_color": "#111827",
+  "lang": "ko",
   "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
     {
       "src": "./icon.svg",
       "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/svg+xml"
     }
   ]
 }
