@@ -4360,6 +4360,20 @@
     {
       "univ_slug": "u035",
       "univ_name": "가톨릭대학교",
+      "dept": "의예과",
+      "gun": "가",
+      "track": "이과(자연)",
+      "byeonpyo_status": "확정",
+      "tamgu_impact": "과탐유리",
+      "border_center": 99.2,
+      "border_upper": 100.0,
+      "border_lower": 97.7,
+      "zone_label": "경계 집중 구간",
+      "note": "통합변표 적용 대상(의·약·간호) 중 과탐 +3% 가산이 적용되어 과탐 선택자가 유리합니다. (예외: 수능 95% + 인·적성면접 5%, 2027 일반전형Ⅲ)"
+    },
+    {
+      "univ_slug": "u035",
+      "univ_name": "가톨릭대학교",
       "dept": "약학과",
       "gun": "가",
       "track": "이과(자연)",
@@ -4370,6 +4384,20 @@
       "border_lower": 95.11,
       "zone_label": "경계 집중 구간",
       "note": "통합변표 적용 대상(의·약·간호) 중 과탐 +3% 가산이 적용되어 과탐 선택자가 유리합니다."
+    },
+    {
+      "univ_slug": "u035",
+      "univ_name": "가톨릭대학교",
+      "dept": "간호학과",
+      "gun": "나",
+      "track": "이과(자연)",
+      "byeonpyo_status": "확정",
+      "tamgu_impact": "과탐유리",
+      "border_center": 89.4,
+      "border_upper": 90.9,
+      "border_lower": 87.9,
+      "zone_label": "경계 집중 구간",
+      "note": "통합변표 적용 대상(의·약·간호)으로 사탐·과탐 통합 산출되며 가톨릭대 표준점수 반영 기준이 적용됩니다."
     },
     {
       "univ_slug": "u035",
