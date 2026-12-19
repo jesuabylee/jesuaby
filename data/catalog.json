@@ -1,0 +1,374 @@
+{
+  "version": "v4.2.1",
+  "updated_at": "2026-12-19",
+  "membership": {
+    "url": "https://www.youtube.com/channel/UCiUl3HtI-BANFACHBU8FNJA/join",
+    "channel_url": "https://www.youtube.com/@Jesuaby",
+    "tiers": [
+      {
+        "level": "1단계",
+        "name": "최초합격 하향안정",
+        "price": "월 1,390원",
+        "benefit": "회원 전용 테마 합본 영상 · 발표 슬라이드 PDF"
+      },
+      {
+        "level": "2단계",
+        "name": "추가합격 적정도전",
+        "price": "월 3,990원",
+        "benefit": "대학별·비교군 심층 분석 보고서(PDF) 다운로드 + 1단계"
+      },
+      {
+        "level": "3단계",
+        "name": "최종합격 소신상향",
+        "price": "월 5,990원",
+        "benefit": "성적 사례 영상·라이브 우선 채택 + 1·2단계"
+      }
+    ]
+  },
+  "reports": [
+    {
+      "slug": "yonsei",
+      "wave": "2027 확정변표",
+      "cluster": "yonsei-korea-skku",
+      "status": "published",
+      "name": "연세대학교 (2027 확정 변표)",
+      "short": "연세대 2027",
+      "color": "#003876",
+      "headline": "2026 종합 92.86 · 2027 확정 변표 백99 68.19(-0.94) · 상경대 유형 이동·가산 폐지 분석 (60개 학과)",
+      "tags": [
+        "2027확정변표",
+        "연고대",
+        "60개학과"
+      ],
+      "web_path": "reports/yonsei/index.html",
+      "member_pdf_label": "연세대 2027 심층 PDF (2단계+ 멤버십)"
+    },
+    {
+      "slug": "khu",
+      "wave": "2027 확정변표",
+      "cluster": "khu-hufs-uos",
+      "status": "published",
+      "name": "경희대학교 (2027 확정 변표)",
+      "short": "경희대 2027",
+      "color": "#9B111E",
+      "headline": "2026 종합 90.22 · 3년 중심선 88.99 · 자연 과탐 과목당 +4점 정액 가산 분석 (69개 학과)",
+      "tags": [
+        "2027확정변표",
+        "경외시",
+        "69개학과"
+      ],
+      "web_path": "reports/khu/index.html",
+      "member_pdf_label": "경희대 2027 심층 PDF (2단계+ 멤버십)"
+    },
+    {
+      "slug": "hufs",
+      "wave": "2027 확정변표",
+      "cluster": "khu-hufs-uos",
+      "status": "published",
+      "name": "한국외국어대학교 (2027 확정 변표)",
+      "short": "한국외대 2027",
+      "color": "#006B6B",
+      "headline": "2026 종합 83.38 · 3년 중심선 81.37 · 독자 급경사 변표(93→92 -1.29점)·무가산 분석 (91개 학과)",
+      "tags": [
+        "2027확정변표",
+        "경외시",
+        "91개학과"
+      ],
+      "web_path": "reports/hufs/index.html",
+      "member_pdf_label": "한국외대 2027 심층 PDF (2단계+ 멤버십)"
+    },
+    {
+      "slug": "ewha",
+      "wave": "2027 확정변표",
+      "cluster": "ewha-major",
+      "status": "published",
+      "name": "이화여자대학교 (2027 확정 변표)",
+      "short": "이화여대 2027",
+      "color": "#00462A",
+      "headline": "2026 종합 91.27 · 3년 중심선 90.93 · 사·과탐 분리 변표(백73 역전선) + 자연 과탐 +6% (22개 단위)",
+      "tags": [
+        "2027확정변표",
+        "분리변표",
+        "22개단위"
+      ],
+      "web_path": "reports/ewha/index.html",
+      "member_pdf_label": "이화여대 2027 심층 PDF (2단계+ 멤버십)"
+    },
+    {
+      "slug": "konkuk",
+      "wave": "2027 확정변표",
+      "cluster": "konkuk-dongguk-hongik",
+      "status": "published",
+      "name": "건국대학교 (2027 확정 변표)",
+      "short": "건국대 2027",
+      "color": "#036B3F",
+      "headline": "2026 종합 89.23 · 3년 중심선 88.08 · 통합변표·수의예 포함 자연 과탐 가산 0% 분석 (48개 학과)",
+      "tags": [
+        "2027확정변표",
+        "건동홍",
+        "48개학과"
+      ],
+      "web_path": "reports/konkuk/index.html",
+      "member_pdf_label": "건국대 2027 심층 PDF (2단계+ 멤버십)"
+    },
+    {
+      "slug": "dongguk",
+      "wave": "2027 확정변표",
+      "cluster": "konkuk-dongguk-hongik",
+      "status": "published",
+      "name": "동국대학교 (2027 확정 변표)",
+      "short": "동국대 2027",
+      "color": "#D35400",
+      "headline": "2026 종합 87.64 · 3년 중심선 87.80 · 공통기준표 A 앵커 · 인문 사탐+3% / 자연 과탐+3% 대칭 적용 (52개 학과)",
+      "tags": [
+        "2027확정변표",
+        "건동홍",
+        "52개학과"
+      ],
+      "web_path": "reports/dongguk/index.html",
+      "member_pdf_label": "동국대 2027 심층 PDF (2단계+ 멤버십)"
+    },
+    {
+      "slug": "ssu",
+      "wave": "2027 확정변표",
+      "cluster": "konkuk-dongguk-hongik",
+      "status": "published",
+      "name": "숭실대학교 (2027 확정 변표)",
+      "short": "숭실대 2027",
+      "color": "#0068B7",
+      "headline": "2026 종합 85.24 · 3년 중심선 84.40 · 자연 과탐+3% · 인문 사탐+3% 백분위 가산 주의 (43개 학과)",
+      "tags": [
+        "2027확정변표",
+        "국숭세단",
+        "43개학과"
+      ],
+      "web_path": "reports/ssu/index.html",
+      "member_pdf_label": "숭실대 2027 심층 PDF (2단계+ 멤버십)"
+    },
+    {
+      "slug": "sejong",
+      "wave": "2027 확정변표",
+      "cluster": "konkuk-dongguk-hongik",
+      "status": "published",
+      "name": "세종대학교 (2027 확정 변표)",
+      "short": "세종대 2027",
+      "color": "#C30E2E",
+      "headline": "2026 종합 84.06 · 3년 중심선 82.83 · 통합변표(그룹A) 전 계열 무가산 안정 구조 (45개 단위)",
+      "tags": [
+        "2027확정변표",
+        "국숭세단",
+        "45개단위"
+      ],
+      "web_path": "reports/sejong/index.html",
+      "member_pdf_label": "세종대 2027 심층 PDF (2단계+ 멤버십)"
+    },
+    {
+      "slug": "sookmyung",
+      "wave": "2027 확정변표",
+      "cluster": "ewha-major",
+      "status": "published",
+      "name": "숙명여자대학교 (2027 확정 변표)",
+      "short": "숙명여대 2027",
+      "color": "#002F87",
+      "headline": "2026 종합 84.11 · 3년 중심선 84.52 · 그룹B 통합표(건국대 동일) · 양계열 +3% (41개 학과)",
+      "tags": [
+        "2027확정변표",
+        "건동숙홍",
+        "41개학과"
+      ],
+      "web_path": "reports/sookmyung/index.html",
+      "member_pdf_label": "숙명여대 2027 심층 PDF (2단계+ 멤버십)"
+    },
+    {
+      "slug": "inha",
+      "wave": "2027 확정변표",
+      "cluster": "inha-ajou",
+      "status": "published",
+      "name": "인하대학교 (2027 확정 변표)",
+      "short": "인하대 2027",
+      "color": "#005BAC",
+      "headline": "2026 종합 84.41 · 3년 중심선 83.37 · 통합표(그룹A) · 양계열 +3% · 자전 무가산 (60개 학과)",
+      "tags": [
+        "2027확정변표",
+        "인아에",
+        "60개학과"
+      ],
+      "web_path": "reports/inha/index.html",
+      "member_pdf_label": "인하대 2027 심층 PDF (2단계+ 멤버십)"
+    },
+    {
+      "slug": "uos",
+      "wave": "W1",
+      "cluster": "khu-hufs-uos",
+      "status": "published",
+      "name": "서울시립대학교",
+      "short": "서울시립대",
+      "color": "#0052A4",
+      "headline": "평균 89.14 · 5년 연속 상승(+2.65p) · 36개 학과 고밀도 항아리 구조",
+      "tags": [
+        "경외시",
+        "반값등록금",
+        "5년연속상승"
+      ],
+      "web_path": "reports/uos/index.html",
+      "member_pdf_label": "서울시립대 12~16p 심층 PDF (2단계+ 멤버십)"
+    },
+    {
+      "slug": "sogang",
+      "wave": "W2",
+      "cluster": "sogang-skku-hanyang",
+      "status": "upcoming",
+      "name": "서강대학교",
+      "short": "서강대",
+      "color": "#B01E23",
+      "headline": "W2 확장 예정 · 볼린저 밴드 조회기에서 7개년 입결 즉시 열람 가능",
+      "tags": [
+        "서성한",
+        "W2예정"
+      ],
+      "web_path": null
+    },
+    {
+      "slug": "skku",
+      "wave": "W2",
+      "cluster": "sogang-skku-hanyang",
+      "status": "upcoming",
+      "name": "성균관대학교",
+      "short": "성균관대",
+      "color": "#00563F",
+      "headline": "W2 확장 예정 · 2027 다군 7개 이동·신설 3열 비교는 즉시 이용 가능",
+      "tags": [
+        "서성한",
+        "다군이동",
+        "W2예정"
+      ],
+      "web_path": null
+    },
+    {
+      "slug": "hanyang",
+      "wave": "W2",
+      "cluster": "sogang-skku-hanyang",
+      "status": "upcoming",
+      "name": "한양대학교",
+      "short": "한양대",
+      "color": "#0E4A84",
+      "headline": "W2 확장 예정 · 한양대 가·나·다 3군 완주 비교는 즉시 이용 가능",
+      "tags": [
+        "서성한",
+        "3군완주",
+        "W2예정"
+      ],
+      "web_path": null
+    },
+    {
+      "slug": "cau",
+      "wave": "W2",
+      "cluster": "sogang-skku-hanyang",
+      "status": "upcoming",
+      "name": "중앙대학교",
+      "short": "중앙대",
+      "color": "#004B8D",
+      "headline": "W2 확장 예정 · 볼린저 밴드 조회기에서 7개년 입결 즉시 열람 가능",
+      "tags": [
+        "중경외시",
+        "W2예정"
+      ],
+      "web_path": null
+    },
+    {
+      "slug": "jigeoguk",
+      "wave": "W4",
+      "cluster": "jigeoguk-top3",
+      "status": "upcoming",
+      "name": "연고대 · 인아에 · 지거국",
+      "short": "W4~W5 확장",
+      "color": "#003876",
+      "headline": "W4~W5 순차 확장 예정 (연고대 2렬 · 인아에 공학 · 지거국 TOP 3)",
+      "tags": [
+        "연고대",
+        "지거국",
+        "W4~W5예정"
+      ],
+      "web_path": null
+    }
+  ],
+  "clusters": [
+    {
+      "id": "khu-hufs-uos",
+      "wave": "W1",
+      "status": "published",
+      "title": "경외시 (경희·외대·시립) 3개교 입결·구조 비교",
+      "subtitle": "파일럿 W1 · 88~92점 교차 격전지 및 7개년 추세 대조",
+      "univ_slugs": [
+        "khu",
+        "hufs",
+        "uos"
+      ],
+      "mode": "bollinger_cluster"
+    },
+    {
+      "id": "type_A",
+      "wave": "W1",
+      "status": "published",
+      "title": "2027 가군 고려대 vs 연세대 vs 성균관대",
+      "subtitle": "동일 군 택일형 · 2027 군 이동 주의 배지 및 소신·도전 기준선",
+      "univ_slugs": [
+        "korea",
+        "yonsei",
+        "skku"
+      ],
+      "mode": "compare_3col"
+    },
+    {
+      "id": "type_B",
+      "wave": "W1",
+      "status": "published",
+      "title": "2027 가군 고려대 × 나군 서울대 × 다군 성균관대",
+      "subtitle": "가·나·다 실전 조합형 · 성균관대 다군 이동·신설 7개 학과 반영",
+      "univ_slugs": [
+        "korea",
+        "snu",
+        "skku"
+      ],
+      "mode": "compare_3col"
+    },
+    {
+      "id": "type_C",
+      "wave": "W1",
+      "status": "published",
+      "title": "2027 한양대 가·나·다 3군 완주 비교",
+      "subtitle": "단일 대학 3군 완주형 · 다군 1,313% 고충원 돌파 전략",
+      "univ_slugs": [
+        "hanyang"
+      ],
+      "mode": "compare_3col"
+    },
+    {
+      "id": "sogang-skku-hanyang",
+      "wave": "W2",
+      "status": "upcoming",
+      "title": "서성한 (서강·성균관·한양) & 중앙대 비교",
+      "subtitle": "W2 확장 예정 · 볼린저 밴드 조회기에서 개별 7개년 추세는 즉시 비교 가능",
+      "univ_slugs": [
+        "sogang",
+        "skku",
+        "hanyang",
+        "cau"
+      ],
+      "mode": "bollinger_cluster"
+    },
+    {
+      "id": "konkuk-dongguk-hongik",
+      "wave": "W3",
+      "status": "upcoming",
+      "title": "건동홍 (건국·동국·홍익) · 국숭세단 비교",
+      "subtitle": "W3 확장 예정 · JSON 추가만으로 자동 활성화",
+      "univ_slugs": [
+        "konkuk",
+        "dongguk",
+        "hongik"
+      ],
+      "mode": "bollinger_cluster"
+    }
+  ]
+}

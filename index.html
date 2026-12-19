@@ -1,1511 +1,1629 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="light" data-env="web">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>입결밴드 · 재수아비 19개 대학 이동 볼린저 밴드 &amp; 수능 도수분포</title>
-  <meta name="description" content="재수아비 공식 웹·앱 서비스. 성적 입력 한 번으로 19개 주요 대학 3개년 이동 볼린저 밴드(안전·적정·소신·도전·위험), 2025 평가원 수능 도수분포, 가·나·다군 지원 포트폴리오 및 D-Day 알림을 확인하세요." />
-  <meta name="theme-color" content="#111827" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="입결밴드" />
-  <link rel="canonical" href="https://www.jesuaby.com/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://www.jesuaby.com/" />
-  <meta property="og:site_name" content="재수아비 입결밴드" />
-  <meta property="og:title" content="입결밴드 · 재수아비 19개 대학 이동 볼린저 밴드 &amp; 수능 도수분포" />
-  <meta property="og:description" content="모든 대학은 다 좋은 대학입니다. 19개 주요 대학 정시 볼린저 밴드와 평가원 수능 도수분포 위 내 성적 위치를 바로 확인하세요." />
-  <meta property="og:image" content="https://www.jesuaby.com/assets/og-image.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="입결밴드 · 재수아비 19개 대학 이동 볼린저 밴드" />
-  <meta name="twitter:description" content="19개 주요 대학 정시 3개년 이동 볼린저 밴드 &amp; 2025 수능 도수분포 정밀 진단" />
-  <meta name="twitter:image" content="https://www.jesuaby.com/assets/og-image.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
-  <link rel="manifest" href="./manifest.json" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="./vendor/chart.umd.min.js"></script>
-  <script src="./js/native-bridge.js"></script>
-  <style>
-    :root {
-      --brand: #111827;
-      --jesuaby-black: #111827;
-      --jesuaby-gold: #FFC600;
-      --jesuaby-deep-gold: #D9A400;
-      --jesuaby-tint: #FFFBEB;
-    }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-      background-color: #F8F9FA;
-      color: #1F2937;
-      padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
-    }
-    @media (min-width: 640px) {
-      body { padding-bottom: 0; }
-    }
-    .safe-top { padding-top: env(safe-area-inset-top, 0px); }
-    .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
-    .google-shadow { box-shadow: 0 2px 10px rgba(17, 24, 39, 0.08); }
-    .google-shadow:focus-within, .google-shadow:hover { box-shadow: 0 4px 16px rgba(17, 24, 39, 0.14); }
-    .brand-bg { background-color: var(--brand); }
-    .brand-text { color: var(--brand); }
-    .jesuaby-gold-bar { background: linear-gradient(90deg, #FFC600 0%, #D9A400 100%); }
-    .tab-active {
-      color: var(--brand);
-      border-bottom: 2px solid var(--brand);
-      font-weight: 700;
-    }
-    .pill-active {
-      background-color: var(--brand) !important;
-      color: #ffffff !important;
-      border-color: var(--brand) !important;
-    }
-    .scroll-thin::-webkit-scrollbar { height: 5px; width: 6px; }
-    .scroll-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>재수아비 JESUABY — 전국 대학 입결 볼린저 밴드 · 맞춤 리포트</title>
+<meta name="description" content="전국 203개 대학 4,111개 학과 7개년 입결 볼린저 밴드, 대학별 간략 보고서, 2027 3열 비교 및 내 성적 맞춤 리포트 — 재수아비 공식 웹서비스">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/scarecrow_j.png">
+<style>
+  :root {
+    --gold: #FFC600;
+    --gold-deep: #D9A400;
+    --gold-soft: #FFFBEB;
+    --bg: #FFFFFF;
+    --bg-sub: #F8FAFC;
+    --card: #FFFFFF;
+    --text: #111827;
+    --text-sub: #475569;
+    --text-muted: #64748B;
+    --border: #E2E8F0;
+    --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    --safe: #059669;
+    --fit: #0284C7;
+    --bold: #D97706;
+    --reach: #EA580C;
+    --risk: #DC2626;
+    --radius: 16px;
+  }
+  [data-theme="dark"] {
+    --bg: #0F172A;
+    --bg-sub: #1E293B;
+    --card: #162033;
+    --text: #F8FAFC;
+    --text-sub: #CBD5E1;
+    --text-muted: #94A3B8;
+    --border: #2D3B50;
+    --gold-soft: rgba(255, 198, 0, 0.12);
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    word-break: keep-all;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  button { font-family: inherit; cursor: pointer; }
+
+  /* Top Gold Accent Bar (Option A) */
+  .top-gold-bar {
+    height: 4px;
+    background: linear-gradient(90deg, #FFC600 0%, #FFE066 50%, #D9A400 100%);
+    width: 100%;
+    position: sticky; top: 0; z-index: 60;
+  }
+
+  /* Header */
+  .site-header {
+    position: sticky; top: 4px; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    max-width: 1180px; margin: 0 auto;
+    padding: 10px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand-mini {
+    display: flex; align-items: center; gap: 8px;
+    text-decoration: none; font-weight: 800; font-size: 16px;
+  }
+  .brand-mini img { width: 28px; height: 28px; object-fit: contain; }
+  .nav-pills {
+    display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
+  }
+  .nav-btn {
+    border: 1px solid transparent; background: transparent; color: var(--text-sub);
+    padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    transition: all .15s;
+  }
+  .nav-btn:hover { background: var(--bg-sub); color: var(--text); }
+  .nav-btn.active {
+    background: var(--gold); color: #111827; border-color: var(--gold-deep);
+  }
+  .header-actions {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  }
+  .chip-btn {
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 5px;
+    transition: all .15s;
+  }
+  .chip-btn:hover { border-color: var(--gold-deep); }
+  .chip-btn.score-active {
+    background: var(--gold-soft); border-color: var(--gold-deep); color: var(--text);
+  }
+  .btn-member-top {
+    background: #111827; color: #FFC600; border: 1px solid #FFC600;
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 800;
+    text-decoration: none;
+  }
+  [data-theme="dark"] .btn-member-top { background: #FFC600; color: #111827; }
+
+  /* Apple 3.1.1: Hide all web-only membership/external paid links in App mode */
+  [data-env="app"] .web-only-cta { display: none !important; }
+  .app-only-ui { display: none; }
+  [data-env="app"] .app-only-ui { display: flex; }
+
+  /* Container */
+  .container {
+    max-width: 1140px; margin: 0 auto; padding: 24px 16px 88px;
+  }
+  .view-section { display: none; }
+  .view-section.active { display: block; animation: fadeIn .18s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Option A Hero (Google-style Minimal White-Gold) */
+  .hero-a {
+    text-align: center;
+    padding: 36px 12px 24px;
+    max-width: 780px; margin: 0 auto;
+  }
+  .hero-handle {
+    display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .08em;
+    color: var(--gold-deep); background: var(--gold-soft);
+    border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent);
+    padding: 3px 10px; border-radius: 999px; margin-bottom: 14px;
+  }
+  .hero-brand-row {
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    margin-bottom: 10px;
+  }
+  .hero-profile {
+    width: 62px; height: 62px; border-radius: 50%; object-fit: cover;
+    border: 2.5px solid #111827; background: #FFC600;
+  }
+  .hero-wordmark {
+    font-size: clamp(32px, 5vw, 44px); font-weight: 900; letter-spacing: -0.03em;
+    margin: 0; line-height: 1;
+  }
+  .hero-scarecrow {
+    width: 52px; height: 58px; object-fit: contain;
+  }
+  .hero-slogan {
+    font-size: 14px; color: var(--text-sub); margin: 6px 0 22px; font-weight: 600;
+  }
+
+  /* Google-style Search Box */
+  .search-wrap {
+    position: relative; max-width: 640px; margin: 0 auto 14px;
+  }
+  .search-box {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--card); border: 2px solid var(--border);
+    border-radius: 999px; padding: 8px 14px 8px 20px;
+    box-shadow: var(--shadow); transition: border-color .15s, box-shadow .15s;
+  }
+  .search-box:focus-within {
+    border-color: var(--gold-deep);
+    box-shadow: 0 6px 24px rgba(217, 164, 0, 0.18);
+  }
+  .search-box input {
+    flex: 1; border: none; outline: none; background: transparent;
+    color: var(--text); font-size: 15px; font-weight: 500; min-width: 0;
+  }
+  .search-go {
+    background: var(--gold); color: #111827; border: none;
+    padding: 8px 16px; border-radius: 999px; font-weight: 800; font-size: 13px;
+  }
+  .autocomplete-list {
+    position: absolute; left: 0; right: 0; top: calc(100% + 6px);
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; box-shadow: 0 14px 36px rgba(15,23,42,.15);
+    z-index: 40; max-height: 320px; overflow-y: auto; text-align: left;
+    display: none;
+  }
+  .autocomplete-list.open { display: block; }
+  .ac-item {
+    padding: 10px 16px; display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border); cursor: pointer; font-size: 13.5px;
+  }
+  .ac-item:last-child { border-bottom: none; }
+  .ac-item:hover { background: var(--gold-soft); }
+  .ac-badge {
+    font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+    background: var(--bg-sub); color: var(--text-sub);
+  }
+
+  .quick-chips {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 7px;
+    margin-bottom: 18px;
+  }
+  .q-chip {
+    border: 1px solid var(--border); background: var(--bg-sub); color: var(--text-sub);
+    padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    transition: all .15s;
+  }
+  .q-chip:hover { border-color: var(--gold-deep); background: var(--gold-soft); color: var(--text); }
+  .q-chip.gold { background: var(--gold-soft); border-color: var(--gold-deep); color: var(--text); }
+
+  .univ-strip-wrap {
+    margin: 14px auto 8px; max-width: 580px; opacity: 0.9;
+  }
+  .univ-strip-wrap img { width: 100%; height: auto; display: block; border-radius: 10px; }
+
+  /* Cards & Grids */
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+  }
+  .card-clickable { cursor: pointer; transition: transform .15s, border-color .15s; }
+  .card-clickable:hover { transform: translateY(-2px); border-color: var(--gold-deep); }
+  .card-tag {
+    display: inline-block; font-size: 11px; font-weight: 800;
+    padding: 2px 8px; border-radius: 6px; margin-bottom: 8px;
+    background: var(--gold-soft); color: var(--gold-deep);
+  }
+  .card h3 { margin: 0 0 6px; font-size: 16px; font-weight: 800; }
+  .card p { margin: 0; font-size: 13px; color: var(--text-sub); }
+
+  /* Section Titles */
+  .sec-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap; margin-bottom: 16px;
+  }
+  .sec-head h2 { margin: 0; font-size: 21px; font-weight: 900; letter-spacing: -0.02em; }
+  .sec-head .sub { font-size: 13px; color: var(--text-sub); margin-top: 3px; }
+
+  /* Filter Bars */
+  .filter-row {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px;
+  }
+  .input-ctrl, .select-ctrl {
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 600;
+  }
+  .pill-tab {
+    border: 1px solid var(--border); background: var(--bg-sub); color: var(--text-sub);
+    padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+  }
+  .pill-tab.active { background: #111827; color: #FFC600; border-color: #111827; }
+  [data-theme="dark"] .pill-tab.active { background: #FFC600; color: #111827; }
+
+  /* Badges */
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; white-space: nowrap;
+  }
+  .b-safe { background: rgba(5,150,105,.14); color: #047857; }
+  .b-fit { background: rgba(2,132,199,.14); color: #0369A1; }
+  .b-bold { background: rgba(217,119,6,.16); color: #B45309; }
+  .b-reach { background: rgba(234,88,12,.16); color: #C2410C; }
+  .b-risk { background: rgba(220,38,38,.15); color: #B91C1C; }
+  .b-muted { background: var(--bg-sub); color: var(--text-muted); }
+  .b-satam { background: rgba(124,58,237,.14); color: #6D28D9; }
+  .b-gwatam { background: rgba(14,116,144,.14); color: #0E7490; }
+  .b-neutral { background: var(--bg-sub); color: var(--text-sub); }
+  .b-border-hit { background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B; }
+  .b-carry-up { background: #FEE2E2; color: #B91C1C; border: 1px solid #FCA5A5; }
+  .b-carry-down { background: #DBEAFE; color: #1D4ED8; border: 1px solid #93C5FD; }
+  tr.row-border-hit td { background: rgba(255, 198, 0, 0.14) !important; }
+  [data-theme="dark"] .b-satam { color: #C4B5FD; }
+  [data-theme="dark"] .b-gwatam { color: #67E8F9; }
+  [data-theme="dark"] .b-border-hit { background: rgba(245,158,11,.2); color: #FCD34D; }
+  [data-theme="dark"] .b-carry-up { background: rgba(220,38,38,.2); color: #FCA5A5; }
+  [data-theme="dark"] .b-carry-down { background: rgba(37,99,235,.2); color: #93C5FD; }
+  .b-warn { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; }
+  [data-theme="dark"] .b-safe { color: #34D399; }
+  [data-theme="dark"] .b-fit { color: #38BDF8; }
+  [data-theme="dark"] .b-bold { color: #FBBF24; }
+  [data-theme="dark"] .b-reach { color: #FB923C; }
+  [data-theme="dark"] .b-risk { color: #F87171; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: var(--bg-sub); font-weight: 800; color: var(--text-sub); font-size: 12px; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  tr.row-click { cursor: pointer; }
+  tr.row-click:hover td { background: var(--gold-soft); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+
+  /* SVG Chart Box */
+  .chart-box {
+    background: var(--bg-sub); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px; margin: 14px 0;
+  }
+  .chart-box svg { width: 100%; height: auto; display: block; }
+
+  /* Personalization Disclaimer Box (Strong) */
+  .disclaimer-strong {
+    background: #FEF2F2; border: 1.5px solid #FCA5A5; color: #7F1D1D;
+    border-radius: 12px; padding: 14px 16px; font-size: 12.5px; line-height: 1.6;
+    margin: 14px 0;
+  }
+  [data-theme="dark"] .disclaimer-strong {
+    background: rgba(220,38,38,0.12); border-color: rgba(248,113,113,0.45); color: #FECACA;
+  }
+  .disclaimer-strong strong { color: #991B1B; }
+  [data-theme="dark"] .disclaimer-strong strong { color: #FCA5A5; }
+
+  /* Membership Funnel Banner (Web-only) */
+  .member-banner {
+    background: linear-gradient(135deg, #111827 0%, #1E293B 100%);
+    color: #F8FAFC; border: 1px solid #334155;
+    border-radius: 18px; padding: 22px; margin-top: 26px;
+  }
+  .member-tiers {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px; margin: 14px 0;
+  }
+  .tier-card {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,198,0,0.28);
+    border-radius: 12px; padding: 12px;
+  }
+  .tier-card .t-price { color: #FFC600; font-weight: 900; font-size: 15px; }
+  .tier-card .t-name { font-weight: 800; font-size: 13px; margin: 2px 0 4px; }
+  .tier-card .t-desc { font-size: 12px; color: #CBD5E1; }
+  .btn-gold {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #FFC600; color: #111827; border: none;
+    padding: 10px 18px; border-radius: 999px; font-weight: 900; font-size: 13.5px;
+    text-decoration: none;
+  }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: transparent; color: var(--text); border: 1px solid var(--border);
+    padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 13px;
+    text-decoration: none;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.62);
+    z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--card); color: var(--text); border: 1px solid var(--border);
+    border-radius: 18px; max-width: 560px; width: 100%; max-height: 90vh;
+    overflow-y: auto; padding: 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+  }
+  .form-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0;
+  }
+  .form-field label { display: block; font-size: 12px; font-weight: 800; color: var(--text-sub); margin-bottom: 4px; }
+  .form-field input, .form-field select {
+    width: 100%; padding: 9px 10px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--bg-sub); color: var(--text);
+    font-size: 14px; font-weight: 700;
+  }
+
+  /* Report Iframe Modal */
+  .report-modal-box {
+    max-width: 980px; width: 100%; height: 86vh; padding: 0; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .report-modal-bar {
+    padding: 12px 16px; background: #111827; color: #fff;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    border-bottom: 2px solid #FFC600;
+  }
+  .report-modal-box iframe { flex: 1; border: none; width: 100%; background: #fff; }
+
+  /* Capacitor Native Bottom Tab Bar (App mode only) */
+  .app-bottom-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 70;
+    background: var(--card); border-top: 1px solid var(--border);
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    justify-content: space-around; align-items: center;
+  }
+  .app-tab-btn {
+    border: none; background: transparent; color: var(--text-muted);
+    font-size: 11px; font-weight: 800; display: flex; flex-direction: column;
+    align-items: center; gap: 2px; padding: 4px 10px;
+  }
+  .app-tab-btn.active { color: var(--gold-deep); }
+
+  /* Footer */
+  .site-footer {
+    border-top: 1px solid var(--border); background: var(--bg-sub);
+    padding: 22px 16px 40px; font-size: 12px; color: var(--text-muted);
+  }
+  .footer-inner { max-width: 1140px; margin: 0 auto; line-height: 1.7; }
+
+  /* Print (A4 Personal Report) */
+  @media print {
+    .top-gold-bar, .site-header, .no-print, .app-bottom-bar, .member-banner { display: none !important; }
+    body { background: #fff !important; color: #111827 !important; }
+    .container { max-width: 100%; padding: 0; }
+    .card { box-shadow: none; break-inside: avoid; border: 1px solid #CBD5E1; }
+    .disclaimer-strong { border: 1.5px solid #DC2626 !important; break-inside: avoid; }
+  }
+</style>
 </head>
-<body class="min-h-screen flex flex-col">
-  <div id="loadingOverlay" class="fixed inset-0 z-50 bg-[#111827] flex flex-col items-center justify-center gap-3 p-6 text-center">
-    <img src="./assets/jesuaby-emblem.png" alt="재수아비" class="w-16 h-16 animate-pulse" />
-    <div id="loadingMsg" class="text-sm font-bold text-white">입결밴드 19개 대학 · 수능 도수분포 데이터 로딩 중...</div>
-    <div class="text-xs text-[#FFC600]">모든 대학은 다 좋은 대학입니다 · www.jesuaby.com</div>
-    <div id="loadingErr" class="hidden max-w-md text-xs text-red-200 bg-red-950/80 border border-red-700 rounded-xl p-3"></div>
+<body>
+
+<div class="top-gold-bar"></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#view-home" class="brand-mini" onclick="switchView('home'); return false;">
+      <img src="assets/scarecrow_j.png" alt="재수아비 J">
+      <span>재수아비 <span style="color:var(--gold-deep)">JESUABY</span></span>
+    </a>
+
+    <nav class="nav-pills" aria-label="주요 메뉴">
+      <button class="nav-btn active" data-view="home" onclick="switchView('home')">대문</button>
+      <button class="nav-btn" data-view="bollinger" onclick="switchView('bollinger')">입결 볼린저</button>
+      <button class="nav-btn" data-view="reports" onclick="switchView('reports')">대학·비교 리포트</button>
+      <button class="nav-btn" data-view="compare" onclick="switchView('compare')">2027 3열 비교</button>
+      <button class="nav-btn" data-view="myreport" onclick="switchView('myreport')">내 맞춤 리포트</button>
+    </nav>
+
+    <div class="header-actions">
+      <button id="btnScoreOpen" class="chip-btn" onclick="openScoreModal()">내 성적 입력</button>
+      <button id="btnEnvToggle" class="chip-btn" onclick="toggleEnv()" title="웹(www.jesuaby.com) vs 앱(Capacitor) 분기 테스트">웹 모드</button>
+      <button id="btnThemeToggle" class="chip-btn" onclick="toggleTheme()" title="라이트/다크 전환">다크</button>
+      <a class="btn-member-top web-only-cta" href="https://www.youtube.com/channel/UCiUl3HtI-BANFACHBU8FNJA/join" target="_blank" rel="noopener">유튜브 멤버십</a>
+    </div>
   </div>
+</header>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="hidden fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#111827] text-[#FFC600] border border-[#FFC600]/40 text-xs font-semibold shadow-xl whitespace-nowrap"></div>
+<main class="container">
 
-  <!-- Jesuaby Official Brand Strip -->
-  <div class="bg-[#111827] text-white safe-top">
-    <div class="max-w-6xl mx-auto px-4 py-1.5 flex items-center justify-between text-[11px]">
-      <div class="flex items-center gap-2 truncate">
-        <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#FFC600] shrink-0"></span>
-        <span class="text-gray-200 font-medium truncate">모든 대학은 다 좋은 대학입니다 · <strong class="text-[#FFC600]">재수아비</strong> 공식 입시 분석</span>
+  <!-- ==================== 1. HOME (OPTION A) ==================== -->
+  <section id="view-home" class="view-section active">
+    <div class="hero-a">
+      <span class="hero-handle">@JESUABY · WWW.JESUABY.COM · 무료 정시 데이터 허브</span>
+      <div class="hero-brand-row">
+        <img class="hero-profile" src="assets/profile_circle.png" alt="재수아비 프로필">
+        <h1 class="hero-wordmark">재수아비</h1>
+        <img class="hero-scarecrow" src="assets/scarecrow_j.png" alt="허수아비 J 엠블럼">
       </div>
-      <div class="flex items-center gap-3 shrink-0">
-        <span id="runtimeBadge" class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-white/10 text-[#FFC600] font-semibold">WEB</span>
-        <a href="https://www.youtube.com/@Jesuaby" target="_blank" rel="noopener" class="text-gray-300 hover:text-[#FFC600] transition">유튜브 @Jesuaby</a>
-        <a href="./privacy.html" class="text-gray-300 hover:text-[#FFC600] transition">개인정보처리방침</a>
+      <p class="hero-slogan">모든 대학은 다 좋은 대학입니다. Every university is good.</p>
+
+      <div class="search-wrap">
+        <div class="search-box">
+          <span aria-hidden="true" style="font-size:17px;opacity:.6">🔍</span>
+          <input id="homeSearchInput" type="text" placeholder="대학명·비교군 검색 (예: 경희대, 경외시, 성균관대, 한양대, 서울대)" autocomplete="off">
+          <button class="search-go" onclick="runHomeSearch()">검색</button>
+        </div>
+        <div id="homeAutocomplete" class="autocomplete-list"></div>
+      </div>
+
+      <div class="quick-chips">
+        <button class="q-chip gold" onclick="openScoreModal()">🎯 내 성적 입력 · 맞춤 리포트</button>
+        <button class="q-chip gold" onclick="openReportModal('yonsei')">🔥 연세대 2027</button>
+        <button class="q-chip gold" onclick="openReportModal('khu')">경희대 2027</button>
+        <button class="q-chip gold" onclick="openReportModal('hufs')">한국외대 2027</button>
+        <button class="q-chip gold" onclick="openReportModal('ewha')">이화여대 2027</button>
+        <button class="q-chip gold" onclick="openReportModal('konkuk')">건국대 2027</button>
+        <button class="q-chip" onclick="openClusterReport('khu-hufs-uos')">경외시 3개교 비교 (파일럿)</button>
+        <button class="q-chip" onclick="switchView('compare')">2027 3열 소신 비교</button>
+        <button class="q-chip" onclick="openUnivDetail('snu')">서울대</button>
+        <button class="q-chip" onclick="openUnivDetail('korea')">고려대</button>
+        <button class="q-chip" onclick="openUnivDetail('yonsei')">연세대</button>
+        <button class="q-chip" onclick="openUnivDetail('skku')">성균관대</button>
+        <button class="q-chip" onclick="openUnivDetail('khu')">경희대</button>
+      </div>
+
+      <div id="homeScoreSummary" style="display:none;margin:12px auto 0;max-width:640px;"></div>
+
+      <div class="univ-strip-wrap">
+        <img src="assets/univ_strip.png" alt="전국 주요 대학 엠블럼">
       </div>
     </div>
-    <div class="h-1 jesuaby-gold-bar"></div>
-  </div>
 
-  <!-- Branded Sticky Header -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-gray-200">
-    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-      <button id="brandBtn" type="button" class="flex items-center gap-2.5 text-left focus:outline-none">
-        <img src="./assets/jesuaby-emblem.png" alt="재수아비 엠블럼" class="w-9 h-9 rounded-full bg-[#111827] p-1 border border-[#FFC600] shrink-0" />
-        <div>
-          <div class="flex items-center gap-1.5">
-            <span class="text-lg font-extrabold tracking-tight text-[#111827]">입결밴드</span>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#111827] text-[#FFC600]">v4</span>
-            <span id="headerUnivBadge" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-gray-100 brand-text border border-gray-200">19개 대학 통합</span>
-          </div>
-          <div class="text-[10px] text-gray-500 hidden sm:block">2020~2026 이동평균 볼린저 밴드 · 2025 수능 도수분포 · www.jesuaby.com</div>
-        </div>
-      </button>
-
-      <div class="flex items-center gap-1.5 flex-wrap">
-        <button id="modeStdBtn" type="button" class="px-2.5 py-1.5 text-xs font-semibold rounded-full border border-gray-300 transition pill-active">표준점수</button>
-        <button id="modePctBtn" type="button" class="px-2.5 py-1.5 text-xs font-semibold rounded-full border border-gray-300 text-gray-700 hover:bg-gray-50 transition">백분위</button>
-        <button id="bookmarkBtn" type="button" class="px-2.5 py-1.5 text-xs font-semibold rounded-full border border-gray-300 text-gray-700 hover:bg-gray-50 transition">☆ 관심</button>
-        <button id="shareCardBtn" type="button" class="px-3 py-1.5 text-xs font-bold rounded-full bg-[#111827] text-[#FFC600] hover:bg-gray-800 transition">카드 공유</button>
-        <button id="copySummaryBtn" type="button" class="hidden sm:inline-block px-2.5 py-1.5 text-xs font-medium rounded-full border border-gray-300 text-gray-700 hover:bg-gray-50 transition">요약 복사</button>
+    <div class="grid-4" style="margin-top:16px;">
+      <div class="card card-clickable" onclick="switchView('bollinger')">
+        <span class="card-tag">전국 203개교 · 4,111학과</span>
+        <h3>7개년 입결 볼린저 밴드</h3>
+        <p>로그인 없이 1초 만에 2020~2026 입결 추세, 최근 3년 중심선, 안전·적정·소신·도전 구간을 확인합니다.</p>
+      </div>
+      <div class="card card-clickable" onclick="switchView('reports')">
+        <span class="card-tag">확장형 리포트 허브 (W1~W5)</span>
+        <h3>대학별 · 대학군 비교 리포트</h3>
+        <p>경외시 파일럿(W1) 무료 간략 보고서와 비교 분석을 제공하며, 서성한·건동홍·지거국으로 무중단 확장됩니다.</p>
+      </div>
+      <div class="card card-clickable" onclick="switchView('compare')">
+        <span class="card-tag">2027 정시 전략</span>
+        <h3>3열 비교 소신 대학</h3>
+        <p>동일 군 택일형·가나다 조합형·단일 대학 3군 완주형과 2027 군 이동·신설 주의 배지를 한눈에 대조합니다.</p>
+      </div>
+      <div class="card card-clickable" onclick="switchView('myreport')">
+        <span class="card-tag">기기 내 저장 · A4 PDF</span>
+        <h3>내 성적 맞춤 리포트</h3>
+        <p>국·수·탐 백분위와 영어 등급을 기기에만 저장해 전 대학·보고서에 내 점수 위치선과 맞춤 학과를 자동 반영합니다.</p>
       </div>
     </div>
-  </header>
 
-  <main id="sec-analyze" class="flex-1 max-w-6xl w-full mx-auto px-4 py-4 space-y-4">
-
-    <!-- 19-University Quick Selector Strip -->
-    <section class="bg-white rounded-2xl border border-gray-200 px-3 py-2.5 shadow-sm">
-      <div id="univBar" class="flex items-center gap-1.5 overflow-x-auto scroll-thin pb-0.5"></div>
-    </section>
-
-    <!-- Unified Search & Score Input Card -->
-    <section class="bg-white rounded-3xl border border-gray-200 google-shadow p-4 sm:p-5 transition">
-      <div class="space-y-3.5">
-        <div class="relative">
-          <label for="targetSearch" class="block text-xs font-semibold text-gray-500 mb-1.5">
-            19개 대학 · 1,692개 모집단위 · 633개 계층 통합 검색 (예: 서울대 의예과, 연세대 경영, 고려대 컴퓨터, 한양대 반도체)
-          </label>
-          <div class="relative flex items-center">
-            <svg class="w-4 h-4 text-gray-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" />
-            </svg>
-            <input id="targetSearch" type="text" autocomplete="off"
-              placeholder="대학명 또는 학과명을 입력하세요..."
-              class="w-full pl-10 pr-9 py-2.5 text-sm rounded-full border border-gray-300 focus:outline-none focus:border-[#111827] focus:ring-2 focus:ring-[#FFC600]/30" />
-            <button id="clearSearchBtn" type="button" aria-label="검색어 지우기"
-              class="absolute right-3 text-gray-400 hover:text-gray-600 text-sm font-bold px-1">×</button>
-          </div>
-          <div id="searchDropdown" class="hidden absolute left-0 right-0 mt-1.5 bg-white border border-gray-200 rounded-2xl shadow-xl max-h-72 overflow-y-auto scroll-thin z-40"></div>
-        </div>
-
-        <!-- Score Inputs: Standard Score Mode -->
-        <div id="stdInputGroup" class="grid grid-cols-2 sm:grid-cols-12 gap-2.5 items-end">
-          <div class="sm:col-span-2">
-            <label for="korStd" class="block text-xs font-semibold text-gray-500 mb-1">국어 표점</label>
-            <input id="korStd" type="number" min="41" max="139" step="1" value="129"
-              class="w-full px-3 py-2 text-sm rounded-xl border border-gray-300 text-right font-semibold focus:outline-none focus:border-[#111827]" />
-          </div>
-          <div class="sm:col-span-2">
-            <label for="mathStd" class="block text-xs font-semibold text-gray-500 mb-1">수학 표점</label>
-            <input id="mathStd" type="number" min="61" max="140" step="1" value="128"
-              class="w-full px-3 py-2 text-sm rounded-xl border border-gray-300 text-right font-semibold focus:outline-none focus:border-[#111827]" />
-          </div>
-          <div class="col-span-2 sm:col-span-3">
-            <label for="inq1Subj" class="block text-xs font-semibold text-gray-500 mb-1">탐구1 (과목 · 표점)</label>
-            <div class="flex gap-1.5">
-              <select id="inq1Subj" aria-label="탐구1 과목" class="flex-1 min-w-0 px-2.5 py-2 text-xs rounded-xl border border-gray-300 bg-white focus:outline-none focus:border-[#111827]"></select>
-              <input id="inq1Std" type="number" min="20" max="80" step="1" value="68" aria-label="탐구1 표준점수"
-                class="w-20 shrink-0 px-2.5 py-2 text-sm rounded-xl border border-gray-300 text-right font-semibold focus:outline-none focus:border-[#111827]" />
-            </div>
-          </div>
-          <div class="col-span-2 sm:col-span-3">
-            <label for="inq2Subj" class="block text-xs font-semibold text-gray-500 mb-1">탐구2 (과목 · 표점)</label>
-            <div class="flex gap-1.5">
-              <select id="inq2Subj" aria-label="탐구2 과목" class="flex-1 min-w-0 px-2.5 py-2 text-xs rounded-xl border border-gray-300 bg-white focus:outline-none focus:border-[#111827]"></select>
-              <input id="inq2Std" type="number" min="20" max="80" step="1" value="65" aria-label="탐구2 표준점수"
-                class="w-20 shrink-0 px-2.5 py-2 text-sm rounded-xl border border-gray-300 text-right font-semibold focus:outline-none focus:border-[#111827]" />
-            </div>
-          </div>
-          <div class="col-span-2 sm:col-span-2">
-            <button id="analyzeBtn" type="button"
-              class="w-full py-2.5 px-4 rounded-xl bg-[#111827] text-[#FFC600] text-sm font-bold hover:bg-gray-800 active:scale-[0.99] transition">
-              분석하기
-            </button>
-          </div>
-        </div>
-
-        <!-- Score Inputs: Percentile Direct Mode -->
-        <div id="pctInputGroup" class="hidden grid grid-cols-2 sm:grid-cols-5 gap-2.5 items-end">
-          <div>
-            <label for="korPct" class="block text-xs font-semibold text-gray-500 mb-1">국어 백분위</label>
-            <input id="korPct" type="number" min="0" max="100" step="0.5" value="94"
-              class="w-full px-3 py-2 text-sm rounded-xl border border-gray-300 text-right font-semibold focus:outline-none focus:border-[#111827]" />
-          </div>
-          <div>
-            <label for="mathPct" class="block text-xs font-semibold text-gray-500 mb-1">수학 백분위</label>
-            <input id="mathPct" type="number" min="0" max="100" step="0.5" value="94.5"
-              class="w-full px-3 py-2 text-sm rounded-xl border border-gray-300 text-right font-semibold focus:outline-none focus:border-[#111827]" />
-          </div>
-          <div>
-            <label for="inq1Pct" class="block text-xs font-semibold text-gray-500 mb-1">탐구1 백분위</label>
-            <input id="inq1Pct" type="number" min="0" max="100" step="0.5" value="96"
-              class="w-full px-3 py-2 text-sm rounded-xl border border-gray-300 text-right font-semibold focus:outline-none focus:border-[#111827]" />
-          </div>
-          <div>
-            <label for="inq2Pct" class="block text-xs font-semibold text-gray-500 mb-1">탐구2 백분위</label>
-            <input id="inq2Pct" type="number" min="0" max="100" step="0.5" value="95"
-              class="w-full px-3 py-2 text-sm rounded-xl border border-gray-300 text-right font-semibold focus:outline-none focus:border-[#111827]" />
-          </div>
-          <div class="col-span-2 sm:col-span-1">
-            <button id="analyzePctBtn" type="button"
-              class="w-full py-2.5 px-4 rounded-xl bg-[#111827] text-[#FFC600] text-sm font-bold hover:bg-gray-800 active:scale-[0.99] transition">
-              분석하기
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Quick Portfolio Assign + Bookmarks Strip -->
-      <div class="mt-3 pt-2.5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-1.5">
-          <span class="text-[11px] font-bold text-gray-500">현재 학과를 내 원서 카드에 담기:</span>
-          <button type="button" data-slot="ga" class="assign-slot-btn px-2.5 py-1 text-xs font-bold rounded-full bg-[#FFFBEB] text-[#111827] border border-[#FFC600] hover:bg-[#FFC600] transition">+ 가군 담기</button>
-          <button type="button" data-slot="na" class="assign-slot-btn px-2.5 py-1 text-xs font-bold rounded-full bg-[#FFFBEB] text-[#111827] border border-[#FFC600] hover:bg-[#FFC600] transition">+ 나군 담기</button>
-          <button type="button" data-slot="da" class="assign-slot-btn px-2.5 py-1 text-xs font-bold rounded-full bg-[#FFFBEB] text-[#111827] border border-[#FFC600] hover:bg-[#FFC600] transition">+ 다군 담기</button>
-        </div>
-        <div id="bookmarkStrip" class="hidden flex flex-wrap items-center gap-1.5"></div>
-      </div>
-    </section>
-
-    <!-- KPI Summary Strip -->
-    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-      <div class="bg-white rounded-2xl border border-gray-200 p-4 shadow-sm">
-        <div class="text-xs font-medium text-gray-500">내 국·수·탐 평균백분위</div>
-        <div id="kpiStudentAvg" class="mt-1 text-2xl font-extrabold text-[#111827]">-</div>
-        <div id="kpiStudentSub" class="mt-0.5 text-xs text-gray-500">-</div>
-      </div>
-      <div class="bg-white rounded-2xl border border-gray-200 p-4 shadow-sm">
-        <div class="text-xs font-medium text-gray-500">선택 대상 최신 중심선(MA3)</div>
-        <div id="kpiTargetMa" class="mt-1 text-2xl font-extrabold text-[#111827]">-</div>
-        <div id="kpiTargetMeta" class="mt-0.5 text-xs text-gray-500 truncate">-</div>
-      </div>
-      <div class="bg-white rounded-2xl border border-gray-200 p-4 shadow-sm">
-        <div class="text-xs font-medium text-gray-500">적용 표준편차 (σ) · 편차(Z)</div>
-        <div id="kpiTargetSd" class="mt-1 text-2xl font-extrabold text-[#111827]">-</div>
-        <div id="kpiTargetZ" class="mt-0.5 text-xs text-gray-500">-</div>
-      </div>
-      <div class="bg-white rounded-2xl border border-gray-200 p-4 shadow-sm flex flex-col justify-between">
-        <div class="text-xs font-medium text-gray-500">볼린저 밴드 지원 판정</div>
-        <div class="mt-1">
-          <span id="kpiVerdictBadge" class="inline-block px-3 py-1 rounded-full text-sm font-bold">-</span>
-        </div>
-        <div id="kpiVerdictNote" class="mt-1 text-xs text-gray-500">-</div>
-      </div>
-    </section>
-
-    <!-- Chart 1: Selected University 3-Year Rolling Bollinger Band -->
-    <section class="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 shadow-sm">
-      <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+    <!-- App-only Native Utility Preview Card (Apple 4.2) -->
+    <div class="card app-only-ui" style="margin-top:16px;flex-direction:column;gap:10px;border-color:var(--gold-deep);">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <div>
-          <h2 id="bbChartTitle" class="text-base sm:text-lg font-bold text-[#111827]">3개년 이동평균 볼린저 밴드</h2>
-          <p id="bbChartSubtitle" class="text-xs text-gray-500 mt-0.5">직전 포함 3개년 이동평균(MA3) · ±1σ(적정/소신) · ±1.5σ(안전/도전) · ±2σ(상한/위험)</p>
+          <span class="card-tag">앱 전용 네이티브 유틸리티</span>
+          <h3 style="margin:0;">관심 대학 즐겨찾기 · 정시 마감 알림</h3>
         </div>
-        <div class="flex flex-wrap items-center gap-1.5">
-          <span class="text-xs text-gray-400">표준편차 기준:</span>
-          <button type="button" data-sd="self" class="sd-btn px-2.5 py-1 text-xs rounded-full border border-gray-300 pill-active transition">자체 3년 이동 σ</button>
-          <button type="button" data-sd="hum" class="sd-btn px-2.5 py-1 text-xs rounded-full border border-gray-300 text-gray-700 hover:bg-gray-50 transition">대조군 문과 σ</button>
-          <button type="button" data-sd="nat" class="sd-btn px-2.5 py-1 text-xs rounded-full border border-gray-300 text-gray-700 hover:bg-gray-50 transition">대조군 이과 σ</button>
-          <button type="button" data-sd="all" class="sd-btn px-2.5 py-1 text-xs rounded-full border border-gray-300 text-gray-700 hover:bg-gray-50 transition">대조군 전체 σ</button>
+        <div style="display:flex;gap:8px;">
+          <button class="chip-btn" onclick="togglePushSetting()">🔔 알림 설정: <span id="pushStateLabel">ON</span></button>
+          <button class="chip-btn" onclick="nativeShareCurrent()">📤 네이티브 공유</button>
         </div>
       </div>
+      <p style="font-size:12.5px;color:var(--text-sub);margin:0;">저장한 관심 학과(<span id="favCountApp">0</span>건)와 입력한 성적은 기기 내부에 안전하게 보관되며 오프라인에서도 빠르게 열람할 수 있습니다.</p>
+    </div>
 
-      <div class="relative h-80 sm:h-96">
-        <canvas id="bollingerChart"></canvas>
+    <!-- Web-only YouTube Membership Monetization Banner -->
+    <div class="member-banner web-only-cta">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;">
+        <div style="max-width:680px;">
+          <div style="font-size:12px;font-weight:800;color:#FFC600;letter-spacing:.04em;">WWW.JESUABY.COM 무료 개방 · 유튜브 @JESUABY 멤버십 연동</div>
+          <h3 style="margin:6px 0;font-size:20px;font-weight:900;color:#fff;">웹 조회는 100% 무료, 심층 PDF·발표 PPTX·회원 전용 영상은 유튜브 멤버십으로</h3>
+          <p style="margin:0;font-size:13px;color:#CBD5E1;">무료 웹 간략 보고서와 볼린저 밴드로 지원 후보를 좁힌 뒤, 12~16쪽 심층 분석 PDF와 16:9 테마 합본 영상으로 최종 원서 3장을 완성하세요.</p>
+        </div>
+        <a class="btn-gold" href="https://www.youtube.com/channel/UCiUl3HtI-BANFACHBU8FNJA/join" target="_blank" rel="noopener">유튜브 멤버십 가입하기 →</a>
       </div>
-
-      <!-- Latest 5-Zone Strategy Threshold Bar -->
-      <div class="mt-4 grid grid-cols-3 sm:grid-cols-7 gap-2 text-center">
-        <div class="rounded-xl bg-red-50 border border-red-100 p-2">
-          <div class="text-[11px] font-semibold text-red-700">위험 (-2σ)</div>
-          <div id="zM2" class="text-sm font-bold text-red-900 mt-0.5">-</div>
+      <div class="member-tiers">
+        <div class="tier-card">
+          <div class="t-price">1단계 · 월 1,390원</div>
+          <div class="t-name">최초합격 하향안정</div>
+          <div class="t-desc">회원 전용 16:9 테마 합본 12편 · 발표 슬라이드 PDF · 우선 시청권</div>
         </div>
-        <div class="rounded-xl bg-orange-50 border border-orange-100 p-2">
-          <div class="text-[11px] font-semibold text-orange-700">도전 (-1.5σ)</div>
-          <div id="zM15" class="text-sm font-bold text-orange-900 mt-0.5">-</div>
+        <div class="tier-card">
+          <div class="t-price">2단계 · 월 3,990원</div>
+          <div class="t-name">추가합격 적정도전</div>
+          <div class="t-desc">대학별·비교군 심층 분석 보고서(PDF) 다운로드 + 1단계 전체 혜택</div>
         </div>
-        <div class="rounded-xl bg-amber-50 border border-amber-100 p-2">
-          <div class="text-[11px] font-semibold text-amber-700">소신 (-1σ)</div>
-          <div id="zM1" class="text-sm font-bold text-amber-900 mt-0.5">-</div>
-        </div>
-        <div class="rounded-xl bg-slate-100 border border-slate-200 p-2">
-          <div class="text-[11px] font-semibold text-slate-700">중심선 (MA3)</div>
-          <div id="zMA" class="text-sm font-bold text-slate-900 mt-0.5">-</div>
-        </div>
-        <div class="rounded-xl bg-blue-50 border border-blue-100 p-2">
-          <div class="text-[11px] font-semibold text-blue-700">적정 (+1σ)</div>
-          <div id="zP1" class="text-sm font-bold text-blue-900 mt-0.5">-</div>
-        </div>
-        <div class="rounded-xl bg-emerald-50 border border-emerald-100 p-2">
-          <div class="text-[11px] font-semibold text-emerald-700">안전 (+1.5σ)</div>
-          <div id="zP15" class="text-sm font-bold text-emerald-900 mt-0.5">-</div>
-        </div>
-        <div class="rounded-xl bg-emerald-50 border border-emerald-100 p-2 col-span-3 sm:col-span-1">
-          <div class="text-[11px] font-semibold text-emerald-700">상한 (+2σ)</div>
-          <div id="zP2" class="text-sm font-bold text-emerald-900 mt-0.5">-</div>
+        <div class="tier-card">
+          <div class="t-price">3단계 · 월 5,990원</div>
+          <div class="t-name">최종합격 소신상향</div>
+          <div class="t-desc">성적 사례 영상·라이브 우선 채택 + 1·2단계 전체 혜택</div>
         </div>
       </div>
-    </section>
+      <div style="font-size:11.5px;color:#94A3B8;">※ PC·모바일 웹 브라우저에서 가입하시면 앱 마켓 추가 수수료 없이 이용하실 수 있습니다.</div>
+    </div>
+  </section>
 
-    <!-- Native/App Feature 1: Ga/Na/Da 3-Card Portfolio (On-Device Persistent) -->
-    <section id="sec-portfolio" class="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div>
-          <h2 class="text-base sm:text-lg font-bold text-[#111827]">내 정시 가·나·다군 3장 지원 포트폴리오</h2>
-          <p class="text-xs text-gray-500 mt-0.5">기기 내부에 안전하게 영구 저장되며, 성적을 바꿀 때마다 3장 카드의 판정과 밸런스가 즉시 재계산됩니다.</p>
-        </div>
-        <div id="portfolioBalanceBadge" class="text-xs font-bold px-3 py-1.5 rounded-full bg-[#FFFBEB] text-[#111827] border border-[#FFC600]">
-          가·나·다군 카드를 담아보세요
-        </div>
+  <!-- ==================== 2. BOLLINGER EXPLORER ==================== -->
+  <section id="view-bollinger" class="view-section">
+    <div class="sec-head">
+      <div>
+        <h2>전국 대학 입결 볼린저 밴드 조회기</h2>
+        <div class="sub">2020~2026 7개년 순수 수능 일반·계약학과 기준 · 전국 <span id="statUnivCnt">203</span>개 대학 · <span id="statDeptCnt">4,111</span>개 학과</div>
       </div>
-      <div id="portfolioGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
-    </section>
-
-    <!-- Chart 2: Official KICE 2025 CSAT Subject Frequency Distribution -->
-    <section class="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-3 mb-4">
-        <div>
-          <h2 class="text-base sm:text-lg font-bold text-[#111827]">2025 수능 과목별 표준점수 도수분포도</h2>
-          <p class="text-xs text-gray-500 mt-0.5">한국교육과정평가원 공식 채점결과 원자료 기준 · 학생 성적 위치 표시</p>
-        </div>
-        <div class="flex items-center gap-4 text-sm">
-          <button type="button" data-dist="kor" class="dist-tab pb-1.5 tab-active">국어</button>
-          <button type="button" data-dist="math" class="dist-tab pb-1.5 text-gray-500 hover:text-gray-800">수학</button>
-          <button type="button" data-dist="inq1" class="dist-tab pb-1.5 text-gray-500 hover:text-gray-800">탐구1</button>
-          <button type="button" data-dist="inq2" class="dist-tab pb-1.5 text-gray-500 hover:text-gray-800">탐구2</button>
-        </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="chip-btn" onclick="openScoreModal()">🎯 내 점수 오버레이 설정</button>
       </div>
+    </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
-        <div class="rounded-xl bg-gray-50 px-3 py-2">
-          <div class="text-[11px] text-gray-500">선택 과목 · 응시인원</div>
-          <div id="distSubjInfo" class="text-sm font-bold text-gray-900 mt-0.5">-</div>
-        </div>
-        <div class="rounded-xl bg-gray-50 px-3 py-2">
-          <div class="text-[11px] text-gray-500">학생 표준점수 · 백분위</div>
-          <div id="distScoreInfo" class="text-sm font-bold brand-text mt-0.5">-</div>
-        </div>
-        <div class="rounded-xl bg-gray-50 px-3 py-2">
-          <div class="text-[11px] text-gray-500">동점자 수 (도수)</div>
-          <div id="distCountInfo" class="text-sm font-bold text-gray-900 mt-0.5">-</div>
-        </div>
-        <div class="rounded-xl bg-gray-50 px-3 py-2">
-          <div class="text-[11px] text-gray-500">상위 누적 인원 (비율)</div>
-          <div id="distCumInfo" class="text-sm font-bold text-gray-900 mt-0.5">-</div>
-        </div>
-      </div>
+    <div class="filter-row">
+      <input id="bollingerSearch" class="input-ctrl" style="min-width:220px;flex:1;" placeholder="대학명 검색 (예: 경희대, 부산대, 연세대)" oninput="renderBollingerList()">
+      <select id="bollingerRegion" class="select-ctrl" onchange="renderBollingerList()">
+        <option value="전체">전체 권역</option>
+        <option value="서울권">서울권</option>
+        <option value="경기권">경기권</option>
+        <option value="충청권">충청권</option>
+        <option value="영남권">영남권</option>
+        <option value="호남·제주권">호남·제주권</option>
+        <option value="강원권">강원권</option>
+      </select>
+      <select id="bollingerSort" class="select-ctrl" onchange="renderBollingerList()">
+        <option value="score">2026 입결 높은순</option>
+        <option value="quota">모집정원 많은순</option>
+        <option value="name">대학명 가나다순</option>
+      </select>
+    </div>
 
-      <div class="relative h-72">
-        <canvas id="distChart"></canvas>
-      </div>
-    </section>
-
-    <!-- Cross-University 19-Univ Scanner -->
-    <section id="sec-scanner" class="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-        <div>
-          <h2 class="text-base font-bold text-[#111827]">내 성적 기준 19개 대학 지원 가능 학과 스캐너</h2>
-          <p class="text-xs text-gray-500 mt-0.5">행을 클릭하면 상단 볼린저 밴드 차트가 해당 대학·모집단위로 즉시 전환됩니다.</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <select id="groupFilter" aria-label="대학군 필터" class="px-2.5 py-1 text-xs rounded-full border border-gray-300 bg-white">
-            <option value="all">전체 19개 대학</option>
-            <option value="current">현재 선택 대학만</option>
-            <option value="SKY">SKY (서울·연세·고려)</option>
-            <option value="서성한">서성한 (서강·성균관·한양)</option>
-            <option value="중경외시">중경외시 (중앙·경희·외대·시립)</option>
-            <option value="건동숙홍이">건동숙홍이 (이화·건국·동국·숙명·홍익)</option>
-            <option value="지거국·인하">지거국·인하 (인하·부산·경북·충북)</option>
+    <!-- v4.2 Auto-Loader Panel: 2027 확정 변표 ±1.5%p 정밀 필터 & 수시이월 현황 -->
+    <div id="v42StatusBar" class="card" style="margin-bottom:14px;padding:12px 16px;background:var(--bg-sub);">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div style="font-size:12.5px;font-weight:700;" id="v42LoaderSummary">2027 확정 변표 · 수시이월 데이터 연동 확인 중...</div>
+        <div id="v42FilterControls" style="display:none;gap:8px;flex-wrap:wrap;align-items:center;">
+          <select id="v42ImpactFilter" class="select-ctrl" style="padding:5px 10px;font-size:12px;" onchange="renderV42ByeonpyoPanel()">
+            <option value="전체">탐구 유불리 전체</option>
+            <option value="사탐유리">사탐유리</option>
+            <option value="과탐유리">과탐유리</option>
+            <option value="중립">중립</option>
           </select>
-          <select id="broadFilter" aria-label="계열 필터" class="px-2.5 py-1 text-xs rounded-full border border-gray-300 bg-white">
-            <option value="all">전체 계열</option>
+          <label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;">
+            <input id="v42BorderOnly" type="checkbox" onchange="renderV42ByeonpyoPanel()"> 내 점수 ±1.5%p 경계선 집중만
+          </label>
+          <button class="chip-btn" style="padding:4px 10px;font-size:11.5px;" onclick="toggleV42Table()">경계선 필터 표 열기/접기</button>
+        </div>
+      </div>
+      <div id="v42ByeonpyoTableWrap" style="display:none;margin-top:10px;"></div>
+    </div>
+
+    <!-- Selected University Detail Drawer -->
+    <div id="univDetailPanel" class="card" style="display:none;margin-bottom:18px;border-color:var(--gold-deep);"></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>대학명</th>
+            <th>권역</th>
+            <th class="num">2026 정원</th>
+            <th class="num">2026 입결</th>
+            <th class="num">최근 3년 중심선</th>
+            <th class="num">소신~적정 밴드</th>
+            <th>내 점수 판정</th>
+            <th>보고서</th>
+          </tr>
+        </thead>
+        <tbody id="bollingerTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== 3. EXTENSIBLE REPORTS HUB ==================== -->
+  <section id="view-reports" class="view-section">
+    <div class="sec-head">
+      <div>
+        <h2>대학별 · 대학군 비교 리포트 허브</h2>
+        <div class="sub">경외시 파일럿(W1)을 시작으로 서성한·건동홍·연고대·지거국까지 JSON 추가만으로 무중단 확장되는 구조입니다.</div>
+      </div>
+      <div class="filter-row" style="margin:0;">
+        <button class="pill-tab active" data-wave="ALL" onclick="filterReportWave('ALL', this)">전체 보기</button>
+        <button class="pill-tab" data-wave="published" onclick="filterReportWave('published', this)">공개 완료 (연세대·경외시)</button>
+        <button class="pill-tab" data-wave="upcoming" onclick="filterReportWave('upcoming', this)">확장 예정 (W2~W5)</button>
+      </div>
+    </div>
+
+    <!-- Dynamic Cluster Comparison Viewer -->
+    <div id="clusterViewer" class="card" style="display:none;margin-bottom:18px;border-color:var(--gold-deep);"></div>
+
+    <h3 style="margin:8px 0 10px;font-size:15px;font-weight:900;">1차 · 개별 대학 간략 보고서 (웹 무료 공개)</h3>
+    <div id="reportCardsGrid" class="grid-3" style="margin-bottom:22px;"></div>
+
+    <h3 style="margin:8px 0 10px;font-size:15px;font-weight:900;">2차 · 대학군 비교 리포트 (확장형 클러스터)</h3>
+    <div id="clusterCardsGrid" class="grid-3"></div>
+  </section>
+
+  <!-- ==================== 4. 2027 3-COL COMPARE ==================== -->
+  <section id="view-compare" class="view-section">
+    <div class="sec-head">
+      <div>
+        <h2>2027 3열 비교 소신 대학 시뮬레이터</h2>
+        <div class="sub">확장형 비교 매니페스트 기반 · 군 이동·신설 주의 배지 및 소신·도전 구간 대조</div>
+      </div>
+      <button class="chip-btn" onclick="openScoreModal()">🎯 내 성적 동기화</button>
+    </div>
+
+    <div id="compareTabs" class="grid-3" style="margin-bottom:14px;"></div>
+
+    <div class="card" style="margin-bottom:14px;">
+      <div class="filter-row" style="margin-bottom:0;justify-content:space-between;">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1;">
+          <label for="compareScoreRange" style="font-size:13px;font-weight:800;">기준 점수:</label>
+          <input id="compareScoreRange" type="range" min="85" max="100" step="0.1" value="94.0" style="flex:1;min-width:140px;accent-color:#D9A400;" oninput="syncCompareSlider(this.value)">
+          <span id="compareScoreVal" style="font-size:16px;font-weight:900;color:var(--gold-deep);min-width:56px;">94.0점</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <select id="compareTrackFilter" class="select-ctrl" onchange="renderCompareColumns()">
+            <option value="전체">전체 계열</option>
             <option value="문과(인문)">문과(인문)</option>
             <option value="이과(자연)">이과(자연)</option>
-            <option value="융합(무전공)">융합(무전공)</option>
-            <option value="예체능">예체능</option>
           </select>
+          <label style="display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;">
+            <input id="compareMovedOnly" type="checkbox" onchange="renderCompareColumns()"> 군 이동·신설만 보기
+          </label>
         </div>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-1.5 mb-3">
-        <button type="button" data-zfilter="all" class="zfilter-btn px-2.5 py-1 text-xs rounded-full border border-gray-300 pill-active">전체 구간</button>
-        <button type="button" data-zfilter="안전" class="zfilter-btn px-2.5 py-1 text-xs rounded-full border border-gray-300 text-gray-700 hover:bg-gray-50">초안전·안전</button>
-        <button type="button" data-zfilter="적정" class="zfilter-btn px-2.5 py-1 text-xs rounded-full border border-gray-300 text-gray-700 hover:bg-gray-50">적정</button>
-        <button type="button" data-zfilter="소신" class="zfilter-btn px-2.5 py-1 text-xs rounded-full border border-gray-300 text-gray-700 hover:bg-gray-50">소신</button>
-        <button type="button" data-zfilter="도전" class="zfilter-btn px-2.5 py-1 text-xs rounded-full border border-gray-300 text-gray-700 hover:bg-gray-50">도전</button>
-        <button type="button" data-zfilter="위험" class="zfilter-btn px-2.5 py-1 text-xs rounded-full border border-gray-300 text-gray-700 hover:bg-gray-50">위험·고위험</button>
-      </div>
-
-      <div class="overflow-x-auto">
-        <table class="w-full text-xs text-left border-collapse">
-          <thead>
-            <tr class="border-b border-gray-200 text-gray-500 bg-gray-50">
-              <th class="py-2 px-2.5 font-semibold">대학</th>
-              <th class="py-2 px-2.5 font-semibold">전형별 모집단위</th>
-              <th class="py-2 px-2 font-semibold hidden sm:table-cell">단과대학</th>
-              <th class="py-2 px-2 font-semibold">계열</th>
-              <th class="py-2 px-2 font-semibold text-right">최신 실제</th>
-              <th class="py-2 px-2 font-semibold text-right">중심(MA3)</th>
-              <th class="py-2 px-2 font-semibold text-right">σ</th>
-              <th class="py-2 px-2.5 font-semibold text-center">판정</th>
-            </tr>
-          </thead>
-          <tbody id="scannerBody" class="divide-y divide-gray-100"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Native/App Feature 2: Admissions D-Day & Local Push Notifications -->
-    <section id="sec-dday" class="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div>
-          <h2 class="text-base sm:text-lg font-bold text-[#111827]">정시 입시 D-Day &amp; 로컬 푸시 알림</h2>
-          <p class="text-xs text-gray-500 mt-0.5">모바일 앱에서는 기기 로컬 푸시 알림을 예약하며, 웹에서는 캘린더(.ics) 파일로 바로 등록합니다.</p>
-        </div>
-      </div>
-
-      <form id="ddayForm" class="grid grid-cols-1 sm:grid-cols-12 gap-2 mb-4">
-        <input id="ddayTitle" type="text" required placeholder="일정명 (예: 2027 정시 원서접수 마감)"
-          class="sm:col-span-6 px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#111827]" />
-        <input id="ddayDate" type="datetime-local" required
-          class="sm:col-span-4 px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#111827]" />
-        <button type="submit"
-          class="sm:col-span-2 py-2 px-3 rounded-xl bg-[#111827] text-[#FFC600] text-xs font-bold hover:bg-gray-800 transition">
-          + 알림 등록
-        </button>
-      </form>
-
-      <div id="ddayList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
-    </section>
-
-  </main>
-
-  <!-- Official Jesuaby Footer -->
-  <footer class="bg-[#111827] text-gray-300 border-t-4 border-[#FFC600] mt-6">
-    <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-      <div class="flex items-center gap-3">
-        <img src="./assets/jesuaby-emblem.png" alt="재수아비" class="w-9 h-9" />
-        <div>
-          <div class="font-bold text-white">재수아비 입결밴드 · <span class="text-[#FFC600]">www.jesuaby.com</span></div>
-          <div class="text-gray-400 mt-0.5">모든 대학은 다 좋은 대학입니다 · 2020~2026 대교협 어디가 &amp; 한국교육과정평가원 공식 자료 기반</div>
-        </div>
-      </div>
-      <div class="flex items-center gap-4 text-gray-300">
-        <a href="https://www.jesuaby.com" class="hover:text-[#FFC600] transition">공식 홈</a>
-        <a href="https://www.youtube.com/@Jesuaby" target="_blank" rel="noopener" class="hover:text-[#FFC600] transition">재수아비 이응TV</a>
-        <a href="./privacy.html" class="hover:text-[#FFC600] transition">개인정보처리방침</a>
       </div>
     </div>
-  </footer>
 
-  <!-- Mobile Bottom Navigation Bar (Native App Feel) -->
-  <nav class="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur border-t border-gray-200 safe-bottom">
-    <div class="grid grid-cols-4 text-center py-1.5 text-[11px] font-semibold text-gray-600">
-      <a href="#sec-analyze" class="py-1 hover:text-[#111827] flex flex-col items-center gap-0.5">
-        <span>📈</span><span>볼린저</span>
-      </a>
-      <a href="#sec-portfolio" class="py-1 hover:text-[#111827] flex flex-col items-center gap-0.5">
-        <span>🗂️</span><span>가·나·다</span>
-      </a>
-      <a href="#sec-scanner" class="py-1 hover:text-[#111827] flex flex-col items-center gap-0.5">
-        <span>🔍</span><span>스캐너</span>
-      </a>
-      <a href="#sec-dday" class="py-1 hover:text-[#111827] flex flex-col items-center gap-0.5">
-        <span>⏰</span><span>D-Day</span>
-      </a>
+    <div id="compareColumnsGrid" class="grid-3"></div>
+  </section>
+
+  <!-- ==================== 5. PERSONALIZED REPORT ==================== -->
+  <section id="view-myreport" class="view-section">
+    <div class="sec-head no-print">
+      <div>
+        <h2>내 성적 맞춤 리포트 (경량 개인화)</h2>
+        <div class="sub">입력한 성적은 서버로 전송되지 않고 본인 기기 브라우저에만 저장됩니다.</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="chip-btn" onclick="openScoreModal()">✏️ 성적 수정</button>
+        <button class="chip-btn" onclick="window.print()">🖨️ A4 PDF 저장 · 인쇄</button>
+        <button class="chip-btn" onclick="nativeShareCurrent()">📤 공유</button>
+      </div>
     </div>
-  </nav>
 
-  <script>
-    let ALL19 = null;
-    let CSAT_DATA = null;
-    let YEARS = [];
-    let UNIV_BY_NAME = {};
-    let INQ_SUBJECTS = [];
-    const globalSearchIndex = [];
-    const STORAGE_KEY = "jesuaby_ipgyeol_band_v4";
+    <div class="disclaimer-strong">
+      <strong>[개인화 분석 필수 면책 고지]</strong> 본 개인 맞춤 리포트는 사용자가 직접 입력한 국어·수학·탐구 백분위와 영어 등급을 바탕으로, 대학어디가·대학알리미·평가원 공시 데이터 및 재수아비 자체 통계 기준을 단순 대조한 <strong>참고용 자료</strong>입니다. 대학별 실제 환산점수(영역별 반영비율·탐구 변환표준점수·가산점·영어 감점), 모집인원·경쟁률 변동에 따라 실제 합격선은 크게 달라질 수 있으며 <strong>어떠한 경우에도 합격을 보장하지 않습니다.</strong> 입력하신 성적은 서버에 수집·저장되지 않으며, 최종 원서 접수 및 지원 결정의 책임은 전적으로 수험생과 학부모 본인에게 있습니다.
+    </div>
 
-    const state = {
-      inputMode: "std",
-      sdMode: "self",
-      distTab: "kor",
-      groupFilter: "all",
-      broadFilter: "all",
-      zoneFilter: "all",
-      univ: "고려대",
-      targetType: "dept",
-      targetKey: "[일반전형] 경영대학",
-      korStd: 129,
-      mathStd: 128,
-      inq1Subj: "생활과 윤리",
-      inq1Std: 68,
-      inq2Subj: "사회·문화",
-      inq2Std: 65,
-      korPct: 94.0,
-      mathPct: 94.5,
-      inq1Pct: 96.0,
-      inq2Pct: 95.0,
-      bookmarks: [],
-      portfolio: { ga: null, na: null, da: null }, // {univ, type, key, label, memo}
-      ddays: [
-        { id: 1001, title: "2027 정시 원서접수 시작", date: "2026-12-29T09:00" },
-        { id: 1002, title: "2027 정시 원서접수 최종 점검", date: "2027-01-02T14:00" }
-      ],
-    };
+    <div id="myReportBody"></div>
+  </section>
 
-    let bollingerChart = null;
-    let distChart = null;
-    let toastTimer = null;
+</main>
 
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.remove("hidden");
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
-    }
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div style="font-weight:800;color:var(--text);margin-bottom:4px;">재수아비 JESUABY (www.jesuaby.com · @JESUABY)</div>
+    <div>[유의사항 및 면책 고지] 본 웹서비스는 대학어디가·대학알리미·한국교육과정평가원 공시 데이터와 자체 입결 볼린저 밴드 통계 기준에 기반한 참고용 정보입니다. 과거 입시결과와 추세는 향후 합격을 보장하지 않으며, 대학별 환산점수·모집요강 변경에 따라 실제 결과는 달라질 수 있습니다. 최종 원서 지원 결정의 책임은 수험생과 학부모 본인에게 있습니다.</div>
+  </div>
+</footer>
 
-    function saveState() {
-      if (window.JesuabyNative) {
-        window.JesuabyNative.storageSet(STORAGE_KEY, state);
-      } else {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+<!-- Capacitor Native Bottom Bar (App mode only) -->
+<nav class="app-bottom-bar app-only-ui" aria-label="앱 하단 내비게이션">
+  <button class="app-tab-btn active" data-view="home" onclick="switchView('home')"><span>🏠</span>대문</button>
+  <button class="app-tab-btn" data-view="bollinger" onclick="switchView('bollinger')"><span>📊</span>볼린저</button>
+  <button class="app-tab-btn" data-view="reports" onclick="switchView('reports')"><span>📑</span>리포트</button>
+  <button class="app-tab-btn" data-view="compare" onclick="switchView('compare')"><span>⚖️</span>3열비교</button>
+  <button class="app-tab-btn" data-view="myreport" onclick="switchView('myreport')"><span>🎯</span>내리포트</button>
+</nav>
+
+<!-- Personal Score Modal -->
+<div id="scoreModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="scoreModalTitle">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <h3 id="scoreModalTitle" style="margin:0;font-size:18px;font-weight:900;">🎯 내 성적 입력 (기기 내 저장)</h3>
+      <button class="chip-btn" onclick="closeScoreModal()">닫기 ✕</button>
+    </div>
+    <p style="font-size:12.5px;color:var(--text-sub);margin:0 0 10px;">국·수·탐 백분위와 영어 등급을 한 번만 입력하면 전국 203개 대학 볼린저 밴드, 3열 비교, 경외시 보고서 전체에 내 점수 위치선이 자동 반영됩니다.</p>
+
+    <div class="form-grid">
+      <div class="form-field">
+        <label for="inKor">국어 백분위 (0~100)</label>
+        <input id="inKor" type="number" min="0" max="100" step="0.5" placeholder="예: 91">
+      </div>
+      <div class="form-field">
+        <label for="inMath">수학 백분위 (0~100)</label>
+        <input id="inMath" type="number" min="0" max="100" step="0.5" placeholder="예: 93">
+      </div>
+      <div class="form-field">
+        <label for="inTam1">탐구1 백분위 (0~100)</label>
+        <input id="inTam1" type="number" min="0" max="100" step="0.5" placeholder="예: 89">
+      </div>
+      <div class="form-field">
+        <label for="inTam2">탐구2 백분위 (0~100)</label>
+        <input id="inTam2" type="number" min="0" max="100" step="0.5" placeholder="예: 87">
+      </div>
+      <div class="form-field">
+        <label for="inEng">영어 등급 (1~9)</label>
+        <select id="inEng">
+          <option value="1">1등급</option><option value="2" selected>2등급</option>
+          <option value="3">3등급</option><option value="4">4등급</option>
+          <option value="5">5등급</option><option value="6">6등급 이하</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="inTrack">희망 계열</label>
+        <select id="inTrack">
+          <option value="전체">전체 계열</option>
+          <option value="문과(인문)">문과(인문)</option>
+          <option value="이과(자연)">이과(자연)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="disclaimer-strong" style="margin:10px 0 14px;font-size:11.5px;padding:10px 12px;">
+      <strong>[개인화 참고용 면책 고지]</strong> 입력하신 성적은 브라우저 기기 내부에만 저장되며 서버로 전송되지 않습니다. 산출되는 국·수·탐 평균(참고용) 및 구간 판정은 대학별 실제 환산점수·변환표준점수와 다를 수 있으며 합격을 보장하지 않습니다.
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <button class="btn-outline" onclick="clearMyScore()">초기화</button>
+      <div style="display:flex;gap:8px;">
+        <button class="chip-btn" onclick="fillDemoScore()">샘플 점수(90.3점)</button>
+        <button class="btn-gold" onclick="saveMyScore()">저장하고 맞춤 리포트 보기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Report HTML Viewer Modal -->
+<div id="reportModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal-box report-modal-box">
+    <div class="report-modal-bar">
+      <div style="font-weight:800;font-size:14px;" id="reportModalTitle">대학 간략 보고서</div>
+      <div style="display:flex;gap:8px;">
+        <a id="reportModalNewTab" href="#" target="_blank" rel="noopener" style="color:#FFC600;font-size:12px;font-weight:800;text-decoration:none;">새 창에서 열기 ↗</a>
+        <button class="chip-btn" onclick="closeReportModal()" style="padding:4px 10px;">닫기 ✕</button>
+      </div>
+    </div>
+    <iframe id="reportModalFrame" title="대학 간략 보고서 뷰어"></iframe>
+  </div>
+</div>
+
+<script>
+// Optional inline data hook for self-contained preview mode
+window.__INLINE_DATA__ = window.__INLINE_DATA__ || null;
+
+const STATE = {
+  catalog: null,
+  bollingerIndex: null,
+  univShards: {},
+  compareIndex: null,
+  compareShards: {},
+  activeCompareId: 'type_A',
+  activeReportWave: 'ALL',
+  selectedUnivSlug: null,
+  myScore: null,
+  favorites: [],
+  pushEnabled: true,
+  env: 'web',
+  byeonpyoData: null,
+  byeonpyoMap: {},
+  carryoverData: null,
+  carryoverMap: {},
+  v42TableOpen: false
+};
+
+// ===== INIT =====
+async function initApp() {
+  // Detect Capacitor native runtime or ?env=app
+  const params = new URLSearchParams(location.search);
+  const isCap = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  STATE.env = (isCap || params.get('env') === 'app') ? 'app' : 'web';
+  applyEnv();
+
+  // Restore localStorage
+  try {
+    const savedScore = localStorage.getItem('jesuaby_my_score_v1');
+    if (savedScore) STATE.myScore = JSON.parse(savedScore);
+    const savedFav = localStorage.getItem('jesuaby_favs_v1');
+    if (savedFav) STATE.favorites = JSON.parse(savedFav);
+    const savedTheme = localStorage.getItem('jesuaby_theme_v1');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+  } catch (e) {}
+
+  // Load core JSONs (from inline bundle if preview, else fetch)
+  STATE.catalog = await loadJson('data/catalog.json', 'catalog');
+  STATE.bollingerIndex = await loadJson('data/bollinger_index.json', 'bollingerIndex');
+  STATE.compareIndex = await loadJson('data/compare/index.json', 'compareIndex');
+
+  if (STATE.bollingerIndex) {
+    document.getElementById('statUnivCnt').textContent = STATE.bollingerIndex.total_univs.toLocaleString();
+    document.getElementById('statDeptCnt').textContent = STATE.bollingerIndex.total_depts.toLocaleString();
+  }
+
+  // v4.2 Auto-loaders (graceful fallback if missing or empty)
+  await loadV42Datasets();
+  renderV42StatusBar();
+  updateScoreUI();
+  setupHomeSearch();
+  renderBollingerList();
+  renderReportsHub();
+  renderCompareTabs();
+  if (STATE.compareIndex && STATE.compareIndex.items.length) {
+    await selectCompareCluster(STATE.compareIndex.items[0].id);
+  }
+  renderMyReport();
+}
+
+async function loadJson(path, inlineKey) {
+  if (window.__INLINE_DATA__ && window.__INLINE_DATA__[inlineKey]) {
+    return window.__INLINE_DATA__[inlineKey];
+  }
+  const res = await fetch(path);
+  return await res.json();
+}
+
+async function loadUnivShard(slug) {
+  if (STATE.univShards[slug]) return STATE.univShards[slug];
+  if (window.__INLINE_DATA__ && window.__INLINE_DATA__.univShards && window.__INLINE_DATA__.univShards[slug]) {
+    STATE.univShards[slug] = window.__INLINE_DATA__.univShards[slug];
+    return STATE.univShards[slug];
+  }
+  try {
+    const res = await fetch(`data/bollinger/${slug}.json`);
+    if (!res.ok) throw new Error('not found');
+    const data = await res.json();
+    STATE.univShards[slug] = data;
+    return data;
+  } catch (e) {
+    const u = STATE.bollingerIndex.univs.find(x => x.slug === slug);
+    return { univ: u, years: [2020,2021,2022,2023,2024,2025,2026], depts: [], partialPreview: true };
+  }
+}
+
+
+// ===== v4.2 AUTO-LOADERS (GRACEFUL FALLBACK) =====
+async function safeFetchOptionalJson(path, inlineKey) {
+  if (window.__INLINE_DATA__ && window.__INLINE_DATA__[inlineKey]) {
+    return window.__INLINE_DATA__[inlineKey];
+  }
+  try {
+    const res = await fetch(path);
+    if (!res.ok) return null;
+    const data = await res.json();
+    return (data && typeof data === 'object') ? data : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function normKey(slug, dept) {
+  return String(slug || '').trim().toLowerCase() + '::' + String(dept || '').replace(/\s+/g, '').trim();
+}
+
+function computeCarryoverBadge(item) {
+  if (!item) return null;
+  if (item.badge) return item.badge;
+  const delta = Number(item.delta_vs_2026 || 0);
+  const initQ = Number(item.init_quota || 0);
+  const co27 = Number(item.carryover_2027 || 0);
+  if (delta >= 5 || (initQ > 0 && co27 / initQ >= 0.20)) return '이월 급증';
+  if (delta <= -5) return '이월 축소';
+  return '예년 수준';
+}
+
+function getImpactBadgeHtml(impact) {
+  if (!impact) return '';
+  if (impact === '사탐유리') return '<span class="badge b-satam">사탐유리</span>';
+  if (impact === '과탐유리') return '<span class="badge b-gwatam">과탐유리</span>';
+  return '<span class="badge b-neutral">중립</span>';
+}
+
+function getCarryoverBadgeHtml(item) {
+  if (!item) return '';
+  const b = computeCarryoverBadge(item);
+  if (b === '이월 급증') return '<span class="badge b-carry-up">이월 급증</span>';
+  if (b === '이월 축소') return '<span class="badge b-carry-down">이월 축소</span>';
+  return '<span class="badge b-muted">예년 수준</span>';
+}
+
+function isWithinByeonpyoBorder(score, bpItem) {
+  if (score == null || !bpItem) return false;
+  const lo = Number(bpItem.border_lower);
+  const hi = Number(bpItem.border_upper);
+  if (isNaN(lo) || isNaN(hi)) return false;
+  return score >= lo && score <= hi;
+}
+
+async function loadV42Datasets() {
+  const [bp, co] = await Promise.all([
+    safeFetchOptionalJson('data/v42_byeonpyo_filter.json', 'byeonpyoData'),
+    safeFetchOptionalJson('data/carryover_2027.json', 'carryoverData')
+  ]);
+  STATE.byeonpyoData = bp;
+  STATE.byeonpyoMap = {};
+  if (bp && Array.isArray(bp.items)) {
+    bp.items.forEach(it => {
+      if (it && it.univ_slug && it.dept) {
+        STATE.byeonpyoMap[normKey(it.univ_slug, it.dept)] = it;
       }
-    }
-
-    async function loadState() {
-      try {
-        let raw = window.JesuabyNative ? await window.JesuabyNative.storageGet(STORAGE_KEY) : localStorage.getItem(STORAGE_KEY);
-        if (!raw) raw = localStorage.getItem("ipgyeol_band_19univ_v1"); // migrate v1
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          Object.assign(state, parsed);
-          if (!Array.isArray(state.bookmarks)) state.bookmarks = [];
-          if (!state.portfolio || typeof state.portfolio !== "object") state.portfolio = { ga: null, na: null, da: null };
-          if (!Array.isArray(state.ddays)) state.ddays = [];
-          if (!UNIV_BY_NAME[state.univ]) state.univ = "고려대";
-        }
-      } catch (_) {}
-    }
-
-    function lookupCsat(subj, scoreVal) {
-      const ds = CSAT_DATA[subj];
-      if (!ds || !ds.points.length) return { score: scoreVal, count: 0, cum: 0, pct: 0, topPct: 100, total: 0 };
-      const s = Math.round(Number(scoreVal) || 0);
-      let best = ds.points[0], minDiff = Math.abs(best[0] - s);
-      for (const pt of ds.points) {
-        const d = Math.abs(pt[0] - s);
-        if (d < minDiff) { minDiff = d; best = pt; }
+    });
+  }
+  STATE.carryoverData = co;
+  STATE.carryoverMap = {};
+  if (co && Array.isArray(co.items)) {
+    co.items.forEach(it => {
+      if (it && it.univ_slug && it.dept) {
+        STATE.carryoverMap[normKey(it.univ_slug, it.dept)] = it;
       }
-      return { score: best[0], count: best[1], cum: best[2], pct: best[3], topPct: best[4], total: ds.total };
-    }
+    });
+  }
+}
 
-    function lookupScoreByPct(subj, targetPct) {
-      const ds = CSAT_DATA[subj];
-      if (!ds || !ds.points.length) return { score: 100, count: 0, cum: 0, pct: targetPct, topPct: 100 - targetPct, total: 0 };
-      const p = Number(targetPct) || 0;
-      let best = ds.points[0], minDiff = Math.abs(best[3] - p);
-      for (const pt of ds.points) {
-        const d = Math.abs(pt[3] - p);
-        if (d < minDiff) { minDiff = d; best = pt; }
+function renderV42StatusBar() {
+  const el = document.getElementById('v42LoaderSummary');
+  const ctrl = document.getElementById('v42FilterControls');
+  if (!el) return;
+  const bpCnt = STATE.byeonpyoData && Array.isArray(STATE.byeonpyoData.items) ? STATE.byeonpyoData.items.length : 0;
+  const coCnt = STATE.carryoverData && Array.isArray(STATE.carryoverData.items) ? STATE.carryoverData.items.length : 0;
+  const bpTxt = bpCnt > 0
+    ? `✅ 2027 확정 변표 ±1.5%p 정밀 필터 활성 (${bpCnt.toLocaleString()}개 모집단위)`
+    : '⏳ 2027 확정 변표 정밀 필터 대기 중 (연세대 2027 보고서 선행 공개)';
+  const coTxt = coCnt > 0
+    ? `✅ 2027 수시이월 확정 반영 (${coCnt.toLocaleString()}개 모집단위)`
+    : '⏳ 12/30~1/3 수시이월 자동 연동 대기';
+  el.innerHTML = `${bpTxt} <span style="color:var(--text-muted);margin:0 6px;">|</span> ${coTxt}`;
+  if (ctrl) ctrl.style.display = bpCnt > 0 ? 'flex' : 'none';
+}
+
+function toggleV42Table() {
+  STATE.v42TableOpen = !STATE.v42TableOpen;
+  renderV42ByeonpyoPanel();
+}
+
+function renderV42ByeonpyoPanel() {
+  const wrap = document.getElementById('v42ByeonpyoTableWrap');
+  if (!wrap) return;
+  const items = STATE.byeonpyoData && Array.isArray(STATE.byeonpyoData.items) ? STATE.byeonpyoData.items : [];
+  if (!STATE.v42TableOpen || !items.length) {
+    wrap.style.display = 'none';
+    return;
+  }
+  const impact = document.getElementById('v42ImpactFilter')?.value || '전체';
+  const borderOnly = !!document.getElementById('v42BorderOnly')?.checked;
+  const myAvg = STATE.myScore?.avg ?? null;
+
+  const filtered = items.filter(it => {
+    if (impact !== '전체' && it.tamgu_impact !== impact) return false;
+    if (borderOnly && !isWithinByeonpyoBorder(myAvg, it)) return false;
+    return true;
+  });
+
+  wrap.style.display = 'block';
+  if (!filtered.length) {
+    wrap.innerHTML = '<div style="font-size:12.5px;color:var(--text-muted);padding:8px 0;">조건에 해당하는 ±1.5%p 경계선 모집단위가 없습니다.</div>';
+    return;
+  }
+  wrap.innerHTML = `<div class="table-wrap" style="max-height:300px;overflow-y:auto;"><table>
+    <thead><tr><th>대학 · 모집단위</th><th>군 · 계열</th><th>탐구 유불리</th><th class="num">±1.5%p 경계 구간</th><th>내 점수 위치</th><th>비고</th></tr></thead>
+    <tbody>${filtered.slice(0, 60).map(it => {
+      const hit = isWithinByeonpyoBorder(myAvg, it);
+      return `<tr class="row-click ${hit ? 'row-border-hit' : ''}" onclick="openUnivDetail('${it.univ_slug}')">
+        <td><strong>${it.univ_name || it.univ_slug}</strong> ${it.dept}</td>
+        <td>${it.gun || '-'}군 · ${it.track || '-'}</td>
+        <td>${getImpactBadgeHtml(it.tamgu_impact)}</td>
+        <td class="num">${Number(it.border_lower).toFixed(2)} ~ ${Number(it.border_upper).toFixed(2)}</td>
+        <td>${hit ? '<span class="badge b-border-hit">±1.5%p 경계 집중</span>' : (myAvg != null ? '<span class="badge b-muted">구간 외</span>' : '<span class="badge b-muted">성적 미입력</span>')}</td>
+        <td style="font-size:11.5px;color:var(--text-sub)">${it.note || it.zone_label || '-'}</td>
+      </tr>`;
+    }).join('')}</tbody>
+  </table></div>`;
+}
+
+// ===== VIEW & ENV =====
+function switchView(viewId) {
+  document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+  const target = document.getElementById('view-' + viewId);
+  if (target) target.classList.add('active');
+  document.querySelectorAll('.nav-btn, .app-tab-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.view === viewId);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (viewId === 'myreport') renderMyReport();
+}
+
+function applyEnv() {
+  document.documentElement.setAttribute('data-env', STATE.env);
+  document.getElementById('btnEnvToggle').textContent = STATE.env === 'app' ? '📱 앱(Capacitor) 모드' : '🌐 웹 모드';
+  const favEl = document.getElementById('favCountApp');
+  if (favEl) favEl.textContent = STATE.favorites.length;
+}
+
+function toggleEnv() {
+  STATE.env = STATE.env === 'web' ? 'app' : 'web';
+  applyEnv();
+}
+
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  document.getElementById('btnThemeToggle').textContent = next === 'dark' ? '라이트' : '다크';
+  try { localStorage.setItem('jesuaby_theme_v1', next); } catch (e) {}
+}
+
+function togglePushSetting() {
+  STATE.pushEnabled = !STATE.pushEnabled;
+  document.getElementById('pushStateLabel').textContent = STATE.pushEnabled ? 'ON' : 'OFF';
+}
+
+function showToast(msg) {
+  const t = document.getElementById('appToast');
+  if (!t) return;
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2800);
+}
+
+function nativeShareCurrent() {
+  const txt = STATE.myScore
+    ? `재수아비 입결 볼린저 밴드 — 내 참고 평균 ${STATE.myScore.avg.toFixed(2)}점 맞춤 리포트 (www.jesuaby.com)`
+    : '재수아비 전국 203개 대학 입결 볼린저 밴드 (www.jesuaby.com)';
+  if (navigator.share) {
+    navigator.share({ title: '재수아비 JESUABY', text: txt, url: 'https://www.jesuaby.com' }).catch(() => {});
+  } else {
+    navigator.clipboard?.writeText(txt + ' https://www.jesuaby.com').then(() => showToast('공유 링크가 복사되었습니다.'));
+  }
+}
+
+// ===== SCORING & EVALUATION =====
+function evalScoreBand(score, item) {
+  if (score == null || !item) return { label: '성적 미입력', cls: 'b-muted', tier: 0 };
+  const safe = item.band_safe ?? item.pred_2027 ?? item.center;
+  const fit = item.band_fit ?? item.center;
+  const bold = item.band_bold ?? item.line_bold ?? item.center;
+  const reach = item.band_reach ?? item.line_reach ?? bold;
+  if (safe == null && bold == null) return { label: '기준 참고', cls: 'b-muted', tier: 0 };
+  if (score >= (safe ?? 100)) return { label: '안전 구간', cls: 'b-safe', tier: 1 };
+  if (score >= (fit ?? item.center ?? safe)) return { label: '적정 구간', cls: 'b-fit', tier: 2 };
+  if (score >= (bold ?? reach)) return { label: '소신 구간', cls: 'b-bold', tier: 3 };
+  if (score >= (reach ?? bold - 1.5)) return { label: '도전 구간', cls: 'b-reach', tier: 4 };
+  return { label: '상향 주의', cls: 'b-risk', tier: 5 };
+}
+
+function openScoreModal() {
+  if (STATE.myScore) {
+    document.getElementById('inKor').value = STATE.myScore.kor ?? '';
+    document.getElementById('inMath').value = STATE.myScore.math ?? '';
+    document.getElementById('inTam1').value = STATE.myScore.tam1 ?? '';
+    document.getElementById('inTam2').value = STATE.myScore.tam2 ?? '';
+    document.getElementById('inEng').value = STATE.myScore.eng ?? '2';
+    document.getElementById('inTrack').value = STATE.myScore.track ?? '전체';
+  }
+  document.getElementById('scoreModal').classList.add('open');
+}
+function closeScoreModal() {
+  document.getElementById('scoreModal').classList.remove('open');
+}
+function fillDemoScore() {
+  document.getElementById('inKor').value = 91;
+  document.getElementById('inMath').value = 92;
+  document.getElementById('inTam1').value = 89;
+  document.getElementById('inTam2').value = 87;
+  document.getElementById('inEng').value = '2';
+  document.getElementById('inTrack').value = '전체';
+}
+function saveMyScore() {
+  const kor = parseFloat(document.getElementById('inKor').value);
+  const math = parseFloat(document.getElementById('inMath').value);
+  const tam1 = parseFloat(document.getElementById('inTam1').value);
+  const tam2 = parseFloat(document.getElementById('inTam2').value);
+  const eng = document.getElementById('inEng').value;
+  const track = document.getElementById('inTrack').value;
+  if ([kor, math, tam1, tam2].some(v => isNaN(v) || v < 0 || v > 100)) {
+    showToast('국어·수학·탐구1·탐구2 백분위를 0~100 사이 숫자로 입력해 주세요.');
+    return;
+  }
+  const tamAvg = (tam1 + tam2) / 2;
+  const avg = Number(((kor + math + tamAvg) / 3).toFixed(2));
+  STATE.myScore = { kor, math, tam1, tam2, tamAvg: Number(tamAvg.toFixed(2)), avg, eng, track, savedAt: new Date().toLocaleDateString('ko-KR') };
+  try { localStorage.setItem('jesuaby_my_score_v1', JSON.stringify(STATE.myScore)); } catch (e) {}
+  closeScoreModal();
+  updateScoreUI();
+  renderV42ByeonpyoPanel();
+  renderBollingerList();
+  if (STATE.selectedUnivSlug) openUnivDetail(STATE.selectedUnivSlug, true);
+  renderCompareColumns();
+  renderMyReport();
+  switchView('myreport');
+}
+function clearMyScore() {
+  STATE.myScore = null;
+  try { localStorage.removeItem('jesuaby_my_score_v1'); } catch (e) {}
+  closeScoreModal();
+  updateScoreUI();
+  renderBollingerList();
+  renderMyReport();
+}
+function updateScoreUI() {
+  const btn = document.getElementById('btnScoreOpen');
+  const box = document.getElementById('homeScoreSummary');
+  if (STATE.myScore) {
+    btn.textContent = `🎯 내 점수 ${STATE.myScore.avg.toFixed(2)}`;
+    btn.classList.add('score-active');
+    const slider = document.getElementById('compareScoreRange');
+    if (slider && STATE.myScore.avg >= 85 && STATE.myScore.avg <= 100) {
+      slider.value = STATE.myScore.avg;
+      document.getElementById('compareScoreVal').textContent = STATE.myScore.avg.toFixed(1) + '점';
+    }
+    box.style.display = 'block';
+    box.innerHTML = `<div class="card" style="padding:12px 16px;background:var(--gold-soft);border-color:var(--gold-deep);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;text-align:left;">
+      <div style="font-size:13px;"><strong>내 입력 성적 적용 중:</strong> 국·수·탐 평균 <strong>${STATE.myScore.avg.toFixed(2)}점</strong> (영어 ${STATE.myScore.eng}등급 · ${STATE.myScore.track}) <span style="font-size:11.5px;color:var(--text-muted)">· 기기 내 임시 저장(참고용)</span></div>
+      <button class="chip-btn" onclick="switchView('myreport')">맞춤 리포트 보기 →</button>
+    </div>`;
+  } else {
+    btn.textContent = '내 성적 입력';
+    btn.classList.remove('score-active');
+    box.style.display = 'none';
+  }
+}
+
+// ===== HOME SEARCH & AUTOCOMPLETE =====
+function setupHomeSearch() {
+  const input = document.getElementById('homeSearchInput');
+  const list = document.getElementById('homeAutocomplete');
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    if (!q) { list.classList.remove('open'); return; }
+    const hits = [];
+    // Clusters first
+    (STATE.catalog?.clusters || []).forEach(c => {
+      if (c.title.toLowerCase().includes(q) || c.subtitle.toLowerCase().includes(q) || (q.includes('경외시') && c.id === 'khu-hufs-uos')) {
+        hits.push({ type: 'cluster', id: c.id, label: c.title, badge: c.status === 'published' ? '비교 리포트' : '확장 예정' });
       }
-      return { score: best[0], count: best[1], cum: best[2], pct: best[3], topPct: best[4], total: ds.total };
-    }
-
-    function computeStudentMetrics() {
-      if (state.inputMode === "std") {
-        const k = lookupCsat("국어", state.korStd);
-        const m = lookupCsat("수학", state.mathStd);
-        const i1 = lookupCsat(state.inq1Subj, state.inq1Std);
-        const i2 = lookupCsat(state.inq2Subj, state.inq2Std);
-        const avgPct = (k.pct + m.pct + (i1.pct + i2.pct) / 2) / 3;
-        return { avgPct: Number(avgPct.toFixed(2)), kor: k, math: m, inq1: i1, inq2: i2 };
-      } else {
-        const kp = Math.max(0, Math.min(100, Number(state.korPct) || 0));
-        const mp = Math.max(0, Math.min(100, Number(state.mathPct) || 0));
-        const i1p = Math.max(0, Math.min(100, Number(state.inq1Pct) || 0));
-        const i2p = Math.max(0, Math.min(100, Number(state.inq2Pct) || 0));
-        const avgPct = (kp + mp + (i1p + i2p) / 2) / 3;
-        return {
-          avgPct: Number(avgPct.toFixed(2)),
-          kor: { ...lookupScoreByPct("국어", kp), pct: kp },
-          math: { ...lookupScoreByPct("수학", mp), pct: mp },
-          inq1: { ...lookupScoreByPct(state.inq1Subj, i1p), pct: i1p },
-          inq2: { ...lookupScoreByPct(state.inq2Subj, i2p), pct: i2p },
-        };
+    });
+    // Universities
+    (STATE.bollingerIndex?.univs || []).forEach(u => {
+      if (u.name.toLowerCase().includes(q) || u.region.toLowerCase().includes(q)) {
+        hits.push({ type: 'univ', id: u.slug, label: `${u.name} (${u.region} · 2026 입결 ${u.score_2026 ?? '-'})`, badge: u.has_report ? '볼린저+보고서' : '입결 볼린저' });
       }
+    });
+    const top = hits.slice(0, 8);
+    if (!top.length) {
+      list.innerHTML = `<div class="ac-item"><span>일치하는 대학이나 비교군이 없습니다.</span></div>`;
+    } else {
+      list.innerHTML = top.map(h => `<div class="ac-item" onclick="handleAcSelect('${h.type}','${h.id}')"><span>${h.label}</span><span class="ac-badge">${h.badge}</span></div>`).join('');
     }
+    list.classList.add('open');
+  });
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') runHomeSearch(); });
+  document.addEventListener('click', e => { if (!e.target.closest('.search-wrap')) list.classList.remove('open'); });
+}
+function handleAcSelect(type, id) {
+  document.getElementById('homeAutocomplete').classList.remove('open');
+  if (type === 'cluster') openClusterReport(id);
+  else openUnivDetail(id);
+}
+function runHomeSearch() {
+  const q = document.getElementById('homeSearchInput').value.trim();
+  if (!q) return;
+  if (q.includes('경외시')) { openClusterReport('khu-hufs-uos'); return; }
+  const u = (STATE.bollingerIndex?.univs || []).find(x => x.name.includes(q));
+  if (u) { openUnivDetail(u.slug); return; }
+  document.getElementById('bollingerSearch').value = q;
+  renderBollingerList();
+  switchView('bollinger');
+}
 
-    function resolveTarget(univName, targetType, targetKey) {
-      const uObj = UNIV_BY_NAME[univName] || ALL19.univs[0];
-      if (targetType === "dept") {
-        const found = uObj.d.find(arr => arr[0] === targetKey);
-        if (found) {
-          return {
-            uObj, kind: "dept", key: found[0],
-            title: `${uObj.u} ${found[0]}`,
-            shortTitle: found[0],
-            meta: `${uObj.f} · ${found[1]} · ${found[2]} · ${found[3]}`,
-            actual: found[4], ma3: found[5], sd3: found[6],
-          };
-        }
-      } else {
-        const [tier, label] = (targetKey || "").split("|");
-        const found = uObj.t.find(arr => arr[0] === tier && arr[1] === label);
-        if (found) {
-          return {
-            uObj, kind: "tier", key: `${found[0]}|${found[1]}`,
-            title: found[1].startsWith(uObj.u) ? found[1] : `${uObj.u} ${found[1]}`,
-            shortTitle: found[1],
-            meta: `${uObj.f} · ${found[0]} 계층 평균`,
-            actual: found[2], ma3: found[3], sd3: found[4],
-          };
-        }
-      }
-      const ft = uObj.t[0];
-      return {
-        uObj, kind: "tier", key: `${ft[0]}|${ft[1]}`,
-        title: ft[1], shortTitle: ft[1],
-        meta: `${uObj.f} · 전체 평균`,
-        actual: ft[2], ma3: ft[3], sd3: ft[4],
-      };
+// ===== BOLLINGER LIST & SVG CHART =====
+function renderBollingerList() {
+  if (!STATE.bollingerIndex) return;
+  const q = document.getElementById('bollingerSearch').value.trim().toLowerCase();
+  const region = document.getElementById('bollingerRegion').value;
+  const sort = document.getElementById('bollingerSort').value;
+
+  let list = STATE.bollingerIndex.univs.filter(u => {
+    if (region !== '전체' && u.region !== region) return false;
+    if (q && !u.name.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  if (sort === 'quota') list.sort((a,b) => (b.quota_2026||0) - (a.quota_2026||0));
+  else if (sort === 'name') list.sort((a,b) => a.name.localeCompare(b.name, 'ko'));
+  else list.sort((a,b) => (b.score_2026??-1) - (a.score_2026??-1));
+
+  const tbody = document.getElementById('bollingerTableBody');
+  tbody.innerHTML = list.slice(0, 80).map(u => {
+    const ev = evalScoreBand(STATE.myScore?.avg, u);
+    const bandTxt = (u.band_bold != null && u.band_fit != null) ? `${u.band_bold.toFixed(1)} ~ ${u.band_fit.toFixed(1)}` : '-';
+    const repBtn = u.has_report
+      ? `<button class="chip-btn" style="padding:3px 8px;font-size:11px;" onclick="event.stopPropagation();openReportModal('${u.slug}')">간략보고서</button>`
+      : `<span style="font-size:11px;color:var(--text-muted)">-</span>`;
+    return `<tr class="row-click" onclick="openUnivDetail('${u.slug}')">
+      <td><strong>${u.name}</strong> <span style="font-size:11px;color:var(--text-muted)">(${u.dept_count}학과)</span></td>
+      <td>${u.region}</td>
+      <td class="num">${(u.quota_2026||0).toLocaleString()}명</td>
+      <td class="num" style="color:var(--gold-deep)">${u.score_2026 != null ? u.score_2026.toFixed(2) : '-'}</td>
+      <td class="num">${u.center != null ? u.center.toFixed(2) : '-'}</td>
+      <td class="num">${bandTxt}</td>
+      <td><span class="badge ${ev.cls}">${ev.label}</span></td>
+      <td>${repBtn}</td>
+    </tr>`;
+  }).join('') + (list.length > 80 ? `<tr><td colspan="8" style="text-align:center;color:var(--text-muted);font-size:12px;">검색어 또는 권역 필터로 좁히시면 나머지 ${list.length - 80}개 대학도 바로 조회됩니다.</td></tr>` : '');
+}
+
+function buildBollingerSVG(years, series, center, bandSafe, bandReach, color, myScore) {
+  const W = 680, H = 210, padL = 44, padR = 24, padT = 20, padB = 30;
+  const vals = series.filter(v => v != null);
+  if (center != null) vals.push(center);
+  if (bandSafe != null) vals.push(bandSafe);
+  if (bandReach != null) vals.push(bandReach);
+  if (myScore != null) vals.push(myScore);
+  const minV = Math.max(0, Math.floor(Math.min(...vals) - 2));
+  const maxV = Math.min(100, Math.ceil(Math.max(...vals) + 1.5));
+  const rng = Math.max(1, maxV - minV);
+  const xOf = i => padL + (i / (years.length - 1)) * (W - padL - padR);
+  const yOf = v => padT + (1 - (v - minV) / rng) * (H - padT - padB);
+
+  let bandRect = '';
+  if (bandSafe != null && bandReach != null) {
+    const y1 = yOf(Math.min(100, bandSafe));
+    const y2 = yOf(Math.max(0, bandReach));
+    bandRect = `<rect x="${padL}" y="${y1}" width="${W-padL-padR}" height="${Math.max(2, y2-y1)}" fill="${color}" fill-opacity="0.12" rx="4"/>`;
+  }
+  const centerLine = center != null
+    ? `<line x1="${padL}" y1="${yOf(center)}" x2="${W-padR}" y2="${yOf(center)}" stroke="#64748B" stroke-dasharray="4 4" stroke-width="1.5"/>
+       <text x="${W-padR-2}" y="${yOf(center)-4}" text-anchor="end" font-size="10.5" fill="#64748B" font-weight="700">최근 3년 중심선 ${center.toFixed(2)}</text>` : '';
+
+  const myLine = myScore != null
+    ? `<line x1="${padL}" y1="${yOf(myScore)}" x2="${W-padR}" y2="${yOf(myScore)}" stroke="#D9A400" stroke-dasharray="6 3" stroke-width="2.2"/>
+       <text x="${padL+6}" y="${yOf(myScore)-5}" font-size="11" fill="#B45309" font-weight="900">★ 내 점수 ${myScore.toFixed(2)}</text>` : '';
+
+  const pts = [];
+  let dots = '';
+  series.forEach((v, i) => {
+    if (v != null) {
+      const cx = xOf(i), cy = yOf(v);
+      pts.push(`${cx},${cy}`);
+      dots += `<circle cx="${cx}" cy="${cy}" r="4.2" fill="${color}" stroke="#fff" stroke-width="1.5"/>
+               <text x="${cx}" y="${cy-8}" text-anchor="middle" font-size="10.5" fill="currentColor" font-weight="700">${v.toFixed(1)}</text>`;
     }
+  });
 
-    function getTargetObject() {
-      const t = resolveTarget(state.univ, state.targetType, state.targetKey);
-      state.targetType = t.kind;
-      state.targetKey = t.key;
-      return t;
+  const xLabels = years.map((yr, i) => `<text x="${xOf(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="#64748B" font-weight="700">${yr}</text>`).join('');
+  const yTicks = [minV, minV + rng/2, maxV].map(t => `<text x="${padL-6}" y="${yOf(t)+4}" text-anchor="end" font-size="10.5" fill="#64748B">${t.toFixed(0)}</text>`).join('');
+
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="7개년 입결 볼린저 밴드 차트">
+    ${bandRect}
+    ${yTicks}
+    ${xLabels}
+    ${centerLine}
+    ${myLine}
+    <polyline fill="none" stroke="${color}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" points="${pts.join(' ')}"/>
+    ${dots}
+  </svg>`;
+}
+
+async function openUnivDetail(slug, stayInView) {
+  STATE.selectedUnivSlug = slug;
+  if (!stayInView) switchView('bollinger');
+  const panel = document.getElementById('univDetailPanel');
+  panel.style.display = 'block';
+  panel.innerHTML = `<div style="padding:20px;text-align:center;color:var(--text-muted)">데이터를 불러오는 중...</div>`;
+  const shard = await loadUnivShard(slug);
+  const u = shard.univ;
+  if (!u) return;
+
+  const ev = evalScoreBand(STATE.myScore?.avg, u);
+  const svg = buildBollingerSVG(shard.years, u.series, u.center, u.band_safe, u.band_reach, u.color || '#D9A400', STATE.myScore?.avg);
+  const isFav = STATE.favorites.some(f => f.key === 'u:' + u.slug);
+
+  const deptRows = (shard.depts || []).slice(0, 60).map(d => {
+    const dev = evalScoreBand(STATE.myScore?.avg, d);
+    const dFav = STATE.favorites.some(f => f.key === `d:${u.slug}:${d.dept}`);
+    const k = normKey(u.slug, d.dept);
+    const bpItem = STATE.byeonpyoMap[k] || null;
+    const coItem = STATE.carryoverMap[k] || null;
+    const borderHit = isWithinByeonpyoBorder(STATE.myScore?.avg, bpItem);
+    const quotaHtml = coItem && coItem.final_quota != null
+      ? `<strong>${coItem.final_quota}명</strong><div style="font-size:10.5px;color:var(--text-muted)">초기 ${coItem.init_quota}+이월 ${coItem.carryover_2027}</div>`
+      : `${d.quota}명`;
+    const extraBadges = [
+      bpItem ? getImpactBadgeHtml(bpItem.tamgu_impact) : '',
+      borderHit ? '<span class="badge b-border-hit">±1.5%p 경계</span>' : '',
+      coItem ? getCarryoverBadgeHtml(coItem) : ''
+    ].filter(Boolean).join(' ');
+    return `<tr class="${borderHit ? 'row-border-hit' : ''}">
+      <td><button style="border:none;background:none;font-size:14px;" onclick="toggleFav('d:${u.slug}:${d.dept}','${u.name} ${d.dept}',${d.score_2026??0})">${dFav ? '★' : '☆'}</button> <strong>${d.dept}</strong> ${extraBadges}</td>
+      <td>${d.track}</td>
+      <td class="num">${quotaHtml}</td>
+      <td class="num" style="color:var(--gold-deep)">${d.score_2026 != null ? d.score_2026.toFixed(2) : '-'}</td>
+      <td class="num">${d.center != null ? d.center.toFixed(2) : '-'}</td>
+      <td class="num">${d.band_bold != null ? d.band_bold.toFixed(1) : '-'} ~ ${d.band_fit != null ? d.band_fit.toFixed(1) : '-'}</td>
+      <td><span class="badge ${dev.cls}">${dev.label}</span></td>
+    </tr>`;
+  }).join('');
+
+  panel.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
+      <div>
+        <span class="card-tag">${u.region} · 7개년 입결 볼린저 밴드</span>
+        <h3 style="margin:0;font-size:20px;font-weight:900;">${u.name} <span class="badge ${ev.cls}" style="vertical-align:middle;">${ev.label}</span></h3>
+        <div style="font-size:12.5px;color:var(--text-sub);margin-top:3px;">2026 정원 ${(u.quota_2026||0).toLocaleString()}명 · 2026 입결 ${u.score_2026?.toFixed(2) ?? '-'} · 최근 3년 중심선 ${u.center?.toFixed(2) ?? '-'} · 안전 ${u.band_safe?.toFixed(1) ?? '-'} / 소신 ${u.band_bold?.toFixed(1) ?? '-'} / 도전 ${u.band_reach?.toFixed(1) ?? '-'}</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="chip-btn" onclick="toggleFav('u:${u.slug}','${u.name}',${u.score_2026??0})">${isFav ? '★ 관심 대학 저장됨' : '☆ 관심 대학 저장'}</button>
+        ${u.has_report ? `<button class="btn-gold" style="padding:6px 12px;font-size:12px;" onclick="openReportModal('${u.slug}')">📄 웹 간략 보고서 열기</button>` : ''}
+        <button class="chip-btn" onclick="document.getElementById('univDetailPanel').style.display='none'">닫기 ✕</button>
+      </div>
+    </div>
+    <div class="chart-box">${svg}</div>
+    ${shard.partialPreview ? `<div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">※ 미리보기 단일 파일에서는 주요 20개 대학의 전체 학과를 내장했으며, GitHub Pages ZIP 배포 시 전국 203개 대학 4,111개 전 학과가 온디맨드 로드됩니다.</div>` : ''}
+    ${deptRows ? `<div class="table-wrap" style="max-height:360px;overflow-y:auto;"><table>
+      <thead><tr><th>모집단위 (★저장)</th><th>계열</th><th class="num">2026정원</th><th class="num">2026입결</th><th class="num">최근3년중심</th><th class="num">소신~적정</th><th>내 점수 판정</th></tr></thead>
+      <tbody>${deptRows}</tbody>
+    </table></div>` : ''}
+  `;
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function toggleFav(key, label, score) {
+  const idx = STATE.favorites.findIndex(f => f.key === key);
+  if (idx >= 0) STATE.favorites.splice(idx, 1);
+  else STATE.favorites.push({ key, label, score });
+  try { localStorage.setItem('jesuaby_favs_v1', JSON.stringify(STATE.favorites)); } catch (e) {}
+  applyEnv();
+  if (STATE.selectedUnivSlug) openUnivDetail(STATE.selectedUnivSlug, true);
+  renderMyReport();
+}
+
+// ===== EXTENSIBLE REPORTS HUB =====
+function filterReportWave(wave, btn) {
+  STATE.activeReportWave = wave;
+  document.querySelectorAll('#view-reports .pill-tab').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderReportsHub();
+}
+
+function renderReportsHub() {
+  if (!STATE.catalog) return;
+  const f = STATE.activeReportWave;
+  const reps = STATE.catalog.reports.filter(r => f === 'ALL' || r.status === f);
+  document.getElementById('reportCardsGrid').innerHTML = reps.map(r => {
+    const pub = r.status === 'published';
+    return `<div class="card" style="border-top:4px solid ${r.color};">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span class="card-tag" style="margin:0;">${r.wave} · ${pub ? '무료 공개' : '확장 예정'}</span>
+        <span style="font-size:11px;color:var(--text-muted)">${(r.tags||[]).join(' · ')}</span>
+      </div>
+      <h3>${r.name}</h3>
+      <p style="margin-bottom:12px;">${r.headline}</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        ${pub ? `<button class="btn-gold" style="padding:6px 12px;font-size:12px;" onclick="openReportModal('${r.slug}')">간략 보고서 보기</button>` : ''}
+        <button class="chip-btn" onclick="openUnivDetail('${r.slug}')">7개년 볼린저 조회</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  const clusters = STATE.catalog.clusters.filter(c => f === 'ALL' || c.status === f);
+  document.getElementById('clusterCardsGrid').innerHTML = clusters.map(c => {
+    const pub = c.status === 'published';
+    return `<div class="card card-clickable" onclick="openClusterReport('${c.id}')">
+      <span class="card-tag">${c.wave} · ${pub ? '비교 리포트 공개' : '확장 슬롯 (JSON 연동)'}</span>
+      <h3>${c.title}</h3>
+      <p>${c.subtitle}</p>
+    </div>`;
+  }).join('');
+}
+
+function openReportModal(slug) {
+  const r = STATE.catalog.reports.find(x => x.slug === slug);
+  if (!r || !r.web_path) return;
+  if (window.__INLINE_DATA__ && window.__INLINE_DATA__.isSinglePreview) {
+    openUnivDetail(slug);
+    return;
+  }
+  const url = r.web_path + (STATE.env === 'app' ? '?env=app' : '');
+  document.getElementById('reportModalTitle').textContent = `${r.name} 웹 간략 보고서 (무료 공개)`;
+  document.getElementById('reportModalNewTab').href = url;
+  document.getElementById('reportModalFrame').src = url;
+  document.getElementById('reportModal').classList.add('open');
+}
+function closeReportModal() {
+  document.getElementById('reportModal').classList.remove('open');
+  document.getElementById('reportModalFrame').src = 'about:blank';
+}
+
+function openClusterReport(clusterId) {
+  const c = (STATE.catalog?.clusters || []).find(x => x.id === clusterId);
+  if (!c) return;
+  if (c.mode === 'compare_3col') {
+    switchView('compare');
+    selectCompareCluster(clusterId);
+    return;
+  }
+  switchView('reports');
+  const box = document.getElementById('clusterViewer');
+  const univObjs = c.univ_slugs.map(s => STATE.bollingerIndex.univs.find(u => u.slug === s)).filter(Boolean);
+  const rows = univObjs.map(u => {
+    const ev = evalScoreBand(STATE.myScore?.avg, u);
+    return `<tr class="row-click" onclick="openUnivDetail('${u.slug}')">
+      <td><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${u.color};margin-right:6px;"></span><strong>${u.name}</strong></td>
+      <td class="num">${(u.quota_2026||0).toLocaleString()}명</td>
+      <td class="num" style="color:var(--gold-deep)">${u.score_2026?.toFixed(2) ?? '-'}</td>
+      <td class="num">${u.center?.toFixed(2) ?? '-'}</td>
+      <td class="num">${u.band_bold?.toFixed(1) ?? '-'} ~ ${u.band_fit?.toFixed(1) ?? '-'}</td>
+      <td><span class="badge ${ev.cls}">${ev.label}</span></td>
+    </tr>`;
+  }).join('');
+
+  box.style.display = 'block';
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+      <div>
+        <span class="card-tag">${c.wave} 확장형 대학군 비교 리포트</span>
+        <h3 style="margin:0;font-size:19px;font-weight:900;">${c.title}</h3>
+        <div style="font-size:12.5px;color:var(--text-sub);margin-top:3px;">${c.subtitle}</div>
+      </div>
+      <button class="chip-btn" onclick="document.getElementById('clusterViewer').style.display='none'">닫기 ✕</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>대학명 (클릭 시 학과별 조회)</th><th class="num">2026정원</th><th class="num">2026입결</th><th class="num">최근3년중심선</th><th class="num">소신~적정 밴드</th><th>내 점수 판정</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  `;
+  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// ===== 2027 3-COL COMPARE =====
+function renderCompareTabs() {
+  if (!STATE.compareIndex) return;
+  document.getElementById('compareTabs').innerHTML = STATE.compareIndex.items.map(it => `
+    <div class="card card-clickable compare-tab-card" data-cid="${it.id}" onclick="selectCompareCluster('${it.id}')" style="padding:14px;">
+      <span class="card-tag">${it.badge}</span>
+      <h3 style="font-size:15px;">${it.title}</h3>
+      <p style="font-size:12px;">${it.subtitle}</p>
+    </div>
+  `).join('');
+}
+
+async function selectCompareCluster(cid) {
+  STATE.activeCompareId = cid;
+  document.querySelectorAll('.compare-tab-card').forEach(el => {
+    el.style.borderColor = el.dataset.cid === cid ? 'var(--gold-deep)' : 'var(--border)';
+    el.style.background = el.dataset.cid === cid ? 'var(--gold-soft)' : 'var(--card)';
+  });
+  if (!STATE.compareShards[cid]) {
+    if (window.__INLINE_DATA__ && window.__INLINE_DATA__.compareShards && window.__INLINE_DATA__.compareShards[cid]) {
+      STATE.compareShards[cid] = window.__INLINE_DATA__.compareShards[cid];
+    } else {
+      const res = await fetch(`data/compare/${cid}.json`);
+      STATE.compareShards[cid] = await res.json();
     }
-
-    function getActiveSdArray(uObj, selfSd) {
-      if (state.sdMode === "hum") return uObj.ctrl.hum || selfSd;
-      if (state.sdMode === "nat") return uObj.ctrl.nat || selfSd;
-      if (state.sdMode === "all") return uObj.ctrl.all || selfSd;
-      return selfSd;
-    }
-
-    function getLatestIdx(arr) {
-      for (let i = arr.length - 1; i >= 0; i--) {
-        if (arr[i] !== null && arr[i] !== undefined) return i;
-      }
-      return arr.length - 1;
-    }
-
-    function classifyZone(score, ma, sd) {
-      if (ma === null || ma === undefined) return { label: "데이터없음", group: "기타", badgeClass: "bg-gray-100 text-gray-600", hex: "#6B7280", z: null };
-      const s = (sd === null || sd === undefined) ? 0 : sd;
-      const diff = score - ma;
-      if (s === 0) {
-        if (diff >= 0.5) return { label: "안전", group: "안전", badgeClass: "bg-emerald-100 text-emerald-800", hex: "#059669", z: null };
-        if (diff >= 0) return { label: "적정", group: "적정", badgeClass: "bg-blue-100 text-blue-800", hex: "#2563EB", z: null };
-        if (diff >= -0.5) return { label: "소신", group: "소신", badgeClass: "bg-amber-100 text-amber-800", hex: "#D97706", z: null };
-        return { label: "도전", group: "도전", badgeClass: "bg-orange-100 text-orange-800", hex: "#EA580C", z: null };
-      }
-      const z = diff / s;
-      if (z > 1.5) return { label: "초안전", group: "안전", badgeClass: "bg-emerald-600 text-white", hex: "#059669", z };
-      if (z > 1.0) return { label: "안전", group: "안전", badgeClass: "bg-emerald-100 text-emerald-800", hex: "#10B981", z };
-      if (z >= 0) return { label: "적정", group: "적정", badgeClass: "bg-blue-100 text-blue-800", hex: "#2563EB", z };
-      if (z >= -1.0) return { label: "소신", group: "소신", badgeClass: "bg-amber-100 text-amber-800", hex: "#D97706", z };
-      if (z >= -1.5) return { label: "도전", group: "도전", badgeClass: "bg-orange-100 text-orange-800", hex: "#EA580C", z };
-      if (z >= -2.0) return { label: "위험", group: "위험", badgeClass: "bg-red-100 text-red-800", hex: "#DC2626", z };
-      return { label: "고위험", group: "위험", badgeClass: "bg-red-600 text-white", hex: "#B91C1C", z };
-    }
-
-    function renderUnivBar() {
-      const bar = document.getElementById("univBar");
-      bar.innerHTML = ALL19.univs.map(u => {
-        const active = u.u === state.univ;
-        return `<button type="button" data-univ="${u.u}"
-          class="univ-pill shrink-0 px-3 py-1.5 text-xs font-semibold rounded-full border transition ${active ? "pill-active" : "bg-white border-gray-200 text-gray-700 hover:bg-gray-100"}">${u.u}</button>`;
-      }).join("");
-    }
-
-    function renderBookmarkStrip() {
-      const strip = document.getElementById("bookmarkStrip");
-      const bmBtn = document.getElementById("bookmarkBtn");
-      const isSaved = state.bookmarks.some(b => b.univ === state.univ && b.type === state.targetType && b.key === state.targetKey);
-      bmBtn.textContent = isSaved ? "★ 저장됨" : "☆ 관심";
-      bmBtn.classList.toggle("pill-active", isSaved);
-
-      if (!state.bookmarks.length) {
-        strip.classList.add("hidden");
-        return;
-      }
-      strip.classList.remove("hidden");
-      strip.innerHTML = `<span class="text-[11px] text-gray-400">★ 관심:</span>` + state.bookmarks.map((b, idx) => `
-        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 text-xs rounded-full bg-gray-100 text-gray-800">
-          <button type="button" data-bm-idx="${idx}" class="bm-jump hover:underline font-medium">${b.label}</button>
-          <button type="button" data-bm-del="${idx}" class="bm-del text-gray-400 hover:text-red-600 ml-0.5 font-bold" aria-label="삭제">×</button>
-        </span>
-      `).join("");
-    }
-
-    function renderPortfolio(metrics) {
-      const grid = document.getElementById("portfolioGrid");
-      const slots = [
-        { id: "ga", name: "가군", accent: "border-t-4 border-t-[#111827]" },
-        { id: "na", name: "나군", accent: "border-t-4 border-t-[#FFC600]" },
-        { id: "da", name: "다군", accent: "border-t-4 border-t-[#D9A400]" },
-      ];
-      const counts = { 안전: 0, 적정: 0, 소신: 0, 도전: 0, 위험: 0 };
-      let filled = 0;
-
-      grid.innerHTML = slots.map(sl => {
-        const item = state.portfolio[sl.id];
-        if (!item) {
-          return `
-            <div class="rounded-2xl border border-dashed border-gray-300 bg-gray-50/70 p-4 flex flex-col justify-between min-h-[146px]">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#111827] text-[#FFC600]">${sl.name}</span>
-                <span class="text-[11px] text-gray-400">미지정</span>
-              </div>
-              <p class="text-xs text-gray-500 my-3">상단에서 대학·학과를 선택한 뒤 <strong>+${sl.name} 담기</strong>를 누르면 이곳에 고정됩니다.</p>
-              <button type="button" data-slot="${sl.id}" class="assign-slot-btn w-full py-1.5 text-xs font-bold rounded-xl border border-gray-300 bg-white hover:bg-[#FFFBEB] transition">
-                현재 선택 학과로 채우기
-              </button>
-            </div>
-          `;
-        }
-        filled++;
-        const t = resolveTarget(item.univ, item.type, item.key);
-        const sdArr = getActiveSdArray(t.uObj, t.sd3);
-        const li = getLatestIdx(t.ma3);
-        const ma = t.ma3[li];
-        const sd = sdArr[li] !== null && sdArr[li] !== undefined ? sdArr[li] : 0;
-        const v = classifyZone(metrics.avgPct, ma, sd);
-        if (counts[v.group] !== undefined) counts[v.group]++;
-
-        return `
-          <div class="rounded-2xl border border-gray-200 ${sl.accent} bg-white p-4 shadow-sm flex flex-col justify-between gap-2">
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex items-center gap-1.5">
-                <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-[#111827] text-[#FFC600]">${sl.name}</span>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${v.badgeClass}">${v.label}</span>
-              </div>
-              <button type="button" data-clear-slot="${sl.id}" class="clear-slot-btn text-xs text-gray-400 hover:text-red-600 font-bold" title="카드 비우기">×</button>
-            </div>
-            <div>
-              <button type="button" data-jump-slot="${sl.id}" class="jump-slot-btn text-left text-sm font-bold text-[#111827] hover:underline leading-snug">
-                ${t.title}
-              </button>
-              <div class="text-[11px] text-gray-500 mt-1">
-                MA3 <strong>${ma !== null ? ma.toFixed(2) : "-"}</strong> · σ=${sd.toFixed(2)} · 차이 <strong>${ma !== null ? ((metrics.avgPct - ma >= 0 ? "+" : "") + (metrics.avgPct - ma).toFixed(2) + "p") : "-"}</strong>
-              </div>
-            </div>
-            <input type="text" data-memo-slot="${sl.id}" value="${(item.memo || "").replace(/"/g, "&quot;")}"
-              placeholder="전략 메모 (예: 추합 가능성 체크)"
-              class="slot-memo w-full px-2.5 py-1.5 text-xs rounded-lg border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:border-[#111827]" />
-          </div>
-        `;
-      }).join("");
-
-      const badge = document.getElementById("portfolioBalanceBadge");
-      if (!filled) {
-        badge.textContent = "가·나·다군 카드를 담아보세요";
-      } else {
-        const parts = Object.entries(counts).filter(([, c]) => c > 0).map(([k, c]) => `${k} ${c}`);
-        badge.textContent = `조합 밸런스 (${filled}/3): ${parts.join(" · ")}`;
-      }
-    }
-
-    function renderDdays() {
-      const container = document.getElementById("ddayList");
-      if (!state.ddays.length) {
-        container.innerHTML = `<div class="col-span-full text-xs text-gray-400 py-3">등록된 입시 D-Day 일정이 없습니다.</div>`;
-        return;
-      }
-      const now = new Date();
-      const sorted = [...state.ddays].sort((a, b) => new Date(a.date) - new Date(b.date));
-      container.innerHTML = sorted.map(item => {
-        const dt = new Date(item.date);
-        const diffDays = Math.ceil((dt.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
-        const dLabel = diffDays > 0 ? `D-${diffDays}` : (diffDays === 0 ? "D-DAY" : `D+${Math.abs(diffDays)}`);
-        const dClass = diffDays <= 7 && diffDays >= 0 ? "bg-red-600 text-white" : "bg-[#111827] text-[#FFC600]";
-        const formatted = isNaN(dt.getTime()) ? item.date : dt.toLocaleString("ko-KR", { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
-        return `
-          <div class="rounded-xl border border-gray-200 bg-gray-50/70 p-3 flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${dClass}">${dLabel}</span>
-                <span class="text-xs font-bold text-[#111827] truncate">${item.title}</span>
-              </div>
-              <div class="text-[11px] text-gray-500 mt-1">${formatted}</div>
-            </div>
-            <div class="flex items-center gap-1 shrink-0">
-              <button type="button" data-notify-id="${item.id}" class="dday-notify px-2 py-1 text-[11px] font-semibold rounded-lg bg-white border border-gray-300 hover:bg-[#FFFBEB]" title="알림/캘린더 등록">🔔</button>
-              <button type="button" data-del-id="${item.id}" class="dday-del px-2 py-1 text-xs font-bold text-gray-400 hover:text-red-600" title="삭제">×</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    async function generateAndShareReportCard() {
-      const m = computeStudentMetrics();
-      const t = getTargetObject();
-      const sdArr = getActiveSdArray(t.uObj, t.sd3);
-      const li = getLatestIdx(t.ma3);
-      const ma = t.ma3[li];
-      const sd = sdArr[li] !== null && sdArr[li] !== undefined ? sdArr[li] : 0;
-      const v = classifyZone(m.avgPct, ma, sd);
-
-      const canvas = document.createElement("canvas");
-      canvas.width = 1080;
-      canvas.height = 1350;
-      const ctx = canvas.getContext("2d");
-
-      // Background
-      ctx.fillStyle = "#F8F9FA";
-      ctx.fillRect(0, 0, 1080, 1350);
-
-      // Header (Signature Black + Gold Bar)
-      ctx.fillStyle = "#111827";
-      ctx.fillRect(0, 0, 1080, 260);
-      ctx.fillStyle = "#FFC600";
-      ctx.fillRect(0, 260, 1080, 14);
-
-      // Load Emblem if possible
-      try {
-        const img = new Image();
-        img.src = "./assets/jesuaby-emblem.png";
-        await new Promise((res, rej) => { img.onload = res; img.onerror = rej; setTimeout(res, 600); });
-        if (img.complete && img.naturalWidth) {
-          ctx.drawImage(img, 880, 56, 130, 145);
-        }
-      } catch (_) {}
-
-      ctx.fillStyle = "#FFC600";
-      ctx.font = "700 28px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText("재수아비 공식 볼린저 밴드 진단 리포트", 64, 92);
-      ctx.fillStyle = "#FFFFFF";
-      ctx.font = "800 58px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText("입결밴드 정시 진단 카드", 64, 168);
-      ctx.fillStyle = "#D1D5DB";
-      ctx.font = "500 26px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText("모든 대학은 다 좋은 대학입니다 · www.jesuaby.com", 64, 222);
-
-      // Target Card
-      ctx.fillStyle = "#FFFFFF";
-      ctx.fillRect(56, 314, 968, 300);
-      ctx.strokeStyle = "#E5E7EB";
-      ctx.lineWidth = 2;
-      ctx.strokeRect(56, 314, 968, 300);
-
-      ctx.fillStyle = "#6B7280";
-      ctx.font = "600 26px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText(`선택 목표 (${YEARS[li]} 기준)`, 96, 370);
-      ctx.fillStyle = "#111827";
-      ctx.font = "800 44px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText(t.title.slice(0, 26), 96, 434);
-
-      // Verdict Pill
-      ctx.fillStyle = v.hex || "#111827";
-      ctx.fillRect(96, 474, 240, 82);
-      ctx.fillStyle = "#FFFFFF";
-      ctx.font = "800 40px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText(`판정: ${v.label}`, 124, 529);
-
-      ctx.fillStyle = "#111827";
-      ctx.font = "700 34px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText(`내 평균백분위: ${m.avgPct.toFixed(2)}`, 380, 506);
-      ctx.fillStyle = "#4B5563";
-      ctx.font = "600 28px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText(`MA3 ${ma !== null ? ma.toFixed(2) : "-"}  |  σ = ${sd.toFixed(2)}  |  Z = ${v.z !== null ? (v.z >= 0 ? "+" : "") + v.z.toFixed(2) + "σ" : "-"}`, 380, 554);
-
-      // 5-Zone Bar
-      ctx.fillStyle = "#FFFFFF";
-      ctx.fillRect(56, 646, 968, 220);
-      ctx.strokeRect(56, 646, 968, 220);
-      ctx.fillStyle = "#111827";
-      ctx.font = "700 28px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText("3개년 이동 볼린저 밴드 5단계 전략 컷라인", 96, 702);
-
-      const zones = [
-        { k: "위험(-2σ)", val: ma - 2 * sd, c: "#DC2626" },
-        { k: "도전(-1.5σ)", val: ma - 1.5 * sd, c: "#EA580C" },
-        { k: "소신(-1σ)", val: ma - sd, c: "#D97706" },
-        { k: "중심(MA3)", val: ma, c: "#111827" },
-        { k: "적정(+1σ)", val: ma + sd, c: "#2563EB" },
-        { k: "안전(+1.5σ)", val: ma + 1.5 * sd, c: "#059669" },
-      ];
-      zones.forEach((z, idx) => {
-        const bx = 86 + idx * 154;
-        ctx.fillStyle = "#F9FAFB";
-        ctx.fillRect(bx, 730, 140, 106);
-        ctx.fillStyle = z.c;
-        ctx.font = "700 20px -apple-system, BlinkMacSystemFont, sans-serif";
-        ctx.fillText(z.k, bx + 12, 766);
-        ctx.fillStyle = "#111827";
-        ctx.font = "800 30px -apple-system, BlinkMacSystemFont, sans-serif";
-        ctx.fillText(ma !== null ? z.val.toFixed(2) : "-", bx + 12, 814);
-      });
-
-      // Portfolio Summary Box
-      ctx.fillStyle = "#FFFFFF";
-      ctx.fillRect(56, 898, 968, 270);
-      ctx.strokeRect(56, 898, 968, 270);
-      ctx.fillStyle = "#111827";
-      ctx.font = "700 28px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText("내 가·나·다군 정시 지원 포트폴리오", 96, 954);
-
-      const pSlots = [["가군", state.portfolio.ga], ["나군", state.portfolio.na], ["다군", state.portfolio.da]];
-      pSlots.forEach(([sname, item], idx) => {
-        const py = 1012 + idx * 52;
-        ctx.fillStyle = "#111827";
-        ctx.font = "700 26px -apple-system, BlinkMacSystemFont, sans-serif";
-        if (!item) {
-          ctx.fillStyle = "#9CA3AF";
-          ctx.fillText(`${sname}: 미지정`, 96, py);
-        } else {
-          const pt = resolveTarget(item.univ, item.type, item.key);
-          const psd = getActiveSdArray(pt.uObj, pt.sd3);
-          const pli = getLatestIdx(pt.ma3);
-          const pv = classifyZone(m.avgPct, pt.ma3[pli], psd[pli]);
-          ctx.fillText(`${sname}: ${pt.title.slice(0, 26)}`, 96, py);
-          ctx.fillStyle = pv.hex || "#111827";
-          ctx.fillText(`[${pv.label}]`, 840, py);
-        }
-      });
-
-      // Footer
-      ctx.fillStyle = "#111827";
-      ctx.fillRect(0, 1218, 1080, 132);
-      ctx.fillStyle = "#FFC600";
-      ctx.font = "700 28px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText("https://www.jesuaby.com  |  유튜브 @Jesuaby", 64, 1296);
-
-      const dataUrl = canvas.toDataURL("image/png");
-      const summary = `[입결밴드] ${t.title} | 내 평균백분위 ${m.avgPct.toFixed(2)} | 판정: ${v.label} (https://www.jesuaby.com)`;
-      const res = await window.JesuabyNative.shareImageDataUrl({
-        dataUrl,
-        filename: `jesuaby-report-${Date.now()}.png`,
-        title: "재수아비 입결밴드 진단 카드",
-        text: summary,
-      });
-      if (res.mode === "download") showToast("진단 리포트 카드 PNG가 저장되었습니다.");
-      else if (res.ok) showToast("진단 리포트 카드를 공유했습니다.");
-    }
-
-    function renderAll() {
-      saveState();
-      const target = getTargetObject();
-      const uObj = target.uObj;
-      document.documentElement.style.setProperty("--brand", uObj.c);
-      document.getElementById("headerUnivBadge").textContent = `${uObj.u} · ${uObj.g}`;
-      renderUnivBar();
-      renderBookmarkStrip();
-
-      const metrics = computeStudentMetrics();
-      const sdArr = getActiveSdArray(uObj, target.sd3);
-      const latIdx = getLatestIdx(target.ma3);
-      const latYr = YEARS[latIdx];
-      const latMa = target.ma3[latIdx];
-      const latSd = sdArr[latIdx] !== null && sdArr[latIdx] !== undefined ? sdArr[latIdx] : 0;
-      const verdict = classifyZone(metrics.avgPct, latMa, latSd);
-
-      document.getElementById("kpiStudentAvg").textContent = metrics.avgPct.toFixed(2);
-      document.getElementById("kpiStudentSub").textContent =
-        `국 ${metrics.kor.pct.toFixed(1)} · 수 ${metrics.math.pct.toFixed(1)} · 탐평균 ${((metrics.inq1.pct + metrics.inq2.pct) / 2).toFixed(1)}`;
-      document.getElementById("kpiTargetMa").textContent = latMa !== null ? latMa.toFixed(2) : "-";
-      document.getElementById("kpiTargetMeta").textContent = `${target.title} (${latYr} 기준)`;
-
-      const sdModeLabel = { self: "자체 3년 이동 σ", hum: `${uObj.u} 문과 σ`, nat: `${uObj.u} 이과 σ`, all: `${uObj.u} 전체 σ` }[state.sdMode];
-      document.getElementById("kpiTargetSd").textContent = `σ = ${latSd.toFixed(2)}`;
-      document.getElementById("kpiTargetZ").textContent =
-        verdict.z !== null ? `${sdModeLabel} · Z = ${verdict.z >= 0 ? "+" : ""}${verdict.z.toFixed(2)}σ` : `${sdModeLabel} · 차이 ${(metrics.avgPct - (latMa || 0)).toFixed(2)}`;
-
-      const vBadge = document.getElementById("kpiVerdictBadge");
-      vBadge.textContent = verdict.label;
-      vBadge.className = `inline-block px-3 py-1 rounded-full text-sm font-bold ${verdict.badgeClass}`;
-      document.getElementById("kpiVerdictNote").textContent =
-        latMa !== null ? `중심선 대비 ${(metrics.avgPct - latMa) >= 0 ? "+" : ""}${(metrics.avgPct - latMa).toFixed(2)}p` : "데이터 부족";
-
-      const fmt = v => (latMa !== null ? v.toFixed(2) : "-");
-      document.getElementById("zM2").textContent = fmt(latMa - 2 * latSd);
-      document.getElementById("zM15").textContent = fmt(latMa - 1.5 * latSd);
-      document.getElementById("zM1").textContent = fmt(latMa - latSd);
-      document.getElementById("zMA").textContent = fmt(latMa);
-      document.getElementById("zP1").textContent = fmt(latMa + latSd);
-      document.getElementById("zP15").textContent = fmt(latMa + 1.5 * latSd);
-      document.getElementById("zP2").textContent = fmt(latMa + 2 * latSd);
-
-      document.getElementById("bbChartTitle").textContent = `${target.title} · 3개년 이동 볼린저 밴드`;
-      document.getElementById("bbChartSubtitle").textContent = `${target.meta} | 적용 기준: ${sdModeLabel}`;
-
-      const calcBand = mult => target.ma3.map((m, i) => {
-        if (m === null || m === undefined) return null;
-        const s = sdArr[i] !== null && sdArr[i] !== undefined ? sdArr[i] : 0;
-        return Number((m + mult * s).toFixed(2));
-      });
-      const p2 = calcBand(2), p15 = calcBand(1.5), p1 = calcBand(1);
-      const m1 = calcBand(-1), m15 = calcBand(-1.5), m2 = calcBand(-2);
-      const studentLine = YEARS.map(() => metrics.avgPct);
-      const studentPoint = YEARS.map((_, i) => (i === latIdx ? metrics.avgPct : null));
-
-      const allVals = [...target.actual, ...p2, ...m2, metrics.avgPct].filter(v => v !== null && v !== undefined && !isNaN(v));
-      const yMin = Math.max(0, Math.floor(Math.min(...allVals) - 1.5));
-      const yMax = Math.min(102, Math.ceil(Math.max(...allVals) + 1.5));
-
-      const ctxBB = document.getElementById("bollingerChart").getContext("2d");
-      if (bollingerChart) bollingerChart.destroy();
-      bollingerChart = new Chart(ctxBB, {
-        type: "line",
-        data: {
-          labels: YEARS.map(String),
-          datasets: [
-            { label: "+2σ 상한", data: p2, borderColor: "rgba(16, 185, 129, 0.35)", borderWidth: 1, borderDash: [3, 3], pointRadius: 0, fill: false, tension: 0.25 },
-            { label: "+1.5σ 안전", data: p15, borderColor: "rgba(16, 185, 129, 0.75)", backgroundColor: "rgba(16, 185, 129, 0.08)", borderWidth: 1.5, pointRadius: 0, fill: "+1", tension: 0.25 },
-            { label: "+1σ 적정", data: p1, borderColor: "rgba(59, 130, 246, 0.8)", backgroundColor: "rgba(59, 130, 246, 0.09)", borderWidth: 1.5, pointRadius: 0, fill: "+1", tension: 0.25 },
-            { label: "중심선(3년 MA)", data: target.ma3, borderColor: "#334155", borderWidth: 2, borderDash: [6, 4], pointRadius: 2.5, pointBackgroundColor: "#334155", fill: false, tension: 0.25 },
-            { label: "-1σ 소신", data: m1, borderColor: "rgba(245, 158, 11, 0.85)", backgroundColor: "rgba(245, 158, 11, 0.09)", borderWidth: 1.5, pointRadius: 0, fill: "-1", tension: 0.25 },
-            { label: "-1.5σ 도전", data: m15, borderColor: "rgba(249, 115, 22, 0.85)", backgroundColor: "rgba(249, 115, 22, 0.09)", borderWidth: 1.5, pointRadius: 0, fill: "-1", tension: 0.25 },
-            { label: "-2σ 위험", data: m2, borderColor: "rgba(239, 68, 68, 0.8)", backgroundColor: "rgba(239, 68, 68, 0.08)", borderWidth: 1.2, borderDash: [3, 3], pointRadius: 0, fill: "-1", tension: 0.25 },
-            { label: "실제 입결(70%컷)", data: target.actual, borderColor: uObj.c, backgroundColor: uObj.c, borderWidth: 3, pointRadius: 4, pointHoverRadius: 6, fill: false, tension: 0.2 },
-            { label: "내 성적 기준선", data: studentLine, borderColor: "#2563EB", borderWidth: 1.8, borderDash: [5, 5], pointRadius: 0, fill: false },
-            { label: "내 성적 위치", data: studentPoint, borderColor: "#1D4ED8", backgroundColor: "#2563EB", pointStyle: "rectRot", pointRadius: 9, pointHoverRadius: 11, showLine: false },
-          ],
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          interaction: { mode: "index", intersect: false },
-          plugins: {
-            legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 }, padding: 10 } },
-            tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y !== null ? ctx.parsed.y.toFixed(2) : "-"}` } }
-          },
-          scales: {
-            y: { min: yMin, max: yMax, title: { display: true, text: "백분위 (70%컷)", font: { size: 11 } }, grid: { color: "#f1f5f9" } },
-            x: { grid: { display: false } }
-          }
-        }
-      });
-
-      renderPortfolio(metrics);
-      renderDistChart(metrics, uObj.c);
-      renderScanner(metrics);
-      renderDdays();
-    }
-
-    function renderDistChart(metrics, accentColor) {
-      let subjName = "국어", info = metrics.kor;
-      if (state.distTab === "math") { subjName = "수학"; info = metrics.math; }
-      else if (state.distTab === "inq1") { subjName = state.inq1Subj; info = metrics.inq1; }
-      else if (state.distTab === "inq2") { subjName = state.inq2Subj; info = metrics.inq2; }
-
-      const ds = CSAT_DATA[subjName];
-      if (!ds) return;
-
-      document.getElementById("distSubjInfo").textContent = `${subjName} (${ds.total.toLocaleString()}명)`;
-      document.getElementById("distScoreInfo").textContent = `표점 ${info.score} · 백분위 ${info.pct.toFixed(1)}`;
-      document.getElementById("distCountInfo").textContent = `${info.count.toLocaleString()}명`;
-      document.getElementById("distCumInfo").textContent = `${info.cum.toLocaleString()}명 (상위 ${info.topPct.toFixed(2)}%)`;
-
-      const labels = ds.points.map(p => String(p[0]));
-      const counts = ds.points.map(p => p[1]);
-      const studentMarker = ds.points.map(p => (p[0] === info.score ? p[1] : null));
-      const barColors = ds.points.map(p => (p[0] === info.score ? accentColor : "rgba(148, 163, 184, 0.35)"));
-
-      const ctxD = document.getElementById("distChart").getContext("2d");
-      if (distChart) distChart.destroy();
-      distChart = new Chart(ctxD, {
-        type: "bar",
-        data: {
-          labels,
-          datasets: [
-            { type: "bar", label: "응시 인원(명)", data: counts, backgroundColor: barColors, borderRadius: 2, barPercentage: 0.95, categoryPercentage: 0.95 },
-            { type: "line", label: "내 성적 위치", data: studentMarker, borderColor: accentColor, backgroundColor: accentColor, pointStyle: "circle", pointRadius: 8, pointHoverRadius: 10, showLine: false }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              callbacks: {
-                title: items => `${subjName} 표준점수 ${items[0].label}점`,
-                label: ctx => {
-                  const pt = ds.points[ctx.dataIndex];
-                  return pt ? `도수: ${pt[1].toLocaleString()}명 | 누적: ${pt[2].toLocaleString()}명 (상위 ${pt[4]}%, 백분위 ${pt[3]})` : "";
-                }
-              }
-            }
-          },
-          scales: {
-            x: { title: { display: true, text: "표준점수", font: { size: 11 } }, grid: { display: false }, ticks: { maxTicksLimit: 16, font: { size: 10 } } },
-            y: { title: { display: true, text: "응시 인원(명)", font: { size: 11 } }, grid: { color: "#f1f5f9" }, ticks: { font: { size: 10 } } }
-          }
-        }
-      });
-    }
-
-    function renderScanner(metrics) {
-      const tbody = document.getElementById("scannerBody");
-      const items = [];
-      for (const uObj of ALL19.univs) {
-        if (state.groupFilter === "current" && uObj.u !== state.univ) continue;
-        if (state.groupFilter !== "all" && state.groupFilter !== "current" && uObj.g !== state.groupFilter) continue;
-        for (const d of uObj.d) {
-          if (state.broadFilter !== "all" && d[3] !== state.broadFilter) continue;
-          const latIdx = getLatestIdx(d[5]);
-          const act = d[4][latIdx], ma = d[5][latIdx];
-          if (act === null || ma === null) continue;
-          const sdArr = state.sdMode === "self" ? d[6] : getActiveSdArray(uObj, d[6]);
-          const sdVal = sdArr[latIdx] !== null && sdArr[latIdx] !== undefined ? sdArr[latIdx] : 0;
-          const v = classifyZone(metrics.avgPct, ma, sdVal);
-          if (state.zoneFilter !== "all" && v.group !== state.zoneFilter) continue;
-          items.push({ uObj, d, act, ma, sdVal, v, diff: Math.abs(metrics.avgPct - ma) });
-        }
-      }
-      items.sort((a, b) => a.diff - b.diff);
-      const top = items.slice(0, 35);
-
-      if (!top.length) {
-        tbody.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-gray-400">선택한 필터 조건에 해당하는 모집단위가 없습니다.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = top.map(({ uObj, d, act, ma, sdVal, v }) => {
-        const isSel = state.univ === uObj.u && state.targetType === "dept" && state.targetKey === d[0];
-        return `
-          <tr data-u="${uObj.u}" data-dept="${d[0].replace(/"/g, "&quot;")}" class="scanner-row cursor-pointer hover:bg-gray-50 transition ${isSel ? "bg-[#FFFBEB] font-semibold" : ""}">
-            <td class="py-2 px-2.5 font-semibold" style="color:${uObj.c}">${uObj.u}</td>
-            <td class="py-2 px-2.5 text-gray-900">${d[0]}</td>
-            <td class="py-2 px-2 text-gray-500 hidden sm:table-cell">${d[1]}</td>
-            <td class="py-2 px-2 text-gray-600">${d[3]}</td>
-            <td class="py-2 px-2 text-right font-mono">${act.toFixed(2)}</td>
-            <td class="py-2 px-2 text-right font-mono font-semibold">${ma.toFixed(2)}</td>
-            <td class="py-2 px-2 text-right font-mono text-gray-500">${sdVal.toFixed(2)}</td>
-            <td class="py-2 px-2.5 text-center"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${v.badgeClass}">${v.label}</span></td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    function buildGlobalSearchIndex() {
-      globalSearchIndex.length = 0;
-      for (const uObj of ALL19.univs) {
-        for (const t of uObj.t) {
-          const lbl = t[1].startsWith(uObj.u) ? t[1] : `${uObj.u} ${t[1]}`;
-          globalSearchIndex.push({ univ: uObj.u, type: "tier", key: `${t[0]}|${t[1]}`, label: lbl, sub: `${uObj.u} · ${t[0]} 평균`, search: `${uObj.u} ${uObj.f} ${t[1]} ${t[0]}`.toLowerCase() });
-        }
-        for (const d of uObj.d) {
-          globalSearchIndex.push({ univ: uObj.u, type: "dept", key: d[0], label: `${uObj.u} ${d[0]}`, sub: `${d[1]} · ${d[3]}`, search: `${uObj.u} ${uObj.f} ${d[0]} ${d[1]} ${d[2]} ${d[3]}`.toLowerCase() });
-        }
-      }
-    }
-
-    function renderDropdown(query) {
-      const dd = document.getElementById("searchDropdown");
-      const tokens = (query || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
-      const matched = !tokens.length
-        ? globalSearchIndex.filter(it => it.univ === state.univ).slice(0, 20)
-        : globalSearchIndex.filter(it => tokens.every(tok => it.search.includes(tok))).slice(0, 25);
-
-      if (!matched.length) {
-        dd.innerHTML = `<div class="px-4 py-3 text-xs text-gray-400">일치하는 대학·모집단위가 없습니다.</div>`;
-      } else {
-        dd.innerHTML = matched.map(it => `
-          <button type="button" data-sel-u="${it.univ}" data-sel-type="${it.type}" data-sel-key="${it.key.replace(/"/g, "&quot;")}" data-sel-label="${it.label.replace(/"/g, "&quot;")}"
-            class="dd-item w-full text-left px-4 py-2 hover:bg-gray-50 flex items-center justify-between gap-2 border-b border-gray-50 last:border-0">
-            <span class="text-sm text-gray-900 font-medium truncate">${it.label}</span>
-            <span class="text-[11px] text-gray-400 shrink-0">${it.sub}</span>
-          </button>
-        `).join("");
-      }
-      dd.classList.remove("hidden");
-    }
-
-    function copyTextFallback(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast("분석 요약이 클립보드에 복사되었습니다.")).catch(() => legacyCopy(text));
-      } else {
-        legacyCopy(text);
-      }
-    }
-
-    function legacyCopy(text) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy"); showToast("분석 요약이 클립보드에 복사되었습니다."); } catch (_) { showToast("복사에 실패했습니다."); }
-      document.body.removeChild(ta);
-    }
-
-    async function init() {
-      await loadState();
-      if (window.JesuabyNative) {
-        const rb = document.getElementById("runtimeBadge");
-        rb.textContent = window.JesuabyNative.isNative ? `APP (${window.JesuabyNative.platform.toUpperCase()})` : "WEB · PWA";
-        window.JesuabyNative.initNativeChrome();
-      }
-
-      const s1 = document.getElementById("inq1Subj");
-      const s2 = document.getElementById("inq2Subj");
-      const opts = INQ_SUBJECTS.map(n => `<option value="${n}">${n}</option>`).join("");
-      s1.innerHTML = opts;
-      s2.innerHTML = opts;
-
-      document.getElementById("korStd").value = state.korStd;
-      document.getElementById("mathStd").value = state.mathStd;
-      s1.value = INQ_SUBJECTS.includes(state.inq1Subj) ? state.inq1Subj : INQ_SUBJECTS[0];
-      s2.value = INQ_SUBJECTS.includes(state.inq2Subj) ? state.inq2Subj : INQ_SUBJECTS[1];
-      document.getElementById("inq1Std").value = state.inq1Std;
-      document.getElementById("inq2Std").value = state.inq2Std;
-      document.getElementById("korPct").value = state.korPct;
-      document.getElementById("mathPct").value = state.mathPct;
-      document.getElementById("inq1Pct").value = state.inq1Pct;
-      document.getElementById("inq2Pct").value = state.inq2Pct;
-      document.getElementById("targetSearch").value = getTargetObject().title;
-
-      const applyMode = mode => {
-        state.inputMode = mode;
-        document.getElementById("stdInputGroup").classList.toggle("hidden", mode !== "std");
-        document.getElementById("pctInputGroup").classList.toggle("hidden", mode !== "pct");
-        document.getElementById("modeStdBtn").classList.toggle("pill-active", mode === "std");
-        document.getElementById("modePctBtn").classList.toggle("pill-active", mode === "pct");
-        renderAll();
-      };
-      document.getElementById("modeStdBtn").addEventListener("click", () => { window.JesuabyNative?.hapticLight(); applyMode("std"); });
-      document.getElementById("modePctBtn").addEventListener("click", () => { window.JesuabyNative?.hapticLight(); applyMode("pct"); });
-      document.getElementById("brandBtn").addEventListener("click", () => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        document.getElementById("targetSearch").focus();
-      });
-
-      // Bookmark toggle
-      document.getElementById("bookmarkBtn").addEventListener("click", () => {
-        window.JesuabyNative?.hapticLight();
-        const t = getTargetObject();
-        const idx = state.bookmarks.findIndex(b => b.univ === state.univ && b.type === state.targetType && b.key === state.targetKey);
-        if (idx >= 0) {
-          state.bookmarks.splice(idx, 1);
-          showToast("관심학과에서 삭제했습니다.");
-        } else {
-          state.bookmarks.unshift({ univ: state.univ, type: state.targetType, key: state.targetKey, label: t.title });
-          if (state.bookmarks.length > 10) state.bookmarks.pop();
-          showToast("관심학과에 저장했습니다.");
-        }
-        saveState();
-        renderBookmarkStrip();
-      });
-
-      document.getElementById("bookmarkStrip").addEventListener("click", e => {
-        const jBtn = e.target.closest(".bm-jump");
-        if (jBtn) {
-          const b = state.bookmarks[Number(jBtn.dataset.bmIdx)];
-          if (!b) return;
-          state.univ = b.univ; state.targetType = b.type; state.targetKey = b.key;
-          document.getElementById("targetSearch").value = b.label;
-          renderAll();
-          return;
-        }
-        const dBtn = e.target.closest(".bm-del");
-        if (dBtn) {
-          state.bookmarks.splice(Number(dBtn.dataset.bmDel), 1);
-          saveState();
-          renderBookmarkStrip();
-        }
-      });
-
-      // Portfolio Assign / Clear / Jump / Memo
-      document.addEventListener("click", e => {
-        const aBtn = e.target.closest(".assign-slot-btn");
-        if (aBtn) {
-          const sl = aBtn.dataset.slot;
-          const t = getTargetObject();
-          state.portfolio[sl] = { univ: state.univ, type: state.targetType, key: state.targetKey, label: t.title, memo: state.portfolio[sl]?.memo || "" };
-          window.JesuabyNative?.hapticSuccess();
-          showToast(`${{ ga: "가군", na: "나군", da: "다군" }[sl]}에 ${t.title}을(를) 담았습니다.`);
-          renderAll();
-          return;
-        }
-        const cBtn = e.target.closest(".clear-slot-btn");
-        if (cBtn) {
-          state.portfolio[cBtn.dataset.clearSlot] = null;
-          window.JesuabyNative?.hapticLight();
-          renderAll();
-          return;
-        }
-        const jBtn = e.target.closest(".jump-slot-btn");
-        if (jBtn) {
-          const it = state.portfolio[jBtn.dataset.jumpSlot];
-          if (!it) return;
-          state.univ = it.univ; state.targetType = it.type; state.targetKey = it.key;
-          document.getElementById("targetSearch").value = it.label;
-          renderAll();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-      });
-
-      document.getElementById("portfolioGrid").addEventListener("input", e => {
-        if (e.target.classList.contains("slot-memo")) {
-          const sl = e.target.dataset.memoSlot;
-          if (state.portfolio[sl]) {
-            state.portfolio[sl].memo = e.target.value;
-            saveState();
-          }
-        }
-      });
-
-      // Report Card PNG Share
-      document.getElementById("shareCardBtn").addEventListener("click", generateAndShareReportCard);
-
-      // Copy Summary (with native share fallback)
-      document.getElementById("copySummaryBtn").addEventListener("click", async () => {
-        const m = computeStudentMetrics();
-        const t = getTargetObject();
-        const sdArr = getActiveSdArray(t.uObj, t.sd3);
-        const li = getLatestIdx(t.ma3);
-        const v = classifyZone(m.avgPct, t.ma3[li], sdArr[li]);
-        const summary = `[재수아비 입결밴드] ${t.title} | 내 평균백분위: ${m.avgPct.toFixed(2)} | ${YEARS[li]} MA3: ${t.ma3[li].toFixed(2)} (σ=${(sdArr[li]||0).toFixed(2)}) | 판정: ${v.label} | https://www.jesuaby.com`;
-        copyTextFallback(summary);
-      });
-
-      // D-Day Form & Actions
-      document.getElementById("ddayForm").addEventListener("submit", async e => {
-        e.preventDefault();
-        const title = document.getElementById("ddayTitle").value.trim();
-        const date = document.getElementById("ddayDate").value;
-        if (!title || !date) return;
-        const id = Math.floor(Date.now() % 1000000);
-        const entry = { id, title, date };
-        state.ddays.push(entry);
-        saveState();
-        renderDdays();
-        document.getElementById("ddayTitle").value = "";
-        const res = await window.JesuabyNative.scheduleReminder({
-          id, title: `[입결밴드] ${title}`, body: "재수아비 입결밴드에서 정시 지원 전략을 확인하세요.", atDate: date
-        });
-        if (res.mode === "native-notification") showToast("기기 로컬 푸시 알림이 예약되었습니다.");
-        else if (res.mode === "ics-download") showToast("일정이 추가되었고 캘린더(.ics) 파일이 다운로드되었습니다.");
-        else showToast("D-Day 일정이 저장되었습니다.");
-      });
-
-      document.getElementById("ddayList").addEventListener("click", async e => {
-        const nBtn = e.target.closest(".dday-notify");
-        if (nBtn) {
-          const item = state.ddays.find(d => String(d.id) === nBtn.dataset.notifyId);
-          if (!item) return;
-          const res = await window.JesuabyNative.scheduleReminder({
-            id: item.id, title: `[입결밴드] ${item.title}`, body: "재수아비 입결밴드 정시 D-Day 알림", atDate: item.date
-          });
-          if (res.mode === "native-notification") showToast("기기 푸시 알림이 등록되었습니다.");
-          else if (res.mode === "ics-download") showToast("캘린더(.ics) 파일이 다운로드되었습니다.");
-          return;
-        }
-        const dBtn = e.target.closest(".dday-del");
-        if (dBtn) {
-          const id = Number(dBtn.dataset.delId);
-          state.ddays = state.ddays.filter(d => d.id !== id);
-          window.JesuabyNative?.cancelReminder(id);
-          saveState();
-          renderDdays();
-          showToast("일정이 삭제되었습니다.");
-        }
-      });
-
-      // University Quick Selector Bar
-      document.getElementById("univBar").addEventListener("click", e => {
-        const btn = e.target.closest(".univ-pill");
-        if (!btn) return;
-        const uname = btn.dataset.univ;
-        const uObj = UNIV_BY_NAME[uname];
-        if (!uObj) return;
-        window.JesuabyNative?.hapticLight();
-        state.univ = uname;
-        state.targetType = "tier";
-        state.targetKey = `${uObj.t[0][0]}|${uObj.t[0][1]}`;
-        document.getElementById("targetSearch").value = uObj.t[0][1];
-        renderAll();
-      });
-
-      const syncAndRender = () => {
-        state.korStd = Number(document.getElementById("korStd").value) || 100;
-        state.mathStd = Number(document.getElementById("mathStd").value) || 100;
-        state.inq1Subj = s1.value;
-        state.inq1Std = Number(document.getElementById("inq1Std").value) || 50;
-        state.inq2Subj = s2.value;
-        state.inq2Std = Number(document.getElementById("inq2Std").value) || 50;
-        state.korPct = Number(document.getElementById("korPct").value) || 0;
-        state.mathPct = Number(document.getElementById("mathPct").value) || 0;
-        state.inq1Pct = Number(document.getElementById("inq1Pct").value) || 0;
-        state.inq2Pct = Number(document.getElementById("inq2Pct").value) || 0;
-        window.JesuabyNative?.hapticLight();
-        renderAll();
-      };
-      document.getElementById("analyzeBtn").addEventListener("click", syncAndRender);
-      document.getElementById("analyzePctBtn").addEventListener("click", syncAndRender);
-      ["korStd", "mathStd", "inq1Subj", "inq1Std", "inq2Subj", "inq2Std", "korPct", "mathPct", "inq1Pct", "inq2Pct"].forEach(id => {
-        document.getElementById(id).addEventListener("change", syncAndRender);
-      });
-
-      // Global Autocomplete
-      const searchEl = document.getElementById("targetSearch");
-      const ddEl = document.getElementById("searchDropdown");
-      searchEl.addEventListener("focus", () => renderDropdown(searchEl.value));
-      searchEl.addEventListener("input", () => renderDropdown(searchEl.value));
-      document.getElementById("clearSearchBtn").addEventListener("click", () => {
-        searchEl.value = ""; renderDropdown(""); searchEl.focus();
-      });
-      ddEl.addEventListener("click", e => {
-        const btn = e.target.closest(".dd-item");
-        if (!btn) return;
-        window.JesuabyNative?.hapticLight();
-        state.univ = btn.dataset.selU;
-        state.targetType = btn.dataset.selType;
-        state.targetKey = btn.dataset.selKey;
-        searchEl.value = btn.dataset.selLabel;
-        ddEl.classList.add("hidden");
-        renderAll();
-      });
-      document.addEventListener("click", e => {
-        if (!e.target.closest("#targetSearch") && !e.target.closest("#searchDropdown") && !e.target.closest("#clearSearchBtn")) {
-          ddEl.classList.add("hidden");
-        }
-      });
-
-      // SD basis toggles
-      document.querySelectorAll(".sd-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          window.JesuabyNative?.hapticLight();
-          state.sdMode = btn.dataset.sd;
-          document.querySelectorAll(".sd-btn").forEach(b => b.classList.toggle("pill-active", b === btn));
-          renderAll();
-        });
-      });
-
-      // Dist tabs
-      document.querySelectorAll(".dist-tab").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.distTab = btn.dataset.dist;
-          document.querySelectorAll(".dist-tab").forEach(b => {
-            b.classList.toggle("tab-active", b === btn);
-            b.classList.toggle("text-gray-500", b !== btn);
-          });
-          renderDistChart(computeStudentMetrics(), UNIV_BY_NAME[state.univ].c);
-        });
-      });
-
-      // Scanner filters
-      document.getElementById("groupFilter").addEventListener("change", e => {
-        state.groupFilter = e.target.value;
-        renderScanner(computeStudentMetrics());
-      });
-      document.getElementById("broadFilter").addEventListener("change", e => {
-        state.broadFilter = e.target.value;
-        renderScanner(computeStudentMetrics());
-      });
-      document.querySelectorAll(".zfilter-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.zoneFilter = btn.dataset.zfilter;
-          document.querySelectorAll(".zfilter-btn").forEach(b => b.classList.toggle("pill-active", b === btn));
-          renderScanner(computeStudentMetrics());
-        });
-      });
-      document.getElementById("scannerBody").addEventListener("click", e => {
-        const row = e.target.closest(".scanner-row");
-        if (!row) return;
-        window.JesuabyNative?.hapticLight();
-        state.univ = row.dataset.u;
-        state.targetType = "dept";
-        state.targetKey = row.dataset.dept;
-        searchEl.value = `${state.univ} ${state.targetKey}`;
-        renderAll();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-
-      applyMode(state.inputMode);
-    }
-
-    async function bootstrap() {
-      try {
-        const [r1, r2] = await Promise.all([
-          fetch("./data/all19_bollinger_data.json"),
-          fetch("./data/csat_2025_dist.json"),
-        ]);
-        if (!r1.ok || !r2.ok) throw new Error(`HTTP ${r1.status}/${r2.status}`);
-        ALL19 = await r1.json();
-        CSAT_DATA = await r2.json();
-        YEARS = ALL19.years;
-        UNIV_BY_NAME = Object.fromEntries(ALL19.univs.map(u => [u.u, u]));
-        INQ_SUBJECTS = Object.keys(CSAT_DATA).filter(k => k !== "국어" && k !== "수학");
-        buildGlobalSearchIndex();
-        await init();
-        document.getElementById("loadingOverlay").classList.add("hidden");
-        window.JesuabyNative?.hideSplash();
-      } catch (err) {
-        document.getElementById("loadingMsg").textContent = "데이터를 불러오지 못했습니다.";
-        const errEl = document.getElementById("loadingErr");
-        errEl.textContent = "HTTPS 웹서버 또는 Capacitor 앱 환경에서 열어주세요. (" + err.message + ")";
-        errEl.classList.remove("hidden");
-      }
-
-      if ("serviceWorker" in navigator && !window.JesuabyNative?.isNative) {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      }
-    }
-
-    window.addEventListener("DOMContentLoaded", bootstrap);
-  </script>
+  }
+  renderCompareColumns();
+}
+
+function syncCompareSlider(val) {
+  document.getElementById('compareScoreVal').textContent = Number(val).toFixed(1) + '점';
+  renderCompareColumns();
+}
+
+function renderCompareColumns() {
+  const data = STATE.compareShards[STATE.activeCompareId];
+  if (!data) return;
+  const score = parseFloat(document.getElementById('compareScoreRange').value);
+  const track = document.getElementById('compareTrackFilter').value;
+  const movedOnly = document.getElementById('compareMovedOnly').checked;
+
+  document.getElementById('compareColumnsGrid').innerHTML = data.columns.map(col => {
+    const filtered = col.depts.filter(d => {
+      if (track !== '전체' && d.track !== track) return false;
+      if (movedOnly && !d.is_moved) return false;
+      return true;
+    });
+    const rows = filtered.slice(0, 25).map(d => {
+      const ev = evalScoreBand(score, { band_safe: d.pred_2027 + 0.8, band_fit: d.pred_2027, band_bold: d.line_bold, band_reach: d.line_reach });
+      return `<div style="padding:8px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:6px;">
+        <div>
+          <div style="font-weight:800;font-size:13px;">${d.dept} ${d.is_moved ? `<span class="badge b-warn">군 이동 주의</span>` : ''}</div>
+          <div style="font-size:11.5px;color:var(--text-muted)">2027 예측 ${d.pred_2027?.toFixed(2) ?? '-'} · 소신 ${d.line_bold?.toFixed(2) ?? '-'} · 충원 ${d.fill_rate ?? 0}%</div>
+        </div>
+        <span class="badge ${ev.cls}">${ev.label}</span>
+      </div>`;
+    }).join('') || `<div style="padding:14px 0;font-size:12.5px;color:var(--text-muted)">조건에 맞는 모집단위가 없습니다.</div>`;
+
+    return `<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <h3 style="margin:0;font-size:16px;">${col.univ} ${col.gun}군</h3>
+        <span class="badge b-muted">${col.summary.dept_count}개 학과</span>
+      </div>
+      <div style="font-size:12px;color:var(--text-sub);margin-bottom:10px;">2027 예측평균 <strong>${col.summary.avg_pred_2027?.toFixed(2) ?? '-'}</strong> · 중앙 충원율 ${col.summary.median_fill_rate ?? '-'}%</div>
+      <div style="max-height:420px;overflow-y:auto;">${rows}</div>
+    </div>`;
+  }).join('');
+}
+
+// ===== PERSONALIZED REPORT =====
+function renderMyReport() {
+  const wrap = document.getElementById('myReportBody');
+  if (!STATE.myScore) {
+    wrap.innerHTML = `<div class="card" style="text-align:center;padding:36px 20px;">
+      <h3 style="margin-bottom:8px;">아직 입력된 내 성적이 없습니다</h3>
+      <p style="margin-bottom:16px;">국어·수학·탐구 백분위와 영어 등급을 입력하시면 전국 203개 대학 중 내 점수대별 안정·적정·소신·도전 라인과 맞춤 A4 리포트를 즉시 생성합니다.</p>
+      <button class="btn-gold" onclick="openScoreModal()">🎯 내 성적 입력하기</button>
+    </div>`;
+    return;
+  }
+  const s = STATE.myScore;
+  const univs = (STATE.bollingerIndex?.univs || []).filter(u => u.quota_2026 >= 100 && u.score_2026 != null);
+  const buckets = { safe: [], fit: [], bold: [], reach: [] };
+  univs.forEach(u => {
+    const ev = evalScoreBand(s.avg, u);
+    if (ev.tier === 1 && s.avg - u.score_2026 <= 6) buckets.safe.push(u);
+    else if (ev.tier === 2) buckets.fit.push(u);
+    else if (ev.tier === 3) buckets.bold.push(u);
+    else if (ev.tier === 4) buckets.reach.push(u);
+  });
+
+  const renderBucket = (title, cls, arr) => `<div class="card">
+    <span class="badge ${cls}" style="margin-bottom:8px;">${title} (${arr.length}개교)</span>
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      ${arr.slice(0, 8).map(u => `<div style="display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px solid var(--border);cursor:pointer;" onclick="openUnivDetail('${u.slug}')">
+        <span><strong>${u.name}</strong> <span style="font-size:11px;color:var(--text-muted)">${u.region}</span></span>
+        <span style="font-weight:800;color:var(--gold-deep)">${u.score_2026.toFixed(2)}</span>
+      </div>`).join('') || '<div style="font-size:12.5px;color:var(--text-muted)">해당 구간 주요 대학 없음</div>'}
+    </div>
+  </div>`;
+
+  const favHtml = STATE.favorites.length
+    ? STATE.favorites.map(f => `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;">
+        <span>★ <strong>${f.label}</strong></span>
+        <span>2026 기준 ${f.score ? Number(f.score).toFixed(2) : '-'}</span>
+      </div>`).join('')
+    : '<p style="font-size:12.5px;color:var(--text-muted);margin:0;">볼린저 조회기에서 관심 대학/학과 옆 ☆ 버튼을 누르면 이곳에 자동 집계됩니다.</p>';
+
+  wrap.innerHTML = `
+    <div class="card" style="margin-bottom:16px;border-left:5px solid #FFC600;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <div style="font-size:12px;font-weight:800;color:var(--gold-deep);">개인화 요약 카드 · 작성일 ${s.savedAt}</div>
+          <h3 style="margin:4px 0 0;font-size:20px;">국·수·탐 참고 평균 <span style="color:var(--gold-deep)">${s.avg.toFixed(2)}점</span> (영어 ${s.eng}등급 · ${s.track})</h3>
+        </div>
+        <div style="font-size:12.5px;color:var(--text-sub);">국어 ${s.kor} · 수학 ${s.math} · 탐구평균 ${s.tamAvg} (탐1 ${s.tam1} / 탐2 ${s.tam2})</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:16px;">
+      ${renderBucket('안전 구간 (근접 안정)', 'b-safe', buckets.safe)}
+      ${renderBucket('적정 구간', 'b-fit', buckets.fit)}
+      ${renderBucket('소신 구간', 'b-bold', buckets.bold)}
+      ${renderBucket('도전 구간', 'b-reach', buckets.reach)}
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h3 style="margin-bottom:8px;">★ 내가 저장한 관심 대학 · 학과 (${STATE.favorites.length}건)</h3>
+      ${favHtml}
+    </div>
+
+    <div class="member-banner web-only-cta" style="margin-top:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <div style="font-size:12px;font-weight:800;color:#FFC600;">심층 분석 · 1:1 사례 채택 안내</div>
+          <div style="font-size:15px;font-weight:800;margin-top:3px;">내 점수대 대학의 12~16쪽 심층 PDF 보고서와 성적 사례 라이브 점검은 유튜브 멤버십에서 제공합니다.</div>
+        </div>
+        <a class="btn-gold" href="https://www.youtube.com/channel/UCiUl3HtI-BANFACHBU8FNJA/join" target="_blank" rel="noopener">유튜브 멤버십 보기 →</a>
+      </div>
+    </div>
+  `;
+}
+
+document.addEventListener('DOMContentLoaded', initApp);
+</script>
+<div id="appToast" style="position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:#111827;color:#FFC600;border:1px solid #FFC600;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:800;z-index:200;display:none;box-shadow:0 10px 30px rgba(0,0,0,0.3);"></div>
 </body>
 </html>
