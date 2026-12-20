@@ -629,17 +629,17 @@
     </a>
 
     <nav class="nav-pills" aria-label="주요 메뉴">
-      <button class="nav-btn active" data-view="home" onclick="switchView('home')">대문</button>
-      <button class="nav-btn" data-view="bollinger" onclick="switchView('bollinger')">입결 볼린저</button>
-      <button class="nav-btn" data-view="candle" onclick="switchView('candle')">전체 대학 캔들</button>
+      <button class="nav-btn active" data-view="home" onclick="switchView('home')">처음으로</button>
+      <button class="nav-btn" data-view="candle" onclick="switchView('candle')">전체 대학 배치표</button>
+      <button class="nav-btn" data-view="bollinger" onclick="switchView('bollinger')">7개년 입결 볼린저챠트</button>
       <button class="nav-btn" data-view="reports" onclick="switchView('reports')">대학·비교 리포트</button>
       <button class="nav-btn" data-view="compare" onclick="switchView('compare')">2027 3열 비교</button>
-      <button class="nav-btn" data-view="myreport" onclick="switchView('myreport')">내 맞춤 리포트</button>
+      <button class="nav-btn" data-view="myreport" onclick="switchView('myreport')">나의 맞춤 리포트</button>
     </nav>
 
     <div class="header-actions">
       <button id="btnScoreOpen" class="chip-btn" onclick="openScoreModal()">내 성적 입력</button>
-      <button id="btnEnvToggle" class="chip-btn" onclick="toggleEnv()" title="웹(www.jesuaby.com) vs 앱(Capacitor) 분기 테스트">웹 모드</button>
+      <button id="btnEnvToggle" class="chip-btn" onclick="toggleEnv()" title="웹(www.jesuaby.com) vs 앱(Capacitor)">웹 모드</button>
       <button id="btnThemeToggle" class="chip-btn" onclick="toggleTheme()" title="라이트/다크 전환">다크</button>
       <a class="btn-member-top web-only-cta" href="https://www.youtube.com/channel/UCiUl3HtI-BANFACHBU8FNJA/join" target="_blank" rel="noopener">유튜브 멤버십</a>
     </div>
@@ -670,14 +670,14 @@
 
       <div class="quick-chips">
         <button class="q-chip gold" onclick="openScoreModal()">🎯 내 성적 입력 · 맞춤 리포트</button>
-        <button class="q-chip gold" onclick="switchView('candle')">🕯️ 전체 대학 캔들 배치표 (26·203개교)</button>
+        <button class="q-chip gold" onclick="switchView('candle')">🕯️ 전체 대학 캔들 배치표 (203개교)</button>
         <button class="q-chip gold" onclick="openReportModal('yonsei')">🔥 연세대 2027</button>
         <button class="q-chip gold" onclick="openReportModal('khu')">경희대 2027</button>
         <button class="q-chip gold" onclick="openReportModal('hufs')">한국외대 2027</button>
         <button class="q-chip gold" onclick="openReportModal('ewha')">이화여대 2027</button>
         <button class="q-chip gold" onclick="openReportModal('konkuk')">건국대 2027</button>
-        <button class="q-chip" onclick="openClusterReport('khu-hufs-uos')">경외시 3개교 비교 (파일럿)</button>
-        <button class="q-chip" onclick="switchView('compare')">2027 3열 소신 비교</button>
+        <button class="q-chip" onclick="openClusterReport('khu-hufs-uos')">3개 대학 비교</button>
+        <button class="q-chip" onclick="switchView('compare')">3열 소신비교</button>
         <button class="q-chip" onclick="openUnivDetail('snu')">서울대</button>
         <button class="q-chip" onclick="openUnivDetail('korea')">고려대</button>
         <button class="q-chip" onclick="openUnivDetail('yonsei')">연세대</button>
