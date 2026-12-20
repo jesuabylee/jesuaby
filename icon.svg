@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#8B0029"/>
-  <path d="M96 352 Q180 280 256 260 T416 176" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="22" stroke-linecap="round"/>
-  <path d="M96 312 Q180 230 256 210 T416 132" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="14" stroke-dasharray="14 12" stroke-linecap="round"/>
-  <circle cx="384" cy="188" r="20" fill="#60A5FA" stroke="#FFFFFF" stroke-width="8"/>
-  <text x="256" y="318" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif" font-size="210" font-weight="800">입</text>
-</svg>
