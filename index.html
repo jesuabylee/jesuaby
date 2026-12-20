@@ -2913,10 +2913,10 @@ function renderCandleHub(preserveScroll) {
   const baseColW = mode === 'custom' ? Math.max(82, Math.min(116, Math.floor(960 / Math.max(3, items.length)))) : (mode === 'core26' ? 68 : 62);
   const colW = Math.max(38, Math.round(baseColW * zoomScale));
   const showSectorRow = !!sectorSpans;
-  const showLogoRow = items.some(u => u.has_logo);
+  const showLogoRow = true;
 
   const SECTOR_H = showSectorRow ? 26 : 0;
-  const HEADER_H = 44; // univ name + avg/arrow
+  const HEADER_H = 54; // 2-line univ name + avg/arrow (no overlap)
   const LOGO_H = showLogoRow ? 36 : 8;
   const CHART_TOP = SECTOR_H + HEADER_H + LOGO_H + 10;
   const CHART_H = 380;
@@ -3029,17 +3029,58 @@ function renderCandleHub(preserveScroll) {
       p.push(`<line x1="${x0}" y1="${CHART_TOP}" x2="${x0}" y2="${TABLE_TOP + ROW_H*4}" stroke="#F1F5F9" stroke-width="0.8"/>`);
     }
 
-    // Header: University name (with * if footnote) + 3yr avg & arrow
+    // Header: University name (with * if footnote) cleanly wrapped to 2 lines so labels never overlap at 100%
     const dispName = u.short + (u.footnote ? '*' : '');
     const arrowCol = u.up ? '#9A3412' : '#1E3A5F';
     const arrowSym = u.up ? '▲' : '▼';
-    p.push(`<text x="${cx.toFixed(1)}" y="${SECTOR_H + 17}" text-anchor="middle" font-size="${nameFs}" font-weight="800" fill="#0F172A" style="cursor:pointer" onclick="openUnivDetail('${u.slug}')">${dispName}</text>`);
-    p.push(`<text x="${cx.toFixed(1)}" y="${SECTOR_H + 34}" text-anchor="middle" font-size="${subFs}" font-weight="700" fill="${arrowCol}" style="font-variant-numeric:tabular-nums">${u.avg3.toFixed(1)} ${arrowSym}</text>`);
+    let line1 = dispName, line2 = '';
+    const pIdx = dispName.indexOf('(');
+    if (pIdx > 0) {
+      line1 = dispName.slice(0, pIdx);
+      line2 = dispName.slice(pIdx);
+    } else if (dispName.length >= 6) {
+      const m = dispName.startsWith('국립') ? 2 : (dispName.startsWith('가톨릭') ? 3 : Math.ceil(dispName.length / 2));
+      line1 = dispName.slice(0, m);
+      line2 = dispName.slice(m);
+    }
+    const maxW = Math.max(30, colW - 6);
+    const estW = (str, fs) => {
+      let w = 0;
+      for (const ch of str) w += ch.charCodeAt(0) > 127 ? fs * 0.96 : fs * 0.56;
+      return w;
+    };
+    const fitFs = (str, baseFs) => {
+      const w = estW(str, baseFs);
+      return w <= maxW ? baseFs : Math.max(7.2, +(baseFs * maxW / w).toFixed(1));
+    };
+    const fs1 = fitFs(line1, nameFs);
+    const fs2 = line2 ? fitFs(line2, Math.max(7.8, nameFs - 1)) : 0;
+    if (line2) {
+      p.push(`<text x="${cx.toFixed(1)}" y="${SECTOR_H + 14}" text-anchor="middle" font-size="${fs1}" font-weight="800" fill="#0F172A" style="cursor:pointer" onclick="openUnivDetail('${u.slug}')">${line1}</text>`);
+      p.push(`<text x="${cx.toFixed(1)}" y="${SECTOR_H + 26}" text-anchor="middle" font-size="${fs2}" font-weight="700" fill="#475569" style="cursor:pointer" onclick="openUnivDetail('${u.slug}')">${line2}</text>`);
+      p.push(`<text x="${cx.toFixed(1)}" y="${SECTOR_H + 43}" text-anchor="middle" font-size="${subFs}" font-weight="700" fill="${arrowCol}" style="font-variant-numeric:tabular-nums">${u.avg3.toFixed(1)} ${arrowSym}</text>`);
+    } else {
+      p.push(`<text x="${cx.toFixed(1)}" y="${SECTOR_H + 21}" text-anchor="middle" font-size="${fs1}" font-weight="800" fill="#0F172A" style="cursor:pointer" onclick="openUnivDetail('${u.slug}')">${line1}</text>`);
+      p.push(`<text x="${cx.toFixed(1)}" y="${SECTOR_H + 41}" text-anchor="middle" font-size="${subFs}" font-weight="700" fill="${arrowCol}" style="font-variant-numeric:tabular-nums">${u.avg3.toFixed(1)} ${arrowSym}</text>`);
+    }
 
-    // University logo in pure-white strip above 100-point line
-    if (showLogoRow && u.has_logo) {
-      const lSize = Math.min(28, colW - 8);
-      p.push(`<image href="assets/logos/${u.slug}.png" x="${(cx - lSize/2).toFixed(1)}" y="${(SECTOR_H + HEADER_H + (LOGO_H - lSize)/2).toFixed(1)}" width="${lSize}" height="${lSize}" preserveAspectRatio="xMidYMid meet"/>`);
+    // University logo in pure-white strip above 100-point line (200 real PNG + 3 monogram fallback)
+    if (showLogoRow) {
+      const lSize = Math.min(28, Math.max(18, colW - 6));
+      const ly = SECTOR_H + HEADER_H + (LOGO_H - lSize) / 2;
+      if (u.has_logo) {
+        p.push(`<image href="assets/logos/${u.slug}.png" x="${(cx - lSize/2).toFixed(1)}" y="${ly.toFixed(1)}" width="${lSize}" height="${lSize}" preserveAspectRatio="xMidYMid meet"/>`);
+      } else {
+        const cleanLabel = (u.short || u.name || '').replace(/[()\[\]제0-9캠퍼스대]/g, '').slice(0, 2) || (u.name || '').slice(0, 2);
+        const bgCol = u.up ? '#FFF7ED' : '#EFF6FF';
+        const bdCol = u.up ? '#EA580C' : '#2563EB';
+        const txCol = u.up ? '#9A3412' : '#1E3A5F';
+        const cyLogo = SECTOR_H + HEADER_H + LOGO_H / 2;
+        const r = Math.max(9, lSize / 2 - 1);
+        const mFs = r >= 12 ? 9.5 : 8;
+        p.push(`<circle cx="${cx.toFixed(1)}" cy="${cyLogo.toFixed(1)}" r="${r.toFixed(1)}" fill="${bgCol}" stroke="${bdCol}" stroke-width="1.2"/>`);
+        p.push(`<text x="${cx.toFixed(1)}" y="${(cyLogo + mFs * 0.35).toFixed(1)}" text-anchor="middle" font-size="${mFs}" font-weight="800" fill="${txCol}">${cleanLabel}</text>`);
+      }
     }
 
     // Candle geometry (no double rounding — raw floats used for yPos!)
