@@ -351,7 +351,11 @@
     gap: 10px; padding: 10px 14px; border: 1px solid var(--border);
     border-radius: 12px; background: var(--bg-sub); margin-bottom: 12px;
   }
-  .candle-zoom-group {
+  .candle-ymode-group { display:inline-flex; align-items:center; gap:4px; flex-wrap:wrap; background:#F1F5F9; padding:3px; border-radius:8px; }
+.candle-ymode-group .chip-btn { padding:4px 9px; font-size:11.5px; border:none; background:transparent; color:#475569; font-weight:700; }
+.candle-ymode-group .chip-btn.active { background:#0F172A; color:#FFFFFF; }
+.candle-yrange-badge { font-size:11.5px; font-weight:700; color:#334155; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:6px; padding:3px 8px; font-variant-numeric:tabular-nums; }
+.candle-zoom-group {
     display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;
   }
   .candle-zoom-group input[type="range"] {
@@ -904,6 +908,12 @@
         <span id="candleZoomLabel" style="font-size:12px;font-weight:800;color:var(--text-sub);min-width:44px;">100%</span>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div class="candle-ymode-group" role="group" aria-label="Y축 범위 모드">
+          <button type="button" class="chip-btn active" data-ymode="auto" onclick="setCandleYMode('auto')">자동 맞춤</button>
+          <button type="button" class="chip-btn" data-ymode="fixed" onclick="setCandleYMode('fixed')">전체(0~100)</button>
+          <button type="button" class="chip-btn" data-ymode="viewport" onclick="setCandleYMode('viewport')">스크롤 연동</button>
+        </div>
+        <span id="candleYRangeBadge" class="candle-yrange-badge">Y축: 자동</span>
         <span id="candleCountBadge" style="font-size:12px;font-weight:700;color:var(--text-sub);">표시 대학: 26개교</span>
         <select id="candleSortSelect" class="select-ctrl" style="padding:5px 10px;font-size:12px;" onchange="onCandleSortChange(this.value)" aria-label="정렬 기준">
           <option value="avg">입결 평균순</option>
@@ -1131,7 +1141,9 @@ const STATE = {
   candleSort: 'avg',
   candleCustomSort: 'avg',
   candleCustomSlugs: ['snu', 'yonsei', 'korea', 'sogang', 'skku'],
-  candleZoom: 100
+  candleZoom: 100,
+  candleYMode: 'auto',
+  candleLastYKey: ''
 };
 
 // ===== INIT =====
@@ -2667,6 +2679,75 @@ function stepCandleZoom(delta) {
   setCandleZoom(STATE.candleZoom + delta);
 }
 
+function setCandleYMode(mode) {
+  if (!['auto', 'fixed', 'viewport'].includes(mode)) return;
+  STATE.candleYMode = mode;
+  STATE.candleLastYKey = '';
+  document.querySelectorAll('.candle-ymode-group .chip-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.ymode === mode);
+  });
+  renderCandleHub(true);
+}
+
+function computeCandleYRange(items, allMode) {
+  const yMode = STATE.candleYMode || 'auto';
+  if (yMode === 'fixed') {
+    return {
+      yMin: 0, yMax: 101, dMin: 0, dMax: 100,
+      ticks: [100, 90, 80, 70, 60, 50, 40, 30, 20, 10, 0],
+      label: '0~100'
+    };
+  }
+  let rawMin = Infinity, rawMax = -Infinity;
+  (items || []).forEach(u => {
+    [u.low3, u.chal_lo, u.p10_3, u.avg3].forEach(v => {
+      if (Number.isFinite(v) && v < rawMin) rawMin = v;
+    });
+    [u.high3, u.safe_hi, u.p90_3, u.avg3].forEach(v => {
+      if (Number.isFinite(v) && v > rawMax) rawMax = v;
+    });
+  });
+  if (!Number.isFinite(rawMin) || !Number.isFinite(rawMax)) {
+    return {
+      yMin: 0, yMax: 101, dMin: 0, dMax: 100,
+      ticks: [100, 90, 80, 70, 60, 50, 40, 30, 20, 10, 0],
+      label: '0~100'
+    };
+  }
+  if (STATE.myScore && Number.isFinite(STATE.myScore.avg)) {
+    const ms = STATE.myScore.avg;
+    const span0 = Math.max(10, rawMax - rawMin);
+    if (yMode === 'auto' || (ms >= rawMin - span0 * 0.35 && ms <= rawMax + span0 * 0.35)) {
+      if (ms < rawMin) rawMin = ms;
+      if (ms > rawMax) rawMax = ms;
+    }
+  }
+  const span = Math.max(6, rawMax - rawMin);
+  const pad = Math.max(1.5, Math.min(4.0, span * 0.08));
+  let step = 10;
+  if (span <= 16) step = 2;
+  else if (span <= 42) step = 5;
+
+  let dMin = Math.max(0, Math.floor((rawMin - pad) / step) * step);
+  let dMax = Math.min(100, Math.ceil((rawMax + pad) / step) * step);
+  if (dMax - dMin < step * 2) {
+    dMin = Math.max(0, dMin - step);
+    dMax = Math.min(100, dMax + step);
+  }
+  // Ensure clean tick count (at most ~11 ticks)
+  while (((dMax - dMin) / step) > 10 && step < 20) {
+    step = (step === 2) ? 5 : (step === 5 ? 10 : 20);
+    dMin = Math.max(0, Math.floor((rawMin - pad) / step) * step);
+    dMax = Math.min(100, Math.ceil((rawMax + pad) / step) * step);
+  }
+  const ticks = [];
+  for (let t = dMax; t >= dMin; t -= step) ticks.push(t);
+  if (ticks[ticks.length - 1] !== dMin) ticks.push(dMin);
+  const yMax = dMax >= 100 ? 101 : dMax + Math.max(0.6, (dMax - dMin) * 0.03);
+  const yMin = dMin;
+  return { yMin, yMax, dMin, dMax, ticks, label: `${dMin}~${dMax}` };
+}
+
 // Custom mode helpers (3 ~ 12 univs)
 function refreshCandleQuickUnivs() {
   const regSel = document.getElementById('candleQuickRegion');
@@ -2819,8 +2900,10 @@ function renderCandleHub(preserveScroll) {
   const sortSelInit = document.getElementById('candleSortSelect');
   if (sortSelInit && mode === 'core26') sortSelInit.style.display = 'none';
 
-  // Preserve previous horizontal scroll ratio when zooming
+  // Preserve previous horizontal scroll position (exact px when Y-axis rescales, ratio when zooming)
   const prevVp = area.querySelector('.candle-scroll-viewport');
+  const prevScrollPx = (preserveScroll && prevVp) ? prevVp.scrollLeft : 0;
+  const keepExactPx = (preserveScroll === 'px');
   const prevRatio = (preserveScroll && prevVp && prevVp.scrollWidth > prevVp.clientWidth)
     ? (prevVp.scrollLeft / (prevVp.scrollWidth - prevVp.clientWidth))
     : 0;
@@ -2842,13 +2925,28 @@ function renderCandleHub(preserveScroll) {
   const ROW_H = 22;
   const TOTAL_H = TABLE_TOP + ROW_H * 4 + 12;
 
-  const Y_MIN = 40.0, Y_MAX = 101.0;
-  const yPos = v => CHART_BOT - ((Math.max(Y_MIN, Math.min(Y_MAX, v)) - Y_MIN) / (Y_MAX - Y_MIN)) * CHART_H;
   const AXIS_W = 64;
   const TRACK_W = Math.max(colW * items.length + 12, 320);
 
+  // Pick slice for Y-axis scaling (visible viewport items in 'viewport' mode, else all active items)
+  let scaleItems = items;
+  if (STATE.candleYMode === 'viewport' && prevVp && prevVp.clientWidth > AXIS_W && items.length > 0) {
+    const visStart = Math.max(0, Math.floor(prevScrollPx / colW));
+    const visEnd = Math.min(items.length - 1, Math.ceil((prevScrollPx + (prevVp.clientWidth - AXIS_W)) / colW));
+    if (visEnd >= visStart) scaleItems = items.slice(visStart, visEnd + 1);
+  }
+  const yCfg = computeCandleYRange(scaleItems, mode);
+  const Y_MIN = yCfg.yMin, Y_MAX = yCfg.yMax;
+  STATE.candleLastYKey = `${yCfg.dMin}_${yCfg.dMax}`;
+  const yBadge = document.getElementById('candleYRangeBadge');
+  if (yBadge) {
+    const mTxt = STATE.candleYMode === 'fixed' ? '고정' : (STATE.candleYMode === 'viewport' ? '연동' : '자동');
+    yBadge.textContent = `Y축(${mTxt}): ${yCfg.label}`;
+  }
+  const yPos = v => CHART_BOT - ((Math.max(Y_MIN, Math.min(Y_MAX, v)) - Y_MIN) / (Y_MAX - Y_MIN)) * CHART_H;
+
   // Build Sticky Left Y-Axis SVG
-  const yTicks = [100, 90, 80, 70, 60, 50, 40];
+  const yTicks = yCfg.ticks;
   let axisParts = [];
   axisParts.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${AXIS_W}" height="${TOTAL_H}" style="display:block;font-family:Roboto,'Noto Sans KR',sans-serif;">`);
   axisParts.push(`<rect x="0" y="0" width="${AXIS_W}" height="${TOTAL_H}" fill="#FFFFFF"/>`);
@@ -2869,9 +2967,12 @@ function renderCandleHub(preserveScroll) {
   });
   if (STATE.myScore && Number.isFinite(STATE.myScore.avg)) {
     const ms = STATE.myScore.avg;
-    const myY = yPos(ms);
+    const outHigh = ms > yCfg.yMax;
+    const outLow = ms < yCfg.yMin;
+    const myY = outHigh ? (CHART_TOP + 9) : (outLow ? (CHART_BOT - 9) : yPos(ms));
+    const msLbl = outHigh ? `▲${ms.toFixed(1)}` : (outLow ? `▼${ms.toFixed(1)}` : `★ ${ms.toFixed(1)}`);
     axisParts.push(`<rect x="2" y="${(myY - 9).toFixed(1)}" width="${AXIS_W - 4}" height="18" rx="4" fill="#FFFBEB" stroke="#D9A400" stroke-width="1.2"/>`);
-    axisParts.push(`<text x="${AXIS_W / 2}" y="${(myY + 3.5).toFixed(1)}" text-anchor="middle" font-size="9.2" font-weight="900" fill="#B45309" style="font-variant-numeric:tabular-nums">★ ${ms.toFixed(1)}</text>`);
+    axisParts.push(`<text x="${AXIS_W / 2}" y="${(myY + 3.5).toFixed(1)}" text-anchor="middle" font-size="9.2" font-weight="900" fill="#B45309" style="font-variant-numeric:tabular-nums">${msLbl}</text>`);
   }
   axisParts.push(`</svg>`);
 
@@ -2896,7 +2997,7 @@ function renderCandleHub(preserveScroll) {
   // Horizontal gridlines (40~100)
   yTicks.forEach(t => {
     const yy = yPos(t);
-    const isMajor = (t === 100 || t === 40);
+    const isMajor = (t === yCfg.dMax || t === yCfg.dMin);
     p.push(`<line x1="0" y1="${yy.toFixed(1)}" x2="${TRACK_W}" y2="${yy.toFixed(1)}" stroke="${isMajor ? '#94A3B8' : '#E2E8F0'}" stroke-width="${isMajor ? '1.3' : '0.9'}"/>`);
   });
 
@@ -3006,8 +3107,10 @@ function renderCandleHub(preserveScroll) {
   // Personal score overlay line across all candles (jesuaby_my_score_v1)
   if (STATE.myScore && Number.isFinite(STATE.myScore.avg)) {
     const ms = STATE.myScore.avg;
-    const myY = yPos(ms);
-    p.push(`<line x1="0" y1="${myY.toFixed(1)}" x2="${TRACK_W}" y2="${myY.toFixed(1)}" stroke="#D9A400" stroke-width="2.2" stroke-dasharray="7 4"/>`);
+    if (ms >= yCfg.yMin && ms <= yCfg.yMax) {
+      const myY = yPos(ms);
+      p.push(`<line x1="0" y1="${myY.toFixed(1)}" x2="${TRACK_W}" y2="${myY.toFixed(1)}" stroke="#D9A400" stroke-width="2.2" stroke-dasharray="7 4"/>`);
+    }
   }
 
   p.push(`</svg>`);
@@ -3022,13 +3125,32 @@ function renderCandleHub(preserveScroll) {
   const vp = document.getElementById('candleScrollViewport');
   if (vp) {
     if (preserveScroll && vp.scrollWidth > vp.clientWidth) {
-      vp.scrollLeft = prevRatio * (vp.scrollWidth - vp.clientWidth);
+      vp.scrollLeft = keepExactPx ? prevScrollPx : (prevRatio * (vp.scrollWidth - vp.clientWidth));
     }
-    bindCandleViewportInteractions(vp);
+    bindCandleViewportInteractions(vp, items, colW, AXIS_W, mode);
   }
 }
 
-function bindCandleViewportInteractions(vp) {
+let _candleViewportScrollTimer = null;
+let _candleDragState = { down: false, startX: 0, startScroll: 0, vp: null };
+function _initGlobalCandleDragOnce() {
+  if (window._candleGlobalDragBound) return;
+  window._candleGlobalDragBound = true;
+  window.addEventListener('mousemove', (e) => {
+    if (!_candleDragState.down || !_candleDragState.vp) return;
+    _candleDragState.vp.scrollLeft = _candleDragState.startScroll - (e.pageX - _candleDragState.startX);
+  });
+  window.addEventListener('mouseup', () => {
+    if (_candleDragState.down) {
+      _candleDragState.down = false;
+      if (_candleDragState.vp) _candleDragState.vp.classList.remove('is-dragging');
+      _candleDragState.vp = null;
+    }
+  });
+}
+
+function bindCandleViewportInteractions(vp, items, colW, axisW, mode) {
+  _initGlobalCandleDragOnce();
   // Desktop Ctrl+Wheel Zoom
   vp.addEventListener('wheel', (e) => {
     if (e.ctrlKey || e.metaKey) {
@@ -3037,23 +3159,32 @@ function bindCandleViewportInteractions(vp) {
     }
   }, { passive: false });
 
-  // Desktop Mouse Horizontal Drag Panning
-  let isDown = false, startX = 0, startScroll = 0;
+  // Desktop Mouse Horizontal Drag Panning (single global listener)
   vp.addEventListener('mousedown', (e) => {
     if (e.button !== 0) return;
-    isDown = true;
-    startX = e.pageX;
-    startScroll = vp.scrollLeft;
+    _candleDragState.down = true;
+    _candleDragState.startX = e.pageX;
+    _candleDragState.startScroll = vp.scrollLeft;
+    _candleDragState.vp = vp;
     vp.classList.add('is-dragging');
   });
-  window.addEventListener('mousemove', (e) => {
-    if (!isDown) return;
-    const dx = e.pageX - startX;
-    vp.scrollLeft = startScroll - dx;
-  });
-  window.addEventListener('mouseup', () => {
-    if (isDown) { isDown = false; vp.classList.remove('is-dragging'); }
-  });
+
+  // Debounced Dynamic Y-Axis Rescale on Horizontal Scroll ('viewport' mode)
+  vp.addEventListener('scroll', () => {
+    if (STATE.candleYMode !== 'viewport' || !items || !items.length) return;
+    clearTimeout(_candleViewportScrollTimer);
+    _candleViewportScrollTimer = setTimeout(() => {
+      const visW = Math.max(120, vp.clientWidth - (axisW || 64));
+      const visStart = Math.max(0, Math.floor(vp.scrollLeft / colW));
+      const visEnd = Math.min(items.length - 1, Math.ceil((vp.scrollLeft + visW) / colW));
+      const slice = items.slice(visStart, visEnd + 1);
+      const nextCfg = computeCandleYRange(slice, mode);
+      const nextKey = `${nextCfg.dMin}_${nextCfg.dMax}`;
+      if (nextKey !== STATE.candleLastYKey) {
+        renderCandleHub('px');
+      }
+    }, 150);
+  }, { passive: true });
 
   // Mobile Two-Finger Pinch Zoom
   let pinchStartDist = 0, pinchStartZoom = STATE.candleZoom;
