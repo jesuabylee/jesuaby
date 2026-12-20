@@ -2,6 +2,9 @@
 <html lang="ko" data-theme="light" data-env="web">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>재수아비 JESUABY — 전국 대학 입결 볼린저 밴드 · 맞춤 리포트</title>
 <meta name="description" content="전국 203개 대학 4,113개 학과 7개년 입결 볼린저 밴드, 대학별 간략 보고서, 2027 3열 비교 및 내 성적 맞춤 리포트 — 재수아비 공식 웹서비스">
@@ -685,7 +688,7 @@
       <div id="homeScoreSummary" style="display:none;margin:12px auto 0;max-width:640px;"></div>
 
       <div class="univ-strip-wrap">
-        <img src="assets/univ_strip.png?v=434" alt="전국 주요 대학 엠블럼">
+        <img src="assets/univ_strip.png?v=435" alt="전국 주요 대학 엠블럼">
       </div>
     </div>
 
@@ -1109,6 +1112,18 @@
 <div id="candleTooltip" class="candle-tooltip" role="tooltip"></div>
 
 <script>
+const JESUABY_VER = '435';
+const vUrl = (p) => p.includes('?') ? p : `${p}?v=${JESUABY_VER}`;
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations()
+    .then(rs => rs.forEach(r => r.unregister()))
+    .catch(() => {});
+}
+if (window.caches && typeof caches.keys === 'function') {
+  caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
+}
+</script>
+<script>
 // Optional inline data hook for self-contained preview mode
 window.__INLINE_DATA__ = window.__INLINE_DATA__ || null;
 
@@ -1195,7 +1210,7 @@ async function loadJson(path, inlineKey) {
   if (window.__INLINE_DATA__ && window.__INLINE_DATA__[inlineKey]) {
     return window.__INLINE_DATA__[inlineKey];
   }
-  const res = await fetch(path);
+  const res = await fetch(vUrl(path));
   return await res.json();
 }
 
@@ -1206,7 +1221,7 @@ async function loadUnivShard(slug) {
     return STATE.univShards[slug];
   }
   try {
-    const res = await fetch(`data/bollinger/${slug}.json`);
+    const res = await fetch(vUrl(`data/bollinger/${slug}.json`));
     if (!res.ok) throw new Error('not found');
     const data = await res.json();
     STATE.univShards[slug] = data;
@@ -1220,7 +1235,7 @@ async function loadUnivShard(slug) {
 async function loadUnivDetail(slug) {
   if (STATE.univDetails[slug] !== undefined) return STATE.univDetails[slug];
   try {
-    const res = await fetch(`data/bollinger_detail/${slug}.json`);
+    const res = await fetch(vUrl(`data/bollinger_detail/${slug}.json`));
     if (!res.ok) { STATE.univDetails[slug] = null; return null; }
     const data = await res.json();
     STATE.univDetails[slug] = data;
@@ -1238,7 +1253,7 @@ async function safeFetchOptionalJson(path, inlineKey) {
     return window.__INLINE_DATA__[inlineKey];
   }
   try {
-    const res = await fetch(path);
+    const res = await fetch(vUrl(path));
     if (!res.ok) return null;
     const data = await res.json();
     return (data && typeof data === 'object') ? data : null;
@@ -2455,7 +2470,7 @@ async function selectCompareCluster(cid) {
     if (window.__INLINE_DATA__ && window.__INLINE_DATA__.compareShards && window.__INLINE_DATA__.compareShards[cid]) {
       STATE.compareShards[cid] = window.__INLINE_DATA__.compareShards[cid];
     } else {
-      const res = await fetch(`data/compare/${cid}.json`);
+      const res = await fetch(vUrl(`data/compare/${cid}.json`));
       STATE.compareShards[cid] = await res.json();
     }
   }
