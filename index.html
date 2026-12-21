@@ -9,7 +9,24 @@
 <title>재수아비 JESUABY — 전국 대학 입결 볼린저 밴드 · 맞춤 리포트</title>
 <meta name="description" content="전국 203개 대학 4,113개 학과 7개년 입결 볼린저 밴드, 대학별 간략 보고서, 2027 3열 비교 및 내 성적 맞춤 리포트 — 재수아비 공식 웹서비스">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="assets/scarecrow_j.png?v=437">
+<link rel="icon" type="image/png" href="assets/scarecrow_j.png?v=438">
+<!-- ===== Cloudflare Web Analytics 설정 (v4.3.8) =====
+  Cloudflare 대시보드 → Web Analytics에서 jesuaby.com 추가 후 발급받은 token만 입력하세요.
+  빈 문자열('') 상태에서는 비콘 스크립트를 삽입하지 않아 오류 및 불필요한 외부 요청이 0건입니다.
+  쿠키 배너 불필요 (프라이버시 친화형 방문 통계).
+-->
+<script>
+window.JESUABY_CF_ANALYTICS_TOKEN = '';
+(function () {
+  var token = (window.JESUABY_CF_ANALYTICS_TOKEN || '').trim();
+  if (!token) return;
+  var s = document.createElement('script');
+  s.defer = true;
+  s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon', JSON.stringify({ token: token }));
+  document.head.appendChild(s);
+})();
+</script>
 <style>
   :root {
     --gold: #FFC600;
@@ -212,6 +229,232 @@
     margin: 14px auto 8px; max-width: 580px; opacity: 0.9;
   }
   .univ-strip-wrap img { width: 100%; height: auto; display: block; border-radius: 10px; }
+
+  /* ===== v4.3.8 Native 4-Mode Bubble Chart (Stage 1) ===== */
+  .bubble-card {
+    margin: 16px 0 0;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px 18px 14px;
+    text-align: left;
+  }
+  .bubble-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .bubble-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .bubble-title-row h2 {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+  .bubble-sub {
+    margin: 3px 0 0;
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+  .bubble-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .bubble-seg {
+    display: inline-flex;
+    background: var(--bg-sub);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .bubble-seg button {
+    border: none;
+    background: transparent;
+    color: var(--text-sub);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background .18s, color .18s, box-shadow .18s;
+    white-space: nowrap;
+  }
+  .bubble-seg button.active {
+    background: var(--gold);
+    color: #111827;
+    box-shadow: 0 2px 6px rgba(217, 164, 0, 0.25);
+  }
+  .bubble-dept-bar {
+    display: none;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 9px 12px;
+    margin-bottom: 10px;
+    background: var(--bg-sub);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .bubble-dept-bar.show { display: flex; }
+  .bubble-univ-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .bubble-univ-select {
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    max-width: 240px;
+  }
+  .bubble-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+    font-size: 11.5px;
+  }
+  .bubble-leg-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text-sub);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .bubble-leg-btn:hover { border-color: var(--gold-deep); color: var(--text); }
+  .bubble-leg-btn.active {
+    background: var(--gold-soft);
+    border-color: var(--gold-deep);
+    color: var(--text);
+    font-weight: 800;
+  }
+  .bubble-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex: 0 0 8px;
+  }
+  .bubble-stage {
+    position: relative;
+    width: 100%;
+    height: 410px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-sub);
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+  .bubble-stage canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+  }
+  .bubble-tooltip {
+    position: absolute;
+    pointer-events: none;
+    z-index: 20;
+    min-width: 170px;
+    max-width: 260px;
+    background: var(--card);
+    border: 1px solid var(--gold-deep);
+    border-radius: 12px;
+    padding: 9px 11px;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
+    font-size: 12px;
+    color: var(--text);
+    display: none;
+  }
+  .bubble-tt-head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 800;
+    font-size: 13px;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+  .bubble-tt-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 11.5px;
+    color: var(--text-sub);
+    line-height: 1.5;
+  }
+  .bubble-tt-row b { color: var(--text); font-weight: 700; }
+  .bubble-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+  .bubble-strip-link {
+    background: none;
+    border: none;
+    color: var(--text-sub);
+    font-size: 11.5px;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
+  }
+  .bubble-strip-drawer {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    text-align: center;
+  }
+  .bubble-strip-drawer.show { display: block; }
+  .bubble-strip-drawer img {
+    width: 100%;
+    max-width: 620px;
+    height: auto;
+    border-radius: 10px;
+    display: inline-block;
+  }
+  @media (max-width: 640px) {
+    .bubble-card { padding: 13px 12px 12px; }
+    .bubble-stage { height: 340px; }
+    .bubble-seg button { padding: 5px 9px; font-size: 11.5px; }
+    .bubble-title-row h2 { font-size: 15px; }
+    .bubble-univ-select { max-width: 175px; }
+  }
+
 
   /* Cards & Grids */
   .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
@@ -681,7 +924,7 @@
 <header class="site-header">
   <div class="header-inner">
     <a href="#view-home" class="brand-mini" onclick="switchView('home'); return false;">
-      <img src="assets/scarecrow_j.png?v=437" alt="재수아비 J">
+      <img src="assets/scarecrow_j.png?v=438" alt="재수아비 J">
       <span>재수아비 <span style="color:var(--gold-deep)">JESUABY</span></span>
     </a>
 
@@ -710,9 +953,9 @@
     <div class="hero-a">
       <span class="hero-handle">@JESUABY · WWW.JESUABY.COM · 무료 정시 데이터 허브</span>
       <div class="hero-brand-row">
-        <img class="hero-profile" src="assets/profile_circle.png?v=437" alt="재수아비 프로필">
+        <img class="hero-profile" src="assets/profile_circle.png?v=438" alt="재수아비 프로필">
         <h1 class="hero-wordmark">재수아비</h1>
-        <img class="hero-scarecrow" src="assets/scarecrow_j.png?v=437" alt="허수아비 J 엠블럼">
+        <img class="hero-scarecrow" src="assets/scarecrow_j.png?v=438" alt="허수아비 J 엠블럼">
       </div>
       <p class="hero-slogan">모든 대학은 다 좋은 대학입니다. Every university is good.</p>
 
@@ -744,8 +987,49 @@
 
       <div id="homeScoreSummary" style="display:none;margin:12px auto 0;max-width:640px;"></div>
 
-      <div class="univ-strip-wrap">
-        <img src="assets/univ_strip.png?v=435" alt="전국 주요 대학 엠블럼">
+    </div>
+
+    <!-- v4.3.8 Native 4-Mode Bubble Chart (Stage 1: replacing static univ_strip) -->
+    <div class="bubble-card" id="univBubbleCard">
+      <div class="bubble-head">
+        <div>
+          <div class="bubble-title-row">
+            <span class="card-tag" style="margin:0;">네이티브 4종 · 1단계</span>
+            <h2>전국 대학 교표 버블맵</h2>
+          </div>
+          <p class="bubble-sub" id="bubbleSubtitle">원 크기: 모집정원(면적 비례) · 펼침형 가로축: 2026 입결 점수 · 원을 클릭하면 대학 상세로 이동합니다.</p>
+        </div>
+        <div class="bubble-controls">
+          <div class="bubble-seg" role="group" aria-label="버블 단위 선택">
+            <button type="button" id="bUnitUniv" class="active" onclick="setBubbleUnit('univ')">대학 단위</button>
+            <button type="button" id="bUnitDept" onclick="setBubbleUnit('dept')">대학 내 학과</button>
+          </div>
+          <div class="bubble-seg" role="group" aria-label="버블 형태 선택">
+            <button type="button" id="bLayoutPack" class="active" onclick="setBubbleLayout('pack')">모음형</button>
+            <button type="button" id="bLayoutSpread" onclick="setBubbleLayout('beeswarm')">펼침형</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bubble-dept-bar" id="bubbleDeptBar">
+        <span class="bubble-univ-pill" id="bubbleSelectedUnivTitle"></span>
+        <select id="bubbleUnivSelect" class="bubble-univ-select" aria-label="학과 버블맵 대학 선택" onchange="selectBubbleUniv(this.value)"></select>
+        <button type="button" class="chip-btn" style="padding:4px 10px;font-size:11.5px;" onclick="openCurrentBubbleUnivDetail()">대학 상세 보기 →</button>
+      </div>
+
+      <div class="bubble-legend" id="bubbleLegend"></div>
+
+      <div class="bubble-stage" id="bubbleStage">
+        <canvas id="univBubbleCanvas"></canvas>
+        <div id="bubbleTooltip" class="bubble-tooltip" role="tooltip"></div>
+      </div>
+
+      <div class="bubble-foot">
+        <span id="bubbleStatusText">전국 203개 대학 데이터 로딩 중...</span>
+        <button type="button" class="bubble-strip-link" onclick="toggleLegacyUnivStrip()">기존 교표 모음 이미지 보기</button>
+      </div>
+      <div class="bubble-strip-drawer" id="legacyUnivStripDrawer">
+        <img src="assets/univ_strip.png?v=438" alt="전국 주요 대학 엠블럼">
       </div>
     </div>
 
@@ -1169,7 +1453,7 @@
 <div id="candleTooltip" class="candle-tooltip" role="tooltip"></div>
 
 <script>
-const JESUABY_VER = '437';
+const JESUABY_VER = '438';
 const vUrl = (p) => p.includes('?') ? p : `${p}?v=${JESUABY_VER}`;
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.getRegistrations()
@@ -1270,6 +1554,7 @@ async function initApp() {
   renderMyReport();
   refreshCandleQuickUnivs();
   renderCandleHub();
+  initBubbleChart();
 }
 
 async function loadJson(path, inlineKey) {
@@ -3675,6 +3960,699 @@ function bindCandleViewportInteractions(vp, items, colW, axisW, mode) {
     }
   }, { passive: false });
   vp.addEventListener('touchend', () => { pinchStartDist = 0; }, { passive: true });
+}
+
+
+// ===== v4.3.8 NATIVE 4-MODE BUBBLE CHART ENGINE (Stage 1) =====
+const BUBBLE_REGION_COLORS = {
+  '서울권': '#1D4ED8',
+  '경기권': '#0D9488',
+  '충청권': '#D97706',
+  '영남권': '#E11D48',
+  '호남권': '#7C3AED',
+  '강원권': '#059669'
+};
+const BUBBLE_TRACK_COLORS = {
+  '이과(자연)': '#0284C7',
+  '문과(인문)': '#D97706',
+  '예체능': '#7C3AED',
+  '통합': '#059669',
+  '의약': '#DC2626',
+  '기타': '#64748B'
+};
+
+const BUBBLE_STATE = {
+  unit: 'univ',        // 'univ' | 'dept'
+  layout: 'pack',      // 'pack' | 'beeswarm'
+  stage: 1,            // Stage 2 hook: metric='competition'|'turnover' disables inner logo emphasis
+  metric: 'quota',     // 'quota' (Stage 1)
+  selectedUnivSlug: 'snu',
+  regionFilter: 'ALL',
+  nodes: [],           // active rendered nodes with animated x,y,r
+  prevMap: {},         // id -> {x,y,r} for smooth transitions
+  logoCache: {},       // slug -> { img, loaded, failed }
+  hoveredId: null,
+  animRaf: null,
+  animStart: 0,
+  animDur: 520,
+  axis: null,          // beeswarm axis metadata
+  width: 800,
+  height: 410,
+  dpr: 1,
+  initialized: false,
+  resizeTimer: null
+};
+
+function getBubbleTrackColor(track, deptName) {
+  const dn = String(deptName || '');
+  if (/의예|치예|한의|약학|간호|수의/.test(dn)) return BUBBLE_TRACK_COLORS['의약'];
+  const t = String(track || '');
+  if (t.includes('자연') || t.includes('이과') || t.includes('공학')) return BUBBLE_TRACK_COLORS['이과(자연)'];
+  if (t.includes('인문') || t.includes('문과') || t.includes('사회')) return BUBBLE_TRACK_COLORS['문과(인문)'];
+  if (t.includes('예체')) return BUBBLE_TRACK_COLORS['예체능'];
+  if (t.includes('통합') || t.includes('자유') || t.includes('무전공')) return BUBBLE_TRACK_COLORS['통합'];
+  return BUBBLE_TRACK_COLORS['기타'];
+}
+
+function getBubbleLogoImage(slug) {
+  if (!slug) return null;
+  if (BUBBLE_STATE.logoCache[slug]) return BUBBLE_STATE.logoCache[slug];
+  const entry = { img: new Image(), loaded: false, failed: false };
+  entry.img.onload = () => {
+    entry.loaded = true;
+    scheduleBubbleDraw();
+  };
+  entry.img.onerror = () => {
+    entry.failed = true;
+    scheduleBubbleDraw();
+  };
+  entry.img.src = `assets/logos/${slug}.png`;
+  BUBBLE_STATE.logoCache[slug] = entry;
+  return entry;
+}
+
+function toggleLegacyUnivStrip() {
+  const el = document.getElementById('legacyUnivStripDrawer');
+  if (el) el.classList.toggle('show');
+}
+
+function openCurrentBubbleUnivDetail() {
+  if (BUBBLE_STATE.selectedUnivSlug) openUnivDetail(BUBBLE_STATE.selectedUnivSlug);
+}
+
+function setBubbleUnit(unit) {
+  if (BUBBLE_STATE.unit === unit) return;
+  BUBBLE_STATE.unit = unit;
+  document.getElementById('bUnitUniv').classList.toggle('active', unit === 'univ');
+  document.getElementById('bUnitDept').classList.toggle('active', unit === 'dept');
+  document.getElementById('bubbleDeptBar').classList.toggle('show', unit === 'dept');
+  updateBubbleView();
+}
+
+function setBubbleLayout(layout) {
+  if (BUBBLE_STATE.layout === layout) return;
+  BUBBLE_STATE.layout = layout;
+  document.getElementById('bLayoutPack').classList.toggle('active', layout === 'pack');
+  document.getElementById('bLayoutSpread').classList.toggle('active', layout === 'beeswarm');
+  updateBubbleView();
+}
+
+function setBubbleRegionFilter(region) {
+  BUBBLE_STATE.regionFilter = (BUBBLE_STATE.regionFilter === region) ? 'ALL' : region;
+  updateBubbleView();
+}
+
+function selectBubbleUniv(slug) {
+  if (!slug) return;
+  BUBBLE_STATE.selectedUnivSlug = slug;
+  updateBubbleSelectedHeader();
+  if (BUBBLE_STATE.unit === 'dept') updateBubbleView();
+}
+
+function updateBubbleSelectedHeader() {
+  const wrap = document.getElementById('bubbleSelectedUnivTitle');
+  const sel = document.getElementById('bubbleUnivSelect');
+  if (!wrap || !STATE.bollingerIndex) return;
+  const univs = STATE.bollingerIndex.univs || [];
+  const u = univs.find(x => x.slug === BUBBLE_STATE.selectedUnivSlug) || univs[0];
+  if (!u) return;
+  BUBBLE_STATE.selectedUnivSlug = u.slug;
+  if (sel && sel.value !== u.slug) sel.value = u.slug;
+  const regionColor = BUBBLE_REGION_COLORS[u.region] || u.color || '#D9A400';
+  wrap.innerHTML = `${getUnivLogoHtml(u.slug, u.name, regionColor, 26)}<span>${u.name}</span><span style="font-size:11.5px;font-weight:600;color:var(--text-muted);">${u.dept_count || 0}개 학과</span>`;
+}
+
+function populateBubbleUnivSelect() {
+  const sel = document.getElementById('bubbleUnivSelect');
+  if (!sel || !STATE.bollingerIndex) return;
+  const univs = (STATE.bollingerIndex.univs || []).slice().sort((a, b) => (b.score_2026 || 0) - (a.score_2026 || 0));
+  sel.innerHTML = univs.map(u => `<option value="${u.slug}">${u.name} (${u.region})</option>`).join('');
+  if (univs.some(u => u.slug === 'snu')) BUBBLE_STATE.selectedUnivSlug = 'snu';
+  else if (univs.length) BUBBLE_STATE.selectedUnivSlug = univs[0].slug;
+  sel.value = BUBBLE_STATE.selectedUnivSlug;
+  updateBubbleSelectedHeader();
+}
+
+function renderBubbleLegend(items) {
+  const el = document.getElementById('bubbleLegend');
+  if (!el) return;
+  if (BUBBLE_STATE.unit === 'univ') {
+    const regions = ['서울권', '경기권', '충청권', '영남권', '호남권', '강원권'];
+    const counts = {};
+    ((STATE.bollingerIndex && STATE.bollingerIndex.univs) || []).forEach(u => {
+      counts[u.region] = (counts[u.region] || 0) + 1;
+    });
+    const allActive = BUBBLE_STATE.regionFilter === 'ALL';
+    el.innerHTML =
+      `<button type="button" class="bubble-leg-btn${allActive ? ' active' : ''}" onclick="setBubbleRegionFilter('ALL')">전체 ${STATE.bollingerIndex ? STATE.bollingerIndex.univs.length : 0}</button>` +
+      regions.filter(r => counts[r]).map(r => {
+        const act = BUBBLE_STATE.regionFilter === r ? ' active' : '';
+        return `<button type="button" class="bubble-leg-btn${act}" onclick="setBubbleRegionFilter('${r}')"><span class="bubble-dot" style="background:${BUBBLE_REGION_COLORS[r]}"></span>${r} ${counts[r]}</button>`;
+      }).join('');
+  } else {
+    const used = {};
+    items.forEach(d => { used[d.group] = (used[d.group] || 0) + 1; });
+    el.innerHTML = Object.keys(used).map(g => {
+      const c = BUBBLE_TRACK_COLORS[g] || '#64748B';
+      return `<span class="bubble-leg-btn" style="cursor:default;"><span class="bubble-dot" style="background:${c}"></span>${g} ${used[g]}</span>`;
+    }).join('');
+  }
+}
+
+function computePackedLayout(nodes, W, H) {
+  const cx = W / 2, cy = H / 2;
+  const sorted = nodes.slice().sort((a, b) => b.tr - a.tr);
+  const gap = 2.0;
+
+  // Golden-angle spiral initial placement for compact, symmetric clusters
+  const golden = 2.399963229728653;
+  sorted.forEach((n, i) => {
+    const dist = i === 0 ? 0 : Math.sqrt(i) * (n.tr * 1.15 + 4);
+    const angle = i * golden;
+    n.tx = cx + Math.cos(angle) * dist * 1.12;
+    n.ty = cy + Math.sin(angle) * dist * 0.88;
+  });
+
+  // Collision relaxation + gentle gravity toward center
+  const iters = sorted.length > 120 ? 110 : 90;
+  for (let k = 0; k < iters; k++) {
+    const pull = 0.045;
+    for (let i = 0; i < sorted.length; i++) {
+      const a = sorted[i];
+      a.tx += (cx - a.tx) * pull;
+      a.ty += (cy - a.ty) * pull * 1.25;
+    }
+    for (let i = 0; i < sorted.length; i++) {
+      const a = sorted[i];
+      for (let j = i + 1; j < sorted.length; j++) {
+        const b = sorted[j];
+        let dx = b.tx - a.tx;
+        let dy = b.ty - a.ty;
+        let dist = Math.hypot(dx, dy);
+        const minDist = a.tr + b.tr + gap;
+        if (dist < minDist) {
+          if (dist < 0.01) { dx = 1; dy = 0; dist = 1; }
+          const push = (minDist - dist) * 0.5;
+          const nx = dx / dist, ny = dy / dist;
+          a.tx -= nx * push;
+          a.ty -= ny * push;
+          b.tx += nx * push;
+          b.ty += ny * push;
+        }
+      }
+    }
+  }
+
+  // Fit packed cluster comfortably inside canvas bounds
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  sorted.forEach(n => {
+    minX = Math.min(minX, n.tx - n.tr);
+    maxX = Math.max(maxX, n.tx + n.tr);
+    minY = Math.min(minY, n.ty - n.tr);
+    maxY = Math.max(maxY, n.ty + n.tr);
+  });
+  const pad = 16;
+  const bw = Math.max(1, maxX - minX);
+  const bh = Math.max(1, maxY - minY);
+  const fit = Math.min(1.0, (W - pad * 2) / bw, (H - pad * 2) / bh);
+  const bcx = (minX + maxX) / 2;
+  const bcy = (minY + maxY) / 2;
+  sorted.forEach(n => {
+    n.tx = cx + (n.tx - bcx) * fit;
+    n.ty = cy + (n.ty - bcy) * fit;
+    n.tr = Math.max(3.5, n.tr * fit);
+  });
+  return null;
+}
+
+function computeBeeswarmLayout(nodes, W, H) {
+  const padL = 34, padR = 34, padT = 28, padB = 42;
+  const usableW = Math.max(120, W - padL - padR);
+  const cy = padT + (H - padT - padB) / 2;
+  const scores = nodes.map(n => n.score).filter(v => Number.isFinite(v) && v > 0);
+  if (!scores.length) return computePackedLayout(nodes, W, H);
+
+  let sMin = Math.min(...scores);
+  let sMax = Math.max(...scores);
+  if (sMax - sMin < 2) { sMin = Math.max(0, sMin - 2); sMax = Math.min(100, sMax + 2); }
+  const margin = (sMax - sMin) * 0.05;
+  sMin = Math.max(0, Math.floor((sMin - margin) * 10) / 10);
+  sMax = Math.min(100, Math.ceil((sMax + margin) * 10) / 10);
+
+  const mapX = (s) => padL + ((s - sMin) / Math.max(0.01, sMax - sMin)) * usableW;
+  const sorted = nodes.slice().sort((a, b) => b.tr - a.tr);
+  const gap = 1.8;
+
+  sorted.forEach(n => {
+    n.tx = mapX(n.score);
+    n.ty = cy;
+    n._anchorX = n.tx;
+  });
+
+  // Deterministic beeswarm vertical spread while tightly anchored to X score
+  const iters = sorted.length > 120 ? 110 : 85;
+  for (let k = 0; k < iters; k++) {
+    for (let i = 0; i < sorted.length; i++) {
+      const a = sorted[i];
+      a.tx += (a._anchorX - a.tx) * 0.35;
+      a.ty += (cy - a.ty) * 0.06;
+    }
+    for (let i = 0; i < sorted.length; i++) {
+      const a = sorted[i];
+      for (let j = i + 1; j < sorted.length; j++) {
+        const b = sorted[j];
+        let dx = b.tx - a.tx;
+        let dy = b.ty - a.ty;
+        let dist = Math.hypot(dx, dy);
+        const minDist = a.tr + b.tr + gap;
+        if (dist < minDist) {
+          if (dist < 0.01) { dx = 0; dy = (i % 2 === 0 ? 1 : -1); dist = 1; }
+          const push = (minDist - dist) * 0.5;
+          const nx = dx / dist, ny = dy / dist;
+          // Push primarily vertically to preserve true X-axis score ordering
+          a.tx -= nx * push * 0.25;
+          b.tx += nx * push * 0.25;
+          a.ty -= ny * push * 1.15;
+          b.ty += ny * push * 1.15;
+        }
+      }
+    }
+    for (let i = 0; i < sorted.length; i++) {
+      const a = sorted[i];
+      a.tx = Math.max(padL, Math.min(W - padR, a.tx));
+      a.ty = Math.max(padT + a.tr, Math.min(H - padB - a.tr, a.ty));
+    }
+  }
+
+  // Build readable ticks
+  const stepCandidates = [1, 2, 5, 10, 15, 20];
+  const span = sMax - sMin;
+  const tickCountTarget = W < 500 ? 5 : 8;
+  const step = stepCandidates.find(st => span / st <= tickCountTarget) || 20;
+  const ticks = [];
+  const startTick = Math.ceil(sMin / step) * step;
+  for (let v = startTick; v <= sMax; v += step) {
+    ticks.push({ value: Number(v.toFixed(1)), x: mapX(v) });
+  }
+  return { sMin, sMax, padL, padR, padT, padB, cy, ticks };
+}
+
+function sizeBubbleCanvas() {
+  const stage = document.getElementById('bubbleStage');
+  const canvas = document.getElementById('univBubbleCanvas');
+  if (!stage || !canvas) return false;
+  const rect = stage.getBoundingClientRect();
+  const W = Math.max(260, Math.round(rect.width || stage.clientWidth || 800));
+  const H = Math.max(260, Math.round(rect.height || stage.clientHeight || 410));
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  BUBBLE_STATE.width = W;
+  BUBBLE_STATE.height = H;
+  BUBBLE_STATE.dpr = dpr;
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
+  canvas.style.width = `${W}px`;
+  canvas.style.height = `${H}px`;
+  return true;
+}
+
+async function updateBubbleView() {
+  if (!STATE.bollingerIndex) return;
+  if (!sizeBubbleCanvas()) return;
+  const W = BUBBLE_STATE.width;
+  const H = BUBBLE_STATE.height;
+  const isMobile = W < 560;
+  const subEl = document.getElementById('bubbleSubtitle');
+  const statusEl = document.getElementById('bubbleStatusText');
+
+  // Snapshot previous positions for smooth animated transitions
+  const prevMap = {};
+  BUBBLE_STATE.nodes.forEach(n => { prevMap[n.id] = { x: n.x, y: n.y, r: n.r }; });
+
+  let raw = [];
+  let excludedCnt = 0;
+
+  if (BUBBLE_STATE.unit === 'univ') {
+    const allUnivs = STATE.bollingerIndex.univs || [];
+    const filtered = BUBBLE_STATE.regionFilter === 'ALL'
+      ? allUnivs
+      : allUnivs.filter(u => u.region === BUBBLE_STATE.regionFilter);
+    raw = filtered.map(u => {
+      const score = Number(u.score_2026);
+      const hasScore = Number.isFinite(score) && score > 0;
+      const quota = Math.max(0, Number(u.quota_2026) || 0);
+      return {
+        id: `u:${u.slug}`,
+        slug: u.slug,
+        title: u.name,
+        subtitle: u.region,
+        group: u.region,
+        quota,
+        score: hasScore ? score : null,
+        deptCount: u.dept_count || 0,
+        status: u.status || '',
+        color: BUBBLE_REGION_COLORS[u.region] || u.color || '#D9A400',
+        mono: String(u.name || '').replace(/[()\[\]제0-9캠퍼스대학]/g, '').slice(0, 2) || '대',
+        showLogoInside: (BUBBLE_STATE.stage === 1 && BUBBLE_STATE.metric === 'quota')
+      };
+    });
+    if (BUBBLE_STATE.layout === 'beeswarm') {
+      const kept = raw.filter(d => d.score !== null);
+      excludedCnt = raw.length - kept.length;
+      raw = kept;
+    }
+    subEl.textContent = BUBBLE_STATE.layout === 'beeswarm'
+      ? '원 크기: 모집정원(면적 비례) · 가로축: 2026 입결 점수(우측이 상위권) · 클릭 시 대학 상세 이동'
+      : '원 크기: 모집정원(면적 비례) · 색상: 권역별 · 원을 클릭하면 대학 상세로 이동합니다.';
+    statusEl.textContent = excludedCnt > 0
+      ? `표시 ${raw.length}개 대학 (2026 점수 집계 보류 ${excludedCnt}개교 제외)`
+      : `표시 ${raw.length}개 대학 · 권역 필터 클릭 가능`;
+  } else {
+    updateBubbleSelectedHeader();
+    const slug = BUBBLE_STATE.selectedUnivSlug;
+    const univMeta = (STATE.bollingerIndex.univs || []).find(u => u.slug === slug);
+    statusEl.textContent = `${univMeta ? univMeta.name : ''} 학과 데이터 불러오는 중...`;
+    const shard = await loadUnivShard(slug);
+    const depts = (shard && shard.depts) ? shard.depts : [];
+    raw = depts.map((d, idx) => {
+      const score = Number(d.score_2026);
+      const hasScore = Number.isFinite(score) && score > 0;
+      const quota = Math.max(0, Number(d.quota) || 0);
+      const color = getBubbleTrackColor(d.track, d.dept);
+      const grp = Object.keys(BUBBLE_TRACK_COLORS).find(k => BUBBLE_TRACK_COLORS[k] === color) || '기타';
+      return {
+        id: `d:${slug}:${idx}:${d.dept}`,
+        slug,
+        title: d.dept,
+        subtitle: univMeta ? univMeta.name : '',
+        college: d.college || '',
+        group: grp,
+        quota,
+        score: hasScore ? score : null,
+        status: d.status || '',
+        color,
+        mono: String(d.dept || '').replace(/[()\[\]\s·]/g, '').slice(0, 2),
+        showLogoInside: false // Global logo principle: dept/Stage-2 view emphasizes logo beside title header
+      };
+    });
+    if (BUBBLE_STATE.layout === 'beeswarm') {
+      const kept = raw.filter(d => d.score !== null);
+      excludedCnt = raw.length - kept.length;
+      raw = kept;
+    }
+    subEl.textContent = BUBBLE_STATE.layout === 'beeswarm'
+      ? `${univMeta ? univMeta.name : '선택 대학'} 학과별 분포 · 원 크기: 모집정원(면적 비례) · 가로축: 2026 입결 점수`
+      : `${univMeta ? univMeta.name : '선택 대학'} 학과별 정원 규모 · 원 크기: 모집정원(면적 비례) · 색상: 계열`;
+    statusEl.textContent = excludedCnt > 0
+      ? `표시 ${raw.length}개 학과 (점수 미산출 ${excludedCnt}개 제외)`
+      : `표시 ${raw.length}개 학과 · 원 클릭 시 대학 상세 이동`;
+  }
+
+  renderBubbleLegend(raw);
+
+  // Area-proportional sqrt radius scaling
+  const maxQ = Math.max(1, ...raw.map(d => d.quota));
+  const minR = BUBBLE_STATE.unit === 'univ'
+    ? (isMobile ? 5.0 : 6.0)
+    : (isMobile ? 7.5 : 9.0);
+  const maxR = BUBBLE_STATE.unit === 'univ'
+    ? (isMobile ? (BUBBLE_STATE.layout === 'beeswarm' ? 19 : 24) : (BUBBLE_STATE.layout === 'beeswarm' ? 24 : 31))
+    : (isMobile ? 24 : 34);
+
+  const nodes = raw.map(d => {
+    const t = Math.sqrt(Math.max(1, d.quota)) / Math.sqrt(maxQ);
+    const tr = minR + t * (maxR - minR);
+    const prev = prevMap[d.id];
+    if (d.showLogoInside) getBubbleLogoImage(d.slug);
+    return Object.assign({}, d, {
+      sx: prev ? prev.x : W / 2,
+      sy: prev ? prev.y : H / 2,
+      sr: prev ? prev.r : 2,
+      x: prev ? prev.x : W / 2,
+      y: prev ? prev.y : H / 2,
+      r: prev ? prev.r : 2,
+      tx: W / 2,
+      ty: H / 2,
+      tr
+    });
+  });
+
+  BUBBLE_STATE.axis = BUBBLE_STATE.layout === 'beeswarm'
+    ? computeBeeswarmLayout(nodes, W, H)
+    : computePackedLayout(nodes, W, H);
+
+  BUBBLE_STATE.nodes = nodes;
+  BUBBLE_STATE.hoveredId = null;
+  hideBubbleTooltip();
+  startBubbleAnimation();
+}
+
+function startBubbleAnimation() {
+  if (BUBBLE_STATE.animRaf) cancelAnimationFrame(BUBBLE_STATE.animRaf);
+  BUBBLE_STATE.animStart = performance.now();
+  const step = (now) => {
+    const rawT = Math.min(1, (now - BUBBLE_STATE.animStart) / BUBBLE_STATE.animDur);
+    const ease = 1 - Math.pow(1 - rawT, 3);
+    const nodes = BUBBLE_STATE.nodes;
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      n.x = n.sx + (n.tx - n.sx) * ease;
+      n.y = n.sy + (n.ty - n.sy) * ease;
+      n.r = n.sr + (n.tr - n.sr) * ease;
+    }
+    drawBubbleFrame();
+    if (rawT < 1) {
+      BUBBLE_STATE.animRaf = requestAnimationFrame(step);
+    } else {
+      BUBBLE_STATE.animRaf = null;
+    }
+  };
+  BUBBLE_STATE.animRaf = requestAnimationFrame(step);
+}
+
+let _bubbleRedrawQueued = false;
+function scheduleBubbleDraw() {
+  if (BUBBLE_STATE.animRaf || _bubbleRedrawQueued) return;
+  _bubbleRedrawQueued = true;
+  requestAnimationFrame(() => {
+    _bubbleRedrawQueued = false;
+    drawBubbleFrame();
+  });
+}
+
+function drawBubbleFrame() {
+  const canvas = document.getElementById('univBubbleCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = BUBBLE_STATE.width;
+  const H = BUBBLE_STATE.height;
+  const dpr = BUBBLE_STATE.dpr;
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+  ctx.save();
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+
+  // Subtle background grid & X-axis in beeswarm mode
+  if (BUBBLE_STATE.layout === 'beeswarm' && BUBBLE_STATE.axis) {
+    const ax = BUBBLE_STATE.axis;
+    ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.16)' : 'rgba(100,116,139,0.14)';
+    ctx.lineWidth = 1;
+    ax.ticks.forEach(t => {
+      ctx.beginPath();
+      ctx.moveTo(t.x, ax.padT - 6);
+      ctx.lineTo(t.x, H - ax.padB + 4);
+      ctx.stroke();
+
+      ctx.fillStyle = isDark ? '#94A3B8' : '#64748B';
+      ctx.font = '600 11px -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillText(String(t.value), t.x, H - ax.padB + 8);
+    });
+
+    // Horizontal baseline & axis caption
+    ctx.strokeStyle = isDark ? 'rgba(148,163,184,0.35)' : 'rgba(100,116,139,0.32)';
+    ctx.beginPath();
+    ctx.moveTo(ax.padL, ax.cy);
+    ctx.lineTo(W - ax.padR, ax.cy);
+    ctx.stroke();
+
+    ctx.fillStyle = isDark ? '#CBD5E1' : '#475569';
+    ctx.font = '700 11px -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText('← 입결 낮음', ax.padL, H - 6);
+    ctx.textAlign = 'right';
+    ctx.fillText('2026 입결 점수 상위권 →', W - ax.padR, H - 6);
+  }
+
+  // Draw bubbles (hovered node drawn last on top)
+  const nodes = BUBBLE_STATE.nodes;
+  let hoveredNode = null;
+  for (let i = 0; i < nodes.length; i++) {
+    const n = nodes[i];
+    if (n.id === BUBBLE_STATE.hoveredId) {
+      hoveredNode = n;
+      continue;
+    }
+    drawSingleBubble(ctx, n, false, isDark);
+  }
+  if (hoveredNode) {
+    drawSingleBubble(ctx, hoveredNode, true, isDark);
+  }
+  ctx.restore();
+}
+
+function drawSingleBubble(ctx, n, isHover, isDark) {
+  const r = Math.max(2, isHover ? n.r + 2.5 : n.r);
+  const x = n.x, y = n.y;
+  const logoEntry = n.showLogoInside ? BUBBLE_STATE.logoCache[n.slug] : null;
+  const hasLoadedLogo = logoEntry && logoEntry.loaded && !logoEntry.failed;
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+
+  if (n.showLogoInside && hasLoadedLogo && r >= 9.5) {
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fill();
+    ctx.save();
+    ctx.clip();
+    const imgSize = r * 1.56;
+    ctx.drawImage(logoEntry.img, x - imgSize / 2, y - imgSize / 2, imgSize, imgSize);
+    ctx.restore();
+    ctx.strokeStyle = isHover ? '#FFC600' : n.color;
+    ctx.lineWidth = isHover ? 3 : 1.75;
+    ctx.stroke();
+  } else {
+    ctx.fillStyle = n.color;
+    ctx.globalAlpha = isHover ? 1.0 : 0.88;
+    ctx.fill();
+    ctx.globalAlpha = 1.0;
+    ctx.strokeStyle = isHover ? '#FFC600' : (isDark ? 'rgba(15,23,42,0.75)' : 'rgba(255,255,255,0.9)');
+    ctx.lineWidth = isHover ? 2.8 : 1.1;
+    ctx.stroke();
+
+    // Clean monogram fallback or short dept label for larger bubbles
+    if (r >= 10) {
+      ctx.fillStyle = '#FFFFFF';
+      const fSize = Math.max(8, Math.min(12, Math.round(r * 0.56)));
+      ctx.font = `700 ${fSize}px -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(n.mono, x, y + 0.5);
+    }
+  }
+  ctx.restore();
+}
+
+function hitTestBubble(px, py) {
+  const nodes = BUBBLE_STATE.nodes;
+  for (let i = nodes.length - 1; i >= 0; i--) {
+    const n = nodes[i];
+    const dist = Math.hypot(px - n.x, py - n.y);
+    if (dist <= Math.max(n.r, 6)) return n;
+  }
+  return null;
+}
+
+function showBubbleTooltip(n, px, py) {
+  const tt = document.getElementById('bubbleTooltip');
+  const stage = document.getElementById('bubbleStage');
+  if (!tt || !stage || !n) return;
+  const univName = BUBBLE_STATE.unit === 'univ' ? n.title : n.subtitle;
+  const logoHtml = getUnivLogoHtml(n.slug, univName, n.color, 26);
+  const scoreTxt = n.score !== null && Number.isFinite(n.score) ? `${n.score.toFixed(2)}` : '집계 보류';
+  const rows = [];
+  if (BUBBLE_STATE.unit === 'univ') {
+    rows.push(`<div class="bubble-tt-row"><span>권역</span><b>${n.group}</b></div>`);
+    rows.push(`<div class="bubble-tt-row"><span>2026 모집정원</span><b>${n.quota.toLocaleString()}명</b></div>`);
+    rows.push(`<div class="bubble-tt-row"><span>2026 입결 점수</span><b>${scoreTxt}</b></div>`);
+    rows.push(`<div class="bubble-tt-row"><span>개설 학과 수</span><b>${n.deptCount}개</b></div>`);
+  } else {
+    rows.push(`<div class="bubble-tt-row"><span>대학</span><b>${univName}</b></div>`);
+    if (n.college) rows.push(`<div class="bubble-tt-row"><span>단과대</span><b>${n.college}</b></div>`);
+    rows.push(`<div class="bubble-tt-row"><span>모집정원</span><b>${n.quota.toLocaleString()}명</b></div>`);
+    rows.push(`<div class="bubble-tt-row"><span>2026 입결 점수</span><b>${scoreTxt}</b></div>`);
+  }
+  tt.innerHTML = `<div class="bubble-tt-head">${logoHtml}<span>${n.title}</span></div>${rows.join('')}`;
+  tt.style.display = 'block';
+
+  const sw = stage.clientWidth || 800;
+  const sh = stage.clientHeight || 410;
+  const tw = tt.offsetWidth || 200;
+  const th = tt.offsetHeight || 100;
+  let left = px + 14;
+  let top = py - th / 2;
+  if (left + tw > sw - 8) left = px - tw - 14;
+  if (left < 8) left = 8;
+  if (top < 8) top = 8;
+  if (top + th > sh - 8) top = sh - th - 8;
+  tt.style.left = `${Math.round(left)}px`;
+  tt.style.top = `${Math.round(top)}px`;
+}
+
+function hideBubbleTooltip() {
+  const tt = document.getElementById('bubbleTooltip');
+  if (tt) tt.style.display = 'none';
+}
+
+function initBubbleChart() {
+  if (BUBBLE_STATE.initialized) return;
+  const canvas = document.getElementById('univBubbleCanvas');
+  if (!canvas || !STATE.bollingerIndex) return;
+  BUBBLE_STATE.initialized = true;
+  populateBubbleUnivSelect();
+
+  const getPointerPos = (e) => {
+    const rect = canvas.getBoundingClientRect();
+    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  };
+
+  canvas.addEventListener('pointermove', (e) => {
+    const pos = getPointerPos(e);
+    const hit = hitTestBubble(pos.x, pos.y);
+    const nextId = hit ? hit.id : null;
+    if (nextId !== BUBBLE_STATE.hoveredId) {
+      BUBBLE_STATE.hoveredId = nextId;
+      scheduleBubbleDraw();
+    }
+    if (hit) {
+      canvas.style.cursor = 'pointer';
+      showBubbleTooltip(hit, pos.x, pos.y);
+    } else {
+      canvas.style.cursor = 'default';
+      hideBubbleTooltip();
+    }
+  });
+
+  canvas.addEventListener('pointerleave', () => {
+    BUBBLE_STATE.hoveredId = null;
+    hideBubbleTooltip();
+    scheduleBubbleDraw();
+  });
+
+  canvas.addEventListener('click', (e) => {
+    const pos = getPointerPos(e);
+    const hit = hitTestBubble(pos.x, pos.y);
+    if (!hit) return;
+    if (BUBBLE_STATE.unit === 'univ') {
+      openUnivDetail(hit.slug);
+    } else {
+      openUnivDetail(hit.slug);
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    clearTimeout(BUBBLE_STATE.resizeTimer);
+    BUBBLE_STATE.resizeTimer = setTimeout(() => {
+      if (document.getElementById('view-home').classList.contains('active')) {
+        updateBubbleView();
+      }
+    }, 180);
+  });
+
+  updateBubbleView();
 }
 
 document.addEventListener('DOMContentLoaded', initApp);
