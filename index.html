@@ -9,7 +9,7 @@
 <title>재수아비 JESUABY — 전국 대학 입결 볼린저 밴드 · 맞춤 리포트</title>
 <meta name="description" content="전국 203개 대학 4,113개 학과 7개년 입결 볼린저 밴드, 대학별 간략 보고서, 2027 3열 비교 및 내 성적 맞춤 리포트 — 재수아비 공식 웹서비스">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="assets/scarecrow_j.png">
+<link rel="icon" type="image/png" href="assets/scarecrow_j.png?v=437">
 <style>
   :root {
     --gold: #FFC600;
@@ -142,7 +142,7 @@
   }
   .hero-profile {
     width: 62px; height: 62px; border-radius: 50%; object-fit: cover;
-    border: 2.5px solid #111827; background: #FFC600;
+    border: 2.5px solid #111827; background: #FFFFFF;
   }
   .hero-wordmark {
     font-size: clamp(32px, 5vw, 44px); font-weight: 900; letter-spacing: -0.03em;
@@ -306,13 +306,70 @@
     flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
   }
   .chart-legend {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
-    font-size: 11px; color: var(--text-sub); font-weight: 700;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+    font-size: 11px; color: var(--text-sub); font-weight: 700; flex: 1 1 360px; min-width: 0;
+  }
+  .legend-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
   }
   .legend-item { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
-  .legend-swatch { display: inline-block; width: 12px; height: 8px; border-radius: 2px; }
-  .legend-line { display: inline-block; width: 14px; height: 0; border-top: 2.5px solid currentColor; }
-  .legend-dash { display: inline-block; width: 14px; height: 0; border-top: 1.8px dashed #64748B; }
+  .legend-toggle {
+    display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+    padding: 3px 8px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--bg);
+    cursor: pointer; user-select: none;
+    transition: opacity 0.15s, border-color 0.15s, background 0.15s;
+    font-size: 11px; font-weight: 700; color: var(--text);
+  }
+  .legend-toggle:hover { border-color: var(--gold-deep); }
+  .legend-toggle input[type="checkbox"] {
+    margin: 0; width: 12.5px; height: 12.5px; accent-color: #0F172A; cursor: pointer;
+  }
+  [data-theme="dark"] .legend-toggle input[type="checkbox"] { accent-color: #FFC600; }
+  .legend-toggle.is-off {
+    opacity: 0.45; color: var(--text-muted); background: transparent;
+    text-decoration: line-through;
+  }
+  .legend-static-chip {
+    display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+    padding: 2px 6px; font-size: 10.5px; color: var(--text-muted); font-weight: 700;
+  }
+  .legend-swatch { display: inline-block; width: 12px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+  .legend-line { display: inline-block; width: 14px; height: 0; border-top: 2.5px solid currentColor; flex-shrink: 0; }
+  .legend-dash { display: inline-block; width: 14px; height: 0; border-top: 1.8px dashed #64748B; flex-shrink: 0; }
+  .legend-dot-dash { display: inline-block; width: 14px; height: 0; border-top: 1.8px dotted #64748B; flex-shrink: 0; }
+  .svg-val-halo {
+    paint-order: stroke fill;
+    stroke: #FFFFFF;
+    stroke-width: 3.4px;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .univ-title-wrap {
+    display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    vertical-align: middle;
+  }
+  .univ-logo-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #FFFFFF; border: 1px solid var(--border); border-radius: 8px;
+    padding: 2px; overflow: hidden; box-shadow: 0 1px 2px rgba(15,23,42,0.06);
+    vertical-align: middle;
+  }
+  .univ-logo-badge.is-sm { border-radius: 6px; padding: 1.5px; }
+  .univ-logo-fallback {
+    width: 100%; height: 100%; border-radius: 5px;
+    align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 900; letter-spacing: -0.02em; line-height: 1;
+  }
+  .boll-chart-note {
+    margin-top: 6px; font-size: 11px; color: var(--text-muted);
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  }
+  .chart-svg-shell {
+    background: #FFFFFF; border-radius: 10px; border: 1px solid rgba(148,163,184,0.22);
+    padding: 4px 2px; overflow-x: auto;
+  }
+  .chart-svg-shell svg { min-width: 560px; }
   .chart-mode-toggle {
     display: inline-flex; border: 1px solid var(--border); border-radius: 999px;
     background: var(--bg); padding: 2px; gap: 2px; flex-shrink: 0;
@@ -624,22 +681,22 @@
 <header class="site-header">
   <div class="header-inner">
     <a href="#view-home" class="brand-mini" onclick="switchView('home'); return false;">
-      <img src="assets/scarecrow_j.png" alt="재수아비 J">
+      <img src="assets/scarecrow_j.png?v=437" alt="재수아비 J">
       <span>재수아비 <span style="color:var(--gold-deep)">JESUABY</span></span>
     </a>
 
     <nav class="nav-pills" aria-label="주요 메뉴">
-      <button class="nav-btn active" data-view="home" onclick="switchView('home')">처음으로</button>
-      <button class="nav-btn" data-view="candle" onclick="switchView('candle')">전체 대학 배치표</button>
-      <button class="nav-btn" data-view="bollinger" onclick="switchView('bollinger')">7개년 입결 볼린저챠트</button>
+      <button class="nav-btn active" data-view="home" onclick="switchView('home')">대문</button>
+      <button class="nav-btn" data-view="bollinger" onclick="switchView('bollinger')">입결 볼린저</button>
+      <button class="nav-btn" data-view="candle" onclick="switchView('candle')">전체 대학 캔들</button>
       <button class="nav-btn" data-view="reports" onclick="switchView('reports')">대학·비교 리포트</button>
       <button class="nav-btn" data-view="compare" onclick="switchView('compare')">2027 3열 비교</button>
-      <button class="nav-btn" data-view="myreport" onclick="switchView('myreport')">나의 맞춤 리포트</button>
+      <button class="nav-btn" data-view="myreport" onclick="switchView('myreport')">내 맞춤 리포트</button>
     </nav>
 
     <div class="header-actions">
       <button id="btnScoreOpen" class="chip-btn" onclick="openScoreModal()">내 성적 입력</button>
-      <button id="btnEnvToggle" class="chip-btn" onclick="toggleEnv()" title="웹(www.jesuaby.com) vs 앱(Capacitor)">웹 모드</button>
+      <button id="btnEnvToggle" class="chip-btn" onclick="toggleEnv()" title="웹(www.jesuaby.com) vs 앱(Capacitor) 분기 테스트">웹 모드</button>
       <button id="btnThemeToggle" class="chip-btn" onclick="toggleTheme()" title="라이트/다크 전환">다크</button>
       <a class="btn-member-top web-only-cta" href="https://www.youtube.com/channel/UCiUl3HtI-BANFACHBU8FNJA/join" target="_blank" rel="noopener">유튜브 멤버십</a>
     </div>
@@ -653,9 +710,9 @@
     <div class="hero-a">
       <span class="hero-handle">@JESUABY · WWW.JESUABY.COM · 무료 정시 데이터 허브</span>
       <div class="hero-brand-row">
-        <img class="hero-profile" src="assets/profile_circle.png" alt="재수아비 프로필">
+        <img class="hero-profile" src="assets/profile_circle.png?v=437" alt="재수아비 프로필">
         <h1 class="hero-wordmark">재수아비</h1>
-        <img class="hero-scarecrow" src="assets/scarecrow_j.png" alt="허수아비 J 엠블럼">
+        <img class="hero-scarecrow" src="assets/scarecrow_j.png?v=437" alt="허수아비 J 엠블럼">
       </div>
       <p class="hero-slogan">모든 대학은 다 좋은 대학입니다. Every university is good.</p>
 
@@ -670,14 +727,14 @@
 
       <div class="quick-chips">
         <button class="q-chip gold" onclick="openScoreModal()">🎯 내 성적 입력 · 맞춤 리포트</button>
-        <button class="q-chip gold" onclick="switchView('candle')">🕯️ 전체 대학 캔들 배치표 (203개교)</button>
+        <button class="q-chip gold" onclick="switchView('candle')">🕯️ 전체 대학 캔들 배치표 (26·203개교)</button>
         <button class="q-chip gold" onclick="openReportModal('yonsei')">🔥 연세대 2027</button>
         <button class="q-chip gold" onclick="openReportModal('khu')">경희대 2027</button>
         <button class="q-chip gold" onclick="openReportModal('hufs')">한국외대 2027</button>
         <button class="q-chip gold" onclick="openReportModal('ewha')">이화여대 2027</button>
         <button class="q-chip gold" onclick="openReportModal('konkuk')">건국대 2027</button>
-        <button class="q-chip" onclick="openClusterReport('khu-hufs-uos')">3개 대학 비교</button>
-        <button class="q-chip" onclick="switchView('compare')">3열 소신비교</button>
+        <button class="q-chip" onclick="openClusterReport('khu-hufs-uos')">경외시 3개교 비교 (파일럿)</button>
+        <button class="q-chip" onclick="switchView('compare')">2027 3열 소신 비교</button>
         <button class="q-chip" onclick="openUnivDetail('snu')">서울대</button>
         <button class="q-chip" onclick="openUnivDetail('korea')">고려대</button>
         <button class="q-chip" onclick="openUnivDetail('yonsei')">연세대</button>
@@ -1112,7 +1169,7 @@
 <div id="candleTooltip" class="candle-tooltip" role="tooltip"></div>
 
 <script>
-const JESUABY_VER = '435';
+const JESUABY_VER = '437';
 const vUrl = (p) => p.includes('?') ? p : `${p}?v=${JESUABY_VER}`;
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.getRegistrations()
@@ -1150,6 +1207,15 @@ const STATE = {
   bollLevel: 'overall',
   bollSubKey: null,
   showTailRef: true,
+  bollLayers: {
+    actual: true,
+    center: true,
+    band1: true,
+    band15: true,
+    band2: true,
+    tail: true,
+    candleBox: false
+  },
   candleAllData: null,
   candleHubMode: 'core26',
   candleRegion: '서울권',
@@ -1708,57 +1774,87 @@ function computeRollingBands(series) {
   });
 }
 
-function buildBollingerSVG(years, series, center, bandSafe, bandReach, color, myScore, tailEst) {
-  const mode = 'linear';
-  const W = 680, H = 228, padL = 44, padR = 24, padT = 22, padB = 34;
-  const rolling = computeRollingBands(series);
-
-  const vals = [];
-  series.forEach(v => { if (v != null && Number.isFinite(v)) vals.push(v); });
-  rolling.forEach(r => {
-    if (r) { vals.push(r.u2, r.l2, r.mean); }
-  });
-  if (center != null && Number.isFinite(center)) vals.push(center);
-  if (bandSafe != null && Number.isFinite(bandSafe)) vals.push(bandSafe);
-  if (bandReach != null && Number.isFinite(bandReach)) vals.push(bandReach);
-  if (myScore != null && Number.isFinite(myScore)) vals.push(myScore);
-  const useTail = tailEst && STATE.showTailRef && (Number.isFinite(tailEst.t80) || Number.isFinite(tailEst.t90));
-  if (useTail) {
-    if (Number.isFinite(tailEst.t80)) vals.push(tailEst.t80);
-    if (Number.isFinite(tailEst.t90)) vals.push(tailEst.t90);
+// ===== v4.3.6 SHARED BOLLINGER / CANDLE RENDERING ENGINE =====
+function getUnivLogoHtml(slug, name, color, size) {
+  const s = size || 28;
+  const smCls = s <= 22 ? ' is-sm' : '';
+  const cleanName = String(name || '');
+  const mono = cleanName.replace(/[()\[\]제0-9캠퍼스대학]/g, '').slice(0, 2) || cleanName.slice(0, 2) || '대';
+  const safeName = cleanName.replace(/"/g, '&quot;');
+  const safeColor = color || '#D9A400';
+  const fontSz = Math.max(8, Math.round(s * 0.36));
+  if (!slug) {
+    return `<span class="univ-logo-badge${smCls}" style="width:${s}px;height:${s}px;flex:0 0 ${s}px;" aria-hidden="true"><span class="univ-logo-fallback" style="display:flex;background:${safeColor};color:#FFFFFF;font-size:${fontSz}px;">${mono}</span></span>`;
   }
+  return `<span class="univ-logo-badge${smCls}" style="width:${s}px;height:${s}px;flex:0 0 ${s}px;" aria-hidden="true"><img src="assets/logos/${slug}.png" alt="${safeName} 로고" style="width:100%;height:100%;object-fit:contain;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><span class="univ-logo-fallback" style="display:none;background:${safeColor};color:#FFFFFF;font-size:${fontSz}px;">${mono}</span></span>`;
+}
 
-  if (vals.length === 0) {
-    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="7개년 입결 볼린저 밴드 차트">
-      <text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="13" fill="#64748B">표시할 입결 데이터가 없습니다.</text>
-    </svg>`;
+function getUnivMetaByName(name) {
+  const list = (STATE.bollingerIndex && STATE.bollingerIndex.univs) || [];
+  if (!name) return null;
+  const n = String(name).trim();
+  return list.find(u => u.name === n || u.name.startsWith(n) || n.startsWith(u.name)) || null;
+}
+
+function getBollLayers() {
+  if (!STATE.bollLayers) {
+    STATE.bollLayers = {
+      actual: true, center: true, band1: true, band15: true, band2: true,
+      tail: !!STATE.showTailRef, candleBox: false
+    };
   }
+  STATE.bollLayers.tail = !!STATE.showTailRef;
+  return STATE.bollLayers;
+}
 
-  const rawMin = Math.min(...vals);
-  const rawMax = Math.max(...vals);
-  const padVal = Math.max(1.2, (rawMax - rawMin) * 0.14);
-  const minV = Math.max(0, Math.floor(rawMin - padVal));
-  const maxV = Math.min(100, Math.ceil(rawMax + padVal));
-  const rng = Math.max(1, maxV - minV);
+function hexToRgbaSafe(hex, alpha) {
+  if (!hex || typeof hex !== 'string' || !hex.startsWith('#')) return `rgba(139,0,41,${alpha})`;
+  let h = hex.slice(1);
+  if (h.length === 3) h = h.split('').map(c => c + c).join('');
+  if (h.length !== 6) return `rgba(139,0,41,${alpha})`;
+  const r = parseInt(h.slice(0, 2), 16);
+  const g = parseInt(h.slice(2, 4), 16);
+  const b = parseInt(h.slice(4, 6), 16);
+  return `rgba(${r},${g},${b},${alpha})`;
+}
 
-  const xOf = i => years.length > 1
-    ? padL + (i / (years.length - 1)) * (W - padL - padR)
-    : (padL + W - padR) / 2;
-  const yOf = v => padT + (1 - (v - minV) / rng) * (H - padT - padB);
+// Deterministic vertical collision solver for gutter callout labels
+function resolveLabelYs(items, minGap, yMin, yMax) {
+  if (!items || !items.length) return [];
+  const sorted = items.map((it, idx) => ({ ...it, _origIdx: idx, y: it.yTarget }))
+    .sort((a, b) => a.yTarget - b.yTarget || (a.priority || 0) - (b.priority || 0));
+  for (let i = 0; i < sorted.length; i++) {
+    if (i === 0) {
+      sorted[i].y = Math.max(yMin, sorted[i].yTarget);
+    } else {
+      sorted[i].y = Math.max(sorted[i].yTarget, sorted[i - 1].y + minGap);
+    }
+  }
+  if (sorted[sorted.length - 1].y > yMax) {
+    sorted[sorted.length - 1].y = yMax;
+    for (let i = sorted.length - 2; i >= 0; i--) {
+      sorted[i].y = Math.min(sorted[i].y, sorted[i + 1].y - minGap);
+    }
+  }
+  if (sorted[0].y < yMin) {
+    sorted[0].y = yMin;
+    for (let i = 1; i < sorted.length; i++) {
+      sorted[i].y = Math.max(sorted[i].y, sorted[i - 1].y + minGap);
+    }
+  }
+  return sorted;
+}
 
-  // Horizontal subtle gridlines
-  const tickVals = [minV, minV + rng * 0.5, maxV];
-  const gridLines = tickVals.map(t =>
-    `<line x1="${padL}" y1="${yOf(t).toFixed(2)}" x2="${W-padR}" y2="${yOf(t).toFixed(2)}" stroke="currentColor" stroke-opacity="0.08" stroke-width="1"/>`
-  ).join('');
-
-  // Collect contiguous rolling band segments (handles leading/interior nulls cleanly)
+// Shared continuous Bollinger bands + rolling centerline renderer (used by BOTH line & candle modes)
+function renderBollingerBandLayersSVG(xOf, yOf, rolling, color, layers, mode, opts) {
+  const m = mode || 'linear';
+  const o = opts || {};
+  const bandOpScale = o.forCandle ? 0.88 : 1.0;
   const bandSegs = [];
   let curSeg = [];
-  rolling.forEach((r, i) => {
-    if (r) {
-      curSeg.push({ i, x: xOf(i), r });
-    } else if (curSeg.length > 0) {
+  (rolling || []).forEach((r, i) => {
+    if (r) curSeg.push({ i, x: xOf(i), r });
+    else if (curSeg.length > 0) {
       bandSegs.push(curSeg);
       curSeg = [];
     }
@@ -1777,101 +1873,250 @@ function buildBollingerSVG(years, series, center, bandSafe, bandReach, color, my
       const l1Pts = seg.map(s => ({ x: s.x, y: yOf(s.r.l1) }));
       const cPts = seg.map(s => ({ x: s.x, y: yOf(s.r.mean) }));
 
-      // 3-layer shaded bands: outer (±2) lightest, middle (±1.5) medium, core (±1) strongest
-      bandsMarkup += `<path d="${buildBandAreaD(u2Pts, l2Pts, mode)}" fill="${color}" fill-opacity="0.09" stroke="none"/>`;
-      bandsMarkup += `<path d="${buildBandAreaD(u15Pts, l15Pts, mode)}" fill="${color}" fill-opacity="0.16" stroke="none"/>`;
-      bandsMarkup += `<path d="${buildBandAreaD(u1Pts, l1Pts, mode)}" fill="${color}" fill-opacity="0.26" stroke="${color}" stroke-opacity="0.28" stroke-width="0.7"/>`;
-      // Subtle outer boundary outlines
-      bandsMarkup += `<path d="${buildMonotonePathD(u2Pts, mode)}" fill="none" stroke="${color}" stroke-opacity="0.22" stroke-width="0.8"/>`;
-      bandsMarkup += `<path d="${buildMonotonePathD(l2Pts, mode)}" fill="none" stroke="${color}" stroke-opacity="0.22" stroke-width="0.8"/>`;
-      // Rolling dashed centerline
-      centerMarkup += `<path d="${buildMonotonePathD(cPts, mode)}" fill="none" stroke="#64748B" stroke-dasharray="5 4" stroke-width="1.6" stroke-linecap="round"/>`;
+      if (layers.band2) {
+        bandsMarkup += `<path d="${buildBandAreaD(u2Pts, l2Pts, m)}" fill="${color}" fill-opacity="${(0.10 * bandOpScale).toFixed(3)}" stroke="none"/>`;
+        bandsMarkup += `<path d="${buildMonotonePathD(u2Pts, m)}" fill="none" stroke="${color}" stroke-opacity="0.30" stroke-width="0.9"/>`;
+        bandsMarkup += `<path d="${buildMonotonePathD(l2Pts, m)}" fill="none" stroke="${color}" stroke-opacity="0.30" stroke-width="0.9"/>`;
+      }
+      if (layers.band15) {
+        bandsMarkup += `<path d="${buildBandAreaD(u15Pts, l15Pts, m)}" fill="${color}" fill-opacity="${(0.17 * bandOpScale).toFixed(3)}" stroke="${color}" stroke-opacity="0.22" stroke-width="0.6"/>`;
+      }
+      if (layers.band1) {
+        bandsMarkup += `<path d="${buildBandAreaD(u1Pts, l1Pts, m)}" fill="${color}" fill-opacity="${(0.28 * bandOpScale).toFixed(3)}" stroke="${color}" stroke-opacity="0.38" stroke-width="0.85"/>`;
+      }
+      if (layers.center) {
+        centerMarkup += `<path d="${buildMonotonePathD(cPts, m)}" fill="none" stroke="#475569" stroke-dasharray="5 4" stroke-width="1.8" stroke-linecap="round"/>`;
+      }
     } else if (seg.length === 1) {
       const s = seg[0];
-      const cx = s.x;
-      const wHalf = 10;
-      const yTop = yOf(s.r.u1), yBot = yOf(s.r.l1), yM = yOf(s.r.mean);
-      bandsMarkup += `<rect x="${(cx - wHalf).toFixed(2)}" y="${yTop.toFixed(2)}" width="${(wHalf * 2).toFixed(2)}" height="${Math.max(2, yBot - yTop).toFixed(2)}" fill="${color}" fill-opacity="0.22" rx="3"/>`;
-      centerMarkup += `<line x1="${(cx - wHalf).toFixed(2)}" y1="${yM.toFixed(2)}" x2="${(cx + wHalf).toFixed(2)}" y2="${yM.toFixed(2)}" stroke="#64748B" stroke-dasharray="3 3" stroke-width="1.5"/>`;
+      const cx = s.x, wHalf = 12;
+      if (layers.band2) {
+        const yT = yOf(s.r.u2), yB = yOf(s.r.l2);
+        bandsMarkup += `<rect x="${(cx - wHalf).toFixed(2)}" y="${yT.toFixed(2)}" width="${(wHalf * 2).toFixed(2)}" height="${Math.max(2, yB - yT).toFixed(2)}" fill="${color}" fill-opacity="0.10" rx="3"/>`;
+      }
+      if (layers.band15) {
+        const yT = yOf(s.r.u15), yB = yOf(s.r.l15);
+        bandsMarkup += `<rect x="${(cx - wHalf).toFixed(2)}" y="${yT.toFixed(2)}" width="${(wHalf * 2).toFixed(2)}" height="${Math.max(2, yB - yT).toFixed(2)}" fill="${color}" fill-opacity="0.16" rx="3"/>`;
+      }
+      if (layers.band1) {
+        const yT = yOf(s.r.u1), yB = yOf(s.r.l1);
+        bandsMarkup += `<rect x="${(cx - wHalf).toFixed(2)}" y="${yT.toFixed(2)}" width="${(wHalf * 2).toFixed(2)}" height="${Math.max(2, yB - yT).toFixed(2)}" fill="${color}" fill-opacity="0.26" rx="3"/>`;
+      }
+      if (layers.center) {
+        const yM = yOf(s.r.mean);
+        centerMarkup += `<line x1="${(cx - wHalf).toFixed(2)}" y1="${yM.toFixed(2)}" x2="${(cx + wHalf).toFixed(2)}" y2="${yM.toFixed(2)}" stroke="#475569" stroke-dasharray="3 3" stroke-width="1.6"/>`;
+      }
     }
   });
+  return { bandsMarkup, centerMarkup };
+}
 
-  // Label at the last valid rolling center point
+function renderRightCalloutLabelsSVG(callouts, gutterX, yMin, yMax, padR) {
+  if (!callouts || !callouts.length) return '';
+  const resolved = resolveLabelYs(callouts, 19, yMin, yMax);
+  const maxBoxW = Math.max(88, padR - 18);
+  return resolved.map(it => {
+    const x0 = it.xAnchor;
+    const y0 = it.yAnchor;
+    const y1 = it.y;
+    const xElbow = Math.max(x0 + 6, gutterX - 10);
+    const xLineEnd = gutterX - 3;
+    const bgFill = it.bgFill || '#FFFFFF';
+    const borderCol = it.borderCol || it.stroke || '#CBD5E1';
+    const txtCol = it.textColor || '#1E293B';
+    const estW = Math.min(maxBoxW, Math.max(76, it.text.length * 6.5 + 14));
+    const dashAttr = it.dashed ? ` stroke-dasharray="2.5 2.5"` : '';
+    const dotMarkup = it.dot
+      ? `<circle cx="${x0.toFixed(2)}" cy="${y0.toFixed(2)}" r="2.9" fill="#FFFFFF" stroke="${it.stroke || txtCol}" stroke-width="1.5"/>`
+      : '';
+    return `
+      <polyline points="${x0.toFixed(2)},${y0.toFixed(2)} ${xElbow.toFixed(2)},${y1.toFixed(2)} ${xLineEnd.toFixed(2)},${y1.toFixed(2)}" fill="none" stroke="${it.stroke || '#64748B'}" stroke-width="1.15"${dashAttr} stroke-opacity="0.88"/>
+      ${dotMarkup}
+      <rect x="${gutterX.toFixed(2)}" y="${(y1 - 8.5).toFixed(2)}" width="${estW.toFixed(1)}" height="17" rx="4" fill="${bgFill}" fill-opacity="0.97" stroke="${borderCol}" stroke-width="0.9"/>
+      <text x="${(gutterX + 6).toFixed(2)}" y="${(y1 + 3.4).toFixed(2)}" font-size="9.6" font-weight="800" fill="${txtCol}" style="font-variant-numeric:tabular-nums">${it.text}</text>`;
+  }).join('');
+}
+
+function buildBollingerSVG(years, series, center, bandSafe, bandReach, color, myScore, tailEst) {
+  const mode = 'linear';
+  const layers = getBollLayers();
+  const W = 720, H = 256, padL = 44, padR = 142, padT = 30, padB = 34;
+  const rolling = computeRollingBands(series);
+
+  const vals = [];
+  if (layers.actual) {
+    series.forEach(v => { if (v != null && Number.isFinite(v)) vals.push(v); });
+  }
+  rolling.forEach(r => {
+    if (!r) return;
+    if (layers.center) vals.push(r.mean);
+    if (layers.band1) vals.push(r.u1, r.l1);
+    if (layers.band15) vals.push(r.u15, r.l15);
+    if (layers.band2) vals.push(r.u2, r.l2);
+  });
+  // Fallback scale if all layers toggled off
+  if (!vals.length) {
+    series.forEach(v => { if (v != null && Number.isFinite(v)) vals.push(v); });
+    if (center != null && Number.isFinite(center)) vals.push(center);
+  }
+  if (myScore != null && Number.isFinite(myScore)) vals.push(myScore);
+  const useTail = !!(tailEst && layers.tail && (Number.isFinite(tailEst.t80) || Number.isFinite(tailEst.t90)));
+  if (useTail) {
+    if (Number.isFinite(tailEst.t80)) vals.push(tailEst.t80);
+    if (Number.isFinite(tailEst.t90)) vals.push(tailEst.t90);
+  }
+
+  if (vals.length === 0) {
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="7개년 입결 볼린저 밴드 차트">
+      <text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="13" fill="#64748B">표시할 입결 데이터가 없습니다.</text>
+    </svg>`;
+  }
+
+  const rawMin = Math.min(...vals);
+  const rawMax = Math.max(...vals);
+  const padVal = Math.max(1.2, (rawMax - rawMin) * 0.17);
+  const minV = Math.max(0, Math.floor(rawMin - padVal));
+  const maxV = Math.min(100, Math.ceil(rawMax + padVal));
+  const rng = Math.max(1, maxV - minV);
+
+  const plotRight = W - padR;
+  const xOf = i => years.length > 1
+    ? padL + (i / (years.length - 1)) * (plotRight - padL)
+    : (padL + plotRight) / 2;
+  const yOf = v => padT + (1 - (v - minV) / rng) * (H - padT - padB);
+
+  const tickVals = [minV, minV + rng * 0.5, maxV];
+  const gridLines = tickVals.map(t =>
+    `<line x1="${padL}" y1="${yOf(t).toFixed(2)}" x2="${plotRight}" y2="${yOf(t).toFixed(2)}" stroke="#94A3B8" stroke-opacity="0.22" stroke-width="1"/>`
+  ).join('');
+
+  // Shared Bollinger band + center rendering
+  const { bandsMarkup, centerMarkup } = renderBollingerBandLayersSVG(xOf, yOf, rolling, color, layers, mode, { forCandle: false });
+
+  // Personal score reference line + halo pill
+  let myLine = '';
+  const hasMy = myScore != null && Number.isFinite(myScore);
+  const yMy = hasMy ? yOf(myScore) : null;
+  if (hasMy) {
+    const myTxt = `★ 내 점수 ${myScore.toFixed(2)}`;
+    const myPillW = Math.max(88, myTxt.length * 6.8 + 14);
+    let myPillY = yMy - 18;
+    if (myPillY < padT - 12) myPillY = yMy + 4;
+    if (myPillY + 15 > H - padB) myPillY = yMy - 18;
+    myLine = `<line x1="${padL}" y1="${yMy.toFixed(2)}" x2="${plotRight}" y2="${yMy.toFixed(2)}" stroke="#D9A400" stroke-dasharray="6 3" stroke-width="2.1"/>
+      <rect x="${(padL + 4).toFixed(2)}" y="${myPillY.toFixed(2)}" width="${myPillW.toFixed(1)}" height="15.5" rx="4" fill="#FFFBEB" stroke="#D9A400" stroke-width="0.9"/>
+      <text x="${(padL + 10).toFixed(2)}" y="${(myPillY + 11.2).toFixed(2)}" font-size="10.2" fill="#92400E" font-weight="900">${myTxt}</text>`;
+  }
+
+  // Actual score line + dots + collision-aware labels with bright halo
+  let lineMarkup = '';
+  let dots = '';
+  if (layers.actual) {
+    const scoreSegs = [];
+    let curPts = [];
+    series.forEach((v, i) => {
+      if (v != null && Number.isFinite(v)) {
+        curPts.push({ i, x: xOf(i), y: yOf(v), v });
+      } else if (curPts.length > 0) {
+        scoreSegs.push(curPts);
+        curPts = [];
+      }
+    });
+    if (curPts.length > 0) scoreSegs.push(curPts);
+
+    for (let sIdx = 0; sIdx < scoreSegs.length; sIdx++) {
+      const seg = scoreSegs[sIdx];
+      if (seg.length >= 2) {
+        lineMarkup += `<path d="${buildMonotonePathD(seg, mode)}" fill="none" stroke="${color}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+      }
+      if (sIdx < scoreSegs.length - 1) {
+        const pA = seg[seg.length - 1];
+        const pB = scoreSegs[sIdx + 1][0];
+        lineMarkup += `<line x1="${pA.x.toFixed(2)}" y1="${pA.y.toFixed(2)}" x2="${pB.x.toFixed(2)}" y2="${pB.y.toFixed(2)}" stroke="${color}" stroke-opacity="0.45" stroke-width="1.8" stroke-dasharray="4 4" stroke-linecap="round"/>`;
+      }
+    }
+
+    series.forEach((v, i) => {
+      const cx = xOf(i);
+      if (v != null && Number.isFinite(v)) {
+        const cy = yOf(v);
+        const r = rolling[i];
+        const isDipBelowCenter = !!(r && layers.center && v < r.mean - 0.15);
+        // Place dipped values (like 2025 93.8) below the line so they never collide with the band interior
+        let ly = isDipBelowCenter ? cy + 16 : cy - 10;
+        if (hasMy && Math.abs(ly - yMy) < 12) {
+          ly = isDipBelowCenter ? Math.min(H - padB - 6, yMy + 16) : Math.max(padT + 8, yMy - 12);
+        }
+        ly = Math.max(14, Math.min(H - padB - 4, ly));
+        dots += `<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="4.3" fill="${color}" stroke="#FFFFFF" stroke-width="1.7"/>
+                 <text class="svg-val-halo" x="${cx.toFixed(2)}" y="${ly.toFixed(2)}" text-anchor="middle" font-size="10.2" fill="#0F172A" font-weight="800" style="font-variant-numeric:tabular-nums">${v.toFixed(1)}</text>`;
+      } else {
+        dots += `<text x="${cx.toFixed(2)}" y="${(H - padB - 6).toFixed(2)}" text-anchor="middle" font-size="10" fill="#94A3B8" font-weight="700">-</text>`;
+      }
+    });
+  }
+
+  // Right-gutter callout labels with leader lines (completely outside the Bollinger band area!)
+  const callouts = [];
+  const lastIdx = years.length - 1;
+  const xEnd = xOf(lastIdx);
   const lastRollIdx = [...rolling].map((r, i) => (r ? i : -1)).filter(i => i >= 0).pop();
   const lastCenterVal = lastRollIdx != null ? rolling[lastRollIdx].mean : center;
-  let centerLabel = '';
-  if (lastCenterVal != null && Number.isFinite(lastCenterVal)) {
-    const labelY = Math.max(padT + 10, Math.min(H - padB - 4, yOf(lastCenterVal) + 13));
-    centerLabel = `<text x="${W - padR - 2}" y="${labelY.toFixed(2)}" text-anchor="end" font-size="10.2" fill="#64748B" font-weight="700">최근 3년 중심선 ${lastCenterVal.toFixed(2)}</text>`;
+  if (layers.center && lastCenterVal != null && Number.isFinite(lastCenterVal)) {
+    const xAnchor = lastRollIdx != null ? xOf(lastRollIdx) : xEnd;
+    callouts.push({
+      yTarget: yOf(lastCenterVal),
+      yAnchor: yOf(lastCenterVal),
+      xAnchor,
+      text: `중심선 ${lastCenterVal.toFixed(2)}`,
+      stroke: '#475569',
+      borderCol: '#94A3B8',
+      textColor: '#334155',
+      bgFill: '#F8FAFC',
+      dashed: true,
+      dot: true,
+      priority: 1
+    });
   }
-
-  // Personal score reference line
-  const myLine = myScore != null && Number.isFinite(myScore)
-    ? `<line x1="${padL}" y1="${yOf(myScore).toFixed(2)}" x2="${W-padR}" y2="${yOf(myScore).toFixed(2)}" stroke="#D9A400" stroke-dasharray="6 3" stroke-width="2.1"/>
-       <text x="${padL+6}" y="${Math.max(padT + 10, yOf(myScore)-5).toFixed(2)}" font-size="10.8" fill="#B45309" font-weight="900">★ 내 점수 ${myScore.toFixed(2)}</text>` : '';
-
-  // Actual score line: split into contiguous solid segments + subtle dashed bridge across interior null gaps
-  const scoreSegs = [];
-  let curPts = [];
-  series.forEach((v, i) => {
-    if (v != null && Number.isFinite(v)) {
-      curPts.push({ i, x: xOf(i), y: yOf(v), v });
-    } else if (curPts.length > 0) {
-      scoreSegs.push(curPts);
-      curPts = [];
-    }
-  });
-  if (curPts.length > 0) scoreSegs.push(curPts);
-
-  let lineMarkup = '';
-  for (let sIdx = 0; sIdx < scoreSegs.length; sIdx++) {
-    const seg = scoreSegs[sIdx];
-    if (seg.length >= 2) {
-      lineMarkup += `<path d="${buildMonotonePathD(seg, mode)}" fill="none" stroke="${color}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`;
-    }
-    if (sIdx < scoreSegs.length - 1) {
-      const pA = seg[seg.length - 1];
-      const pB = scoreSegs[sIdx + 1][0];
-      lineMarkup += `<line x1="${pA.x.toFixed(2)}" y1="${pA.y.toFixed(2)}" x2="${pB.x.toFixed(2)}" y2="${pB.y.toFixed(2)}" stroke="${color}" stroke-opacity="0.45" stroke-width="1.8" stroke-dasharray="4 4" stroke-linecap="round"/>`;
-    }
-  }
-
-  let dots = '';
-  series.forEach((v, i) => {
-    const cx = xOf(i);
-    if (v != null && Number.isFinite(v)) {
-      const cy = yOf(v);
-      dots += `<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="4.2" fill="${color}" stroke="#fff" stroke-width="1.6"/>
-               <text x="${cx.toFixed(2)}" y="${Math.max(11, cy - 9).toFixed(2)}" text-anchor="middle" font-size="10.4" fill="currentColor" font-weight="700">${v.toFixed(1)}</text>`;
-    } else {
-      // Mark missing year cleanly near the baseline without drawing a fake zero
-      dots += `<text x="${cx.toFixed(2)}" y="${(H - padB - 6).toFixed(2)}" text-anchor="middle" font-size="10" fill="#94A3B8" font-weight="700">-</text>`;
-    }
-  });
-
-  const xLabels = years.map((yr, i) => `<text x="${xOf(i).toFixed(2)}" y="${H-10}" text-anchor="middle" font-size="11" fill="#64748B" font-weight="700">${yr}</text>`).join('');
-  const yTicks = tickVals.map(t => `<text x="${padL-7}" y="${(yOf(t)+3.5).toFixed(2)}" text-anchor="end" font-size="10.5" fill="#64748B">${t.toFixed(0)}</text>`).join('');
-
-  // Optional 2026 tail estimate dotted markers (strictly tagged 추정)
-  let tailMarkup = '';
   if (useTail) {
-    const xEnd = xOf(years.length - 1);
-    const xStart = Math.max(padL, xEnd - 72);
     if (Number.isFinite(tailEst.t80)) {
-      const y80 = yOf(tailEst.t80);
-      tailMarkup += `<line x1="${xStart.toFixed(2)}" y1="${y80.toFixed(2)}" x2="${xEnd.toFixed(2)}" y2="${y80.toFixed(2)}" stroke="#64748B" stroke-dasharray="2 3" stroke-width="1.3"/>` +
-                    `<circle cx="${xEnd.toFixed(2)}" cy="${y80.toFixed(2)}" r="2.6" fill="#fff" stroke="#64748B" stroke-width="1.3"/>` +
-                    `<text x="${(xStart - 4).toFixed(2)}" y="${(y80 + 3).toFixed(2)}" text-anchor="end" font-size="9.2" fill="#64748B" font-weight="700">80% 추정 ${tailEst.t80.toFixed(1)}</text>`;
+      callouts.push({
+        yTarget: yOf(tailEst.t80),
+        yAnchor: yOf(tailEst.t80),
+        xAnchor: xEnd,
+        text: `80% 추정 ${tailEst.t80.toFixed(1)}`,
+        stroke: '#64748B',
+        borderCol: '#94A3B8',
+        textColor: '#334155',
+        bgFill: '#FFFFFF',
+        dashed: true,
+        dot: true,
+        priority: 2
+      });
     }
     if (Number.isFinite(tailEst.t90)) {
-      const y90 = yOf(tailEst.t90);
-      tailMarkup += `<line x1="${xStart.toFixed(2)}" y1="${y90.toFixed(2)}" x2="${xEnd.toFixed(2)}" y2="${y90.toFixed(2)}" stroke="#94A3B8" stroke-dasharray="2 3" stroke-width="1.3"/>` +
-                    `<circle cx="${xEnd.toFixed(2)}" cy="${y90.toFixed(2)}" r="2.6" fill="#fff" stroke="#94A3B8" stroke-width="1.3"/>` +
-                    `<text x="${(xStart - 4).toFixed(2)}" y="${(y90 + 3).toFixed(2)}" text-anchor="end" font-size="9.2" fill="#94A3B8" font-weight="700">90% 추정 ${tailEst.t90.toFixed(1)}</text>`;
+      callouts.push({
+        yTarget: yOf(tailEst.t90),
+        yAnchor: yOf(tailEst.t90),
+        xAnchor: xEnd,
+        text: `90% 추정 ${tailEst.t90.toFixed(1)}`,
+        stroke: '#94A3B8',
+        borderCol: '#CBD5E1',
+        textColor: '#475569',
+        bgFill: '#FFFFFF',
+        dashed: true,
+        dot: true,
+        priority: 3
+      });
     }
   }
+  const gutterX = plotRight + 18;
+  const rightCalloutsMarkup = renderRightCalloutLabelsSVG(callouts, gutterX, padT + 4, H - padB - 6, padR);
 
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="7개년 입결 볼린저 밴드 꺾은선 차트">
+  const xLabels = years.map((yr, i) => `<text x="${xOf(i).toFixed(2)}" y="${H-10}" text-anchor="middle" font-size="11" fill="#64748B" font-weight="700">${yr}</text>`).join('');
+  const yTicks = tickVals.map(t => `<text x="${padL-7}" y="${(yOf(t)+3.5).toFixed(2)}" text-anchor="end" font-size="10.5" fill="#64748B" style="font-variant-numeric:tabular-nums">${t.toFixed(0)}</text>`).join('');
+
+  return `<div class="chart-svg-shell"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="7개년 입결 볼린저 밴드 꺾은선 차트">
     ${gridLines}
     ${bandsMarkup}
     ${centerMarkup}
@@ -1880,9 +2125,8 @@ function buildBollingerSVG(years, series, center, bandSafe, bandReach, color, my
     ${myLine}
     ${lineMarkup}
     ${dots}
-    ${centerLabel}
-    ${tailMarkup}
-  </svg>`;
+    ${rightCalloutsMarkup}
+  </svg></div>`;
 }
 
 function getActiveBollTarget(slug) {
@@ -1969,7 +2213,6 @@ function computeBollYearCandles(slug, years) {
   });
   const validCount = yearly.filter(Boolean).length;
   if (validCount === 0) return null;
-  // Compute rolling volatility band (max 3 yrs including current) and trend direction vs previous valid year
   let prevAvg = null;
   return yearly.map((rec, i) => {
     if (!rec) return null;
@@ -1993,30 +2236,59 @@ function computeBollYearCandles(slug, years) {
   });
 }
 
-function buildBollingerCandleSVG(years, yearCandles, myScore, titlePrefix) {
-  const W = 680, H = 264, padL = 44, padR = 24, padT = 28, padB = 34;
+function buildBollingerCandleSVG(years, yearCandles, myScore, titlePrefix, color, seriesForBand, tailEst) {
+  const layers = getBollLayers();
+  const brandColor = color || '#8B0029';
+  const W = 720, H = 284, padL = 44, padR = 142, padT = 32, padB = 34;
+
+  // Compute continuous rolling Bollinger bands from active series (shared with line chart)
+  const bandSource = (Array.isArray(seriesForBand) && seriesForBand.some(v => v != null && Number.isFinite(v)))
+    ? seriesForBand
+    : yearCandles.map(c => (c ? c.avg : null));
+  const rolling = computeRollingBands(bandSource);
+
   const vals = [];
-  yearCandles.forEach(c => {
-    if (c) vals.push(c.high, c.low, c.safe_hi, c.chal_lo);
-  });
-  if (myScore != null && Number.isFinite(myScore)) vals.push(myScore);
-  if (!vals.length) {
-    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="연도별 입결 볼린저 캔들 차트"><text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="13" fill="#64748B">캔들 분포 데이터가 없습니다.</text></svg>`;
+  if (layers.actual) {
+    yearCandles.forEach(c => { if (c) vals.push(c.high, c.low); });
   }
+  rolling.forEach(r => {
+    if (!r) return;
+    if (layers.center) vals.push(r.mean);
+    if (layers.band1) vals.push(r.u1, r.l1);
+    if (layers.band15) vals.push(r.u15, r.l15);
+    if (layers.band2) vals.push(r.u2, r.l2);
+  });
+  if (layers.candleBox) {
+    yearCandles.forEach(c => { if (c) vals.push(c.safe_hi, c.chal_lo); });
+  }
+  if (!vals.length) {
+    yearCandles.forEach(c => { if (c) vals.push(c.high, c.low); });
+  }
+  if (myScore != null && Number.isFinite(myScore)) vals.push(myScore);
+  const useTail = !!(tailEst && layers.tail && (Number.isFinite(tailEst.t80) || Number.isFinite(tailEst.t90)));
+  if (useTail) {
+    if (Number.isFinite(tailEst.t80)) vals.push(tailEst.t80);
+    if (Number.isFinite(tailEst.t90)) vals.push(tailEst.t90);
+  }
+  if (!vals.length) {
+    return `<div class="chart-svg-shell"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="연도별 입결 볼린저 캔들 차트"><text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="13" fill="#64748B">캔들 분포 데이터가 없습니다.</text></svg></div>`;
+  }
+
   const rawMin = Math.min(...vals);
   const rawMax = Math.max(...vals);
-  const padVal = Math.max(2.0, (rawMax - rawMin) * 0.14);
+  const padVal = Math.max(2.0, (rawMax - rawMin) * 0.16);
   const minV = Math.max(0, Math.floor(rawMin - padVal));
   const maxV = Math.min(100, Math.ceil(rawMax + padVal));
   const rng = Math.max(1, maxV - minV);
 
-  const slotW = (W - padL - padR) / Math.max(1, years.length);
+  const plotRight = W - padR;
+  const slotW = (plotRight - padL) / Math.max(1, years.length);
   const xOf = i => padL + slotW * (i + 0.5);
   const yOf = v => padT + (1 - (v - minV) / rng) * (H - padT - padB);
 
   const tickVals = [minV, minV + rng * 0.25, minV + rng * 0.5, minV + rng * 0.75, maxV];
   const gridLines = tickVals.map(t =>
-    `<line x1="${padL}" y1="${yOf(t).toFixed(2)}" x2="${W-padR}" y2="${yOf(t).toFixed(2)}" stroke="currentColor" stroke-opacity="0.09" stroke-width="1"/>`
+    `<line x1="${padL}" y1="${yOf(t).toFixed(2)}" x2="${plotRight}" y2="${yOf(t).toFixed(2)}" stroke="#94A3B8" stroke-opacity="0.22" stroke-width="1"/>`
   ).join('');
   const yTicks = tickVals.map(t =>
     `<text x="${padL-7}" y="${(yOf(t)+3.5).toFixed(2)}" text-anchor="end" font-size="10.5" fill="#64748B" style="font-variant-numeric:tabular-nums">${t.toFixed(0)}</text>`
@@ -2024,6 +2296,21 @@ function buildBollingerCandleSVG(years, yearCandles, myScore, titlePrefix) {
   const xLabels = years.map((yr, i) =>
     `<text x="${xOf(i).toFixed(2)}" y="${H-10}" text-anchor="middle" font-size="11" fill="#64748B" font-weight="700">${yr}</text>`
   ).join('');
+
+  // Shared continuous Bollinger bands rendered UNDER the candles!
+  const { bandsMarkup, centerMarkup } = renderBollingerBandLayersSVG(xOf, yOf, rolling, brandColor, layers, 'linear', { forCandle: true });
+
+  // Precompute personal score line geometry so candle low/high labels never collide with it
+  const hasMy = myScore != null && Number.isFinite(myScore);
+  const yMy = hasMy ? yOf(myScore) : null;
+  const myTxt = hasMy ? `★ 내 점수 ${myScore.toFixed(2)}` : '';
+  const myPillW = hasMy ? Math.max(88, myTxt.length * 6.8 + 14) : 0;
+  const myPillX = padL + 4;
+  let myPillY = hasMy ? yMy - 18 : 0;
+  if (hasMy) {
+    if (myPillY < padT - 12) myPillY = yMy + 4;
+    if (myPillY + 15.5 > H - padB) myPillY = yMy - 18;
+  }
 
   let candlesMarkup = '';
   const bandW = Math.min(44, slotW * 0.62);
@@ -2048,35 +2335,65 @@ function buildBollingerCandleSVG(years, yearCandles, myScore, titlePrefix) {
     const colInner = c.up ? '#9A3412' : '#1E3A5F';
     const colWick = c.up ? '#7C2D12' : '#1E3A5F';
 
-    // Background volatility bands (±1.5 and ±1.0 sd_eff)
-    candlesMarkup += `<rect x="${(cx - bandW/2).toFixed(2)}" y="${ySafe.toFixed(2)}" width="${bandW.toFixed(2)}" height="${Math.max(2, yChal - ySafe).toFixed(2)}" rx="4" fill="#1E3A5F" fill-opacity="0.11" stroke="#64748B" stroke-width="1.2" stroke-dasharray="5 4"/>`;
-    candlesMarkup += `<rect x="${(cx - bandW/2).toFixed(2)}" y="${yB1Hi.toFixed(2)}" width="${bandW.toFixed(2)}" height="${Math.max(2, yB1Lo - yB1Hi).toFixed(2)}" rx="2" fill="#1E3A5F" fill-opacity="0.14"/>`;
+    // Optional legacy per-year gray dashed box (OFF by default to prevent visual clash with continuous Bollinger band)
+    if (layers.candleBox) {
+      candlesMarkup += `<rect x="${(cx - bandW/2).toFixed(2)}" y="${ySafe.toFixed(2)}" width="${bandW.toFixed(2)}" height="${Math.max(2, yChal - ySafe).toFixed(2)}" rx="4" fill="#1E3A5F" fill-opacity="0.09" stroke="#64748B" stroke-width="1.15" stroke-dasharray="5 4"/>`;
+      candlesMarkup += `<rect x="${(cx - bandW/2).toFixed(2)}" y="${yB1Hi.toFixed(2)}" width="${bandW.toFixed(2)}" height="${Math.max(2, yB1Lo - yB1Hi).toFixed(2)}" rx="2" fill="#1E3A5F" fill-opacity="0.11"/>`;
+    }
 
-    // Wicks (vertical stem 3px + horizontal caps)
-    candlesMarkup += `<line x1="${cx.toFixed(2)}" y1="${yHi.toFixed(2)}" x2="${cx.toFixed(2)}" y2="${yLo.toFixed(2)}" stroke="${colWick}" stroke-width="3" stroke-linecap="round"/>`;
-    candlesMarkup += `<line x1="${(cx - capHalf).toFixed(2)}" y1="${yHi.toFixed(2)}" x2="${(cx + capHalf).toFixed(2)}" y2="${yHi.toFixed(2)}" stroke="${colWick}" stroke-width="2"/>`;
-    candlesMarkup += `<line x1="${(cx - capHalf).toFixed(2)}" y1="${yLo.toFixed(2)}" x2="${(cx + capHalf).toFixed(2)}" y2="${yLo.toFixed(2)}" stroke="${colWick}" stroke-width="2"/>`;
+    if (layers.actual) {
+      // Wicks
+      candlesMarkup += `<line x1="${cx.toFixed(2)}" y1="${yHi.toFixed(2)}" x2="${cx.toFixed(2)}" y2="${yLo.toFixed(2)}" stroke="${colWick}" stroke-width="3" stroke-linecap="round"/>`;
+      candlesMarkup += `<line x1="${(cx - capHalf).toFixed(2)}" y1="${yHi.toFixed(2)}" x2="${(cx + capHalf).toFixed(2)}" y2="${yHi.toFixed(2)}" stroke="${colWick}" stroke-width="2"/>`;
+      candlesMarkup += `<line x1="${(cx - capHalf).toFixed(2)}" y1="${yLo.toFixed(2)}" x2="${(cx + capHalf).toFixed(2)}" y2="${yLo.toFixed(2)}" stroke="${colWick}" stroke-width="2"/>`;
 
-    // Outer 80% body (p10~p90)
-    candlesMarkup += `<rect x="${(cx - outerW/2).toFixed(2)}" y="${y90.toFixed(2)}" width="${outerW.toFixed(2)}" height="${Math.max(2, y10 - y90).toFixed(2)}" rx="2" fill="${colOuter}" fill-opacity="0.28" stroke="${colOuter}" stroke-width="2.2"/>`;
-    // Inner 60% core body (p20~p80)
-    candlesMarkup += `<rect x="${(cx - innerW/2).toFixed(2)}" y="${y80.toFixed(2)}" width="${innerW.toFixed(2)}" height="${Math.max(2, y20 - y80).toFixed(2)}" rx="1.5" fill="${colInner}" fill-opacity="0.92"/>`;
+      // Outer 80% body & inner 60% core body
+      candlesMarkup += `<rect x="${(cx - outerW/2).toFixed(2)}" y="${y90.toFixed(2)}" width="${outerW.toFixed(2)}" height="${Math.max(2, y10 - y90).toFixed(2)}" rx="2" fill="${colOuter}" fill-opacity="0.28" stroke="${colOuter}" stroke-width="2.2"/>`;
+      candlesMarkup += `<rect x="${(cx - innerW/2).toFixed(2)}" y="${y80.toFixed(2)}" width="${innerW.toFixed(2)}" height="${Math.max(2, y20 - y80).toFixed(2)}" rx="1.5" fill="${colInner}" fill-opacity="0.92"/>`;
 
-    // White centerline + center dot
-    candlesMarkup += `<line x1="${(cx - outerW/2).toFixed(2)}" y1="${yAvg.toFixed(2)}" x2="${(cx + outerW/2).toFixed(2)}" y2="${yAvg.toFixed(2)}" stroke="#FFFFFF" stroke-width="3.6"/>`;
-    candlesMarkup += `<circle cx="${cx.toFixed(2)}" cy="${yAvg.toFixed(2)}" r="3.2" fill="#FFFFFF" stroke="${colInner}" stroke-width="1.6"/>`;
+      // White centerline + center dot
+      candlesMarkup += `<line x1="${(cx - outerW/2).toFixed(2)}" y1="${yAvg.toFixed(2)}" x2="${(cx + outerW/2).toFixed(2)}" y2="${yAvg.toFixed(2)}" stroke="#FFFFFF" stroke-width="3.6"/>`;
+      candlesMarkup += `<circle cx="${cx.toFixed(2)}" cy="${yAvg.toFixed(2)}" r="3.2" fill="#FFFFFF" stroke="${colInner}" stroke-width="1.6"/>`;
 
-    // High / Low labels with clean white vector background pad (clean vector pad, no text stroke)
-    const hiTxt = c.high.toFixed(1);
-    const loTxt = c.low.toFixed(1);
-    const hiY = Math.max(14, yHi - 7);
-    const loY = Math.min(H - padB - 3, yLo + 13);
-    candlesMarkup += `<rect x="${(cx - 17).toFixed(2)}" y="${(hiY - 9.5).toFixed(2)}" width="34" height="12" rx="2" fill="#FFFFFF" fill-opacity="0.90"/>`;
-    candlesMarkup += `<text x="${cx.toFixed(2)}" y="${hiY.toFixed(2)}" text-anchor="middle" font-family="Roboto,'Noto Sans KR',sans-serif" font-size="10" font-weight="500" fill="#111827" style="font-variant-numeric:tabular-nums">${hiTxt}</text>`;
-    candlesMarkup += `<rect x="${(cx - 17).toFixed(2)}" y="${(loY - 9.5).toFixed(2)}" width="34" height="12" rx="2" fill="#FFFFFF" fill-opacity="0.90"/>`;
-    candlesMarkup += `<text x="${cx.toFixed(2)}" y="${loY.toFixed(2)}" text-anchor="middle" font-family="Roboto,'Noto Sans KR',sans-serif" font-size="10" font-weight="500" fill="#111827" style="font-variant-numeric:tabular-nums">${loTxt}</text>`;
+      // High / Low labels with collision avoidance vs personal score dashed line & pill
+      const hiTxt = c.high.toFixed(1);
+      const loTxt = c.low.toFixed(1);
+      let hiY = Math.max(15, yHi - 7);
+      let loY = Math.min(H - padB - 4, yLo + 14);
+      let loX = cx;
 
-    // Interactive transparent hit zone for tooltip
+      if (hasMy) {
+        const loBoxTop = loY - 11, loBoxBot = loY + 3;
+        const hitsMyLine = (yMy >= loBoxTop - 2 && yMy <= loBoxBot + 2);
+        const hitsMyPill = (cx - 19 < myPillX + myPillW + 4 && cx + 19 > myPillX - 4 && myPillY < loBoxBot + 2 && myPillY + 15.5 > loBoxTop - 2);
+        if (hitsMyLine || hitsMyPill) {
+          // Prefer placing cleanly below the dashed line if room exists, else above with crisp offset
+          const belowCandidate = yMy + 16;
+          if (belowCandidate <= H - padB - 4) {
+            loY = belowCandidate;
+          } else {
+            loY = Math.max(padT + 14, yMy - 10);
+          }
+          // If still horizontally overlapping the pill, nudge label right of the wick
+          if (cx - 19 < myPillX + myPillW + 2 && cx + 19 > myPillX - 2 && myPillY < loY + 3 && myPillY + 15.5 > loY - 11) {
+            loX = Math.min(plotRight - 20, myPillX + myPillW + 22);
+          }
+        }
+        const hiBoxTop = hiY - 11, hiBoxBot = hiY + 3;
+        if (yMy >= hiBoxTop - 2 && yMy <= hiBoxBot + 2) {
+          hiY = Math.max(14, yMy - 10);
+        }
+      }
+
+      candlesMarkup += `<rect x="${(cx - 18).toFixed(2)}" y="${(hiY - 10).toFixed(2)}" width="36" height="13" rx="3" fill="#FFFFFF" fill-opacity="0.96" stroke="rgba(148,163,184,0.35)" stroke-width="0.6"/>`;
+      candlesMarkup += `<text x="${cx.toFixed(2)}" y="${hiY.toFixed(2)}" text-anchor="middle" font-family="Roboto,'Noto Sans KR',sans-serif" font-size="9.8" font-weight="700" fill="#111827" style="font-variant-numeric:tabular-nums">${hiTxt}</text>`;
+      if (Math.abs(loX - cx) > 6) {
+        candlesMarkup += `<line x1="${cx.toFixed(2)}" y1="${yLo.toFixed(2)}" x2="${(loX - 18).toFixed(2)}" y2="${(loY - 3.5).toFixed(2)}" stroke="${colWick}" stroke-opacity="0.6" stroke-width="1"/>`;
+      }
+      candlesMarkup += `<rect x="${(loX - 18).toFixed(2)}" y="${(loY - 10).toFixed(2)}" width="36" height="13" rx="3" fill="#FFFFFF" fill-opacity="0.96" stroke="rgba(148,163,184,0.35)" stroke-width="0.6"/>`;
+      candlesMarkup += `<text x="${loX.toFixed(2)}" y="${loY.toFixed(2)}" text-anchor="middle" font-family="Roboto,'Noto Sans KR',sans-serif" font-size="9.8" font-weight="700" fill="#111827" style="font-variant-numeric:tabular-nums">${loTxt}</text>`;
+    }
+
     const tipData = encodeURIComponent(JSON.stringify({
       title: `${titlePrefix || ''} ${c.year}학년도 (${c.n}개 학과)`,
       avg: c.avg.toFixed(2),
@@ -2089,17 +2406,82 @@ function buildBollingerCandleSVG(years, yearCandles, myScore, titlePrefix) {
     candlesMarkup += `<rect class="candle-hit" x="${(cx - slotW/2).toFixed(2)}" y="${padT}" width="${slotW.toFixed(2)}" height="${H - padT - padB}" fill="transparent" data-tip="${tipData}" onmouseenter="showCandleTip(event,this)" onmousemove="moveCandleTip(event)" onmouseleave="hideCandleTip()" onclick="showCandleTip(event,this)"/>`;
   });
 
-  const myLine = myScore != null && Number.isFinite(myScore)
-    ? `<line x1="${padL}" y1="${yOf(myScore).toFixed(2)}" x2="${W-padR}" y2="${yOf(myScore).toFixed(2)}" stroke="#D9A400" stroke-dasharray="6 3" stroke-width="2.1"/>
-       <text x="${padL+6}" y="${Math.max(padT + 10, yOf(myScore)-5).toFixed(2)}" font-size="10.8" fill="#B45309" font-weight="900">★ 내 점수 ${myScore.toFixed(2)}</text>` : '';
+  // Draw personal score dashed line behind pill, pill cleanly on top (and after candle lo/hi avoided it)
+  const myLineBehind = hasMy
+    ? `<line x1="${padL}" y1="${yMy.toFixed(2)}" x2="${plotRight}" y2="${yMy.toFixed(2)}" stroke="#D9A400" stroke-dasharray="6 3" stroke-width="2.1"/>`
+    : '';
+  const myPillFront = hasMy
+    ? `<rect x="${myPillX.toFixed(2)}" y="${myPillY.toFixed(2)}" width="${myPillW.toFixed(1)}" height="15.5" rx="4" fill="#FFFBEB" stroke="#D9A400" stroke-width="0.95"/>
+       <text x="${(myPillX + 6).toFixed(2)}" y="${(myPillY + 11.2).toFixed(2)}" font-size="10.2" fill="#92400E" font-weight="900">${myTxt}</text>`
+    : '';
 
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="연도별 입결 볼린저 캔들 차트" style="background:#FFFFFF;border-radius:10px;">
+  // Right-gutter callout labels for shared Bollinger center & tail estimates
+  const callouts = [];
+  const lastIdx = years.length - 1;
+  const xEnd = xOf(lastIdx);
+  const lastRollIdx = [...rolling].map((r, i) => (r ? i : -1)).filter(i => i >= 0).pop();
+  if (layers.center && lastRollIdx != null && rolling[lastRollIdx]) {
+    const valC = rolling[lastRollIdx].mean;
+    callouts.push({
+      yTarget: yOf(valC),
+      yAnchor: yOf(valC),
+      xAnchor: xOf(lastRollIdx),
+      text: `중심선 ${valC.toFixed(2)}`,
+      stroke: '#475569',
+      borderCol: '#94A3B8',
+      textColor: '#334155',
+      bgFill: '#F8FAFC',
+      dashed: true,
+      dot: true,
+      priority: 1
+    });
+  }
+  if (useTail) {
+    if (Number.isFinite(tailEst.t80)) {
+      callouts.push({
+        yTarget: yOf(tailEst.t80),
+        yAnchor: yOf(tailEst.t80),
+        xAnchor: xEnd,
+        text: `80% 추정 ${tailEst.t80.toFixed(1)}`,
+        stroke: '#64748B',
+        borderCol: '#94A3B8',
+        textColor: '#334155',
+        bgFill: '#FFFFFF',
+        dashed: true,
+        dot: true,
+        priority: 2
+      });
+    }
+    if (Number.isFinite(tailEst.t90)) {
+      callouts.push({
+        yTarget: yOf(tailEst.t90),
+        yAnchor: yOf(tailEst.t90),
+        xAnchor: xEnd,
+        text: `90% 추정 ${tailEst.t90.toFixed(1)}`,
+        stroke: '#94A3B8',
+        borderCol: '#CBD5E1',
+        textColor: '#475569',
+        bgFill: '#FFFFFF',
+        dashed: true,
+        dot: true,
+        priority: 3
+      });
+    }
+  }
+  const gutterX = plotRight + 18;
+  const rightCalloutsMarkup = renderRightCalloutLabelsSVG(callouts, gutterX, padT + 4, H - padB - 6, padR);
+
+  return `<div class="chart-svg-shell"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="연도별 입결 볼린저 캔들 차트">
     ${gridLines}
+    ${bandsMarkup}
+    ${centerMarkup}
     ${yTicks}
     ${xLabels}
+    ${myLineBehind}
     ${candlesMarkup}
-    ${myLine}
-  </svg>`;
+    ${myPillFront}
+    ${rightCalloutsMarkup}
+  </svg></div>`;
 }
 
 function setBollChartMode(mode) {
@@ -2107,8 +2489,21 @@ function setBollChartMode(mode) {
   refreshBollingerChartOnly();
 }
 
+function toggleBollLayer(layerKey) {
+  const layers = getBollLayers();
+  if (!(layerKey in layers)) return;
+  layers[layerKey] = !layers[layerKey];
+  if (layerKey === 'tail') {
+    STATE.showTailRef = layers.tail;
+    const btn = document.getElementById('btnTailToggle');
+    if (btn) btn.textContent = STATE.showTailRef ? '추정 참고선 숨기기' : '추정 참고선 보기';
+  }
+  refreshBollingerChartOnly();
+}
+
 function toggleTailRef() {
   STATE.showTailRef = !STATE.showTailRef;
+  if (STATE.bollLayers) STATE.bollLayers.tail = STATE.showTailRef;
   refreshBollingerChartOnly();
   const btn = document.getElementById('btnTailToggle');
   if (btn) btn.textContent = STATE.showTailRef ? '추정 참고선 숨기기' : '추정 참고선 보기';
@@ -2116,9 +2511,7 @@ function toggleTailRef() {
 
 function setBollLevel(level) {
   STATE.bollLevel = level;
-  if (level === 'dept' && STATE.bollChartMode === 'candle') {
-    STATE.bollChartMode = 'line';
-  }
+  // Do NOT overwrite STATE.bollChartMode when visiting 'dept' so candle preference persists on return
   const detail = STATE.univDetails[STATE.selectedUnivSlug];
   if (detail) {
     if (level === 'series') STATE.bollSubKey = detail.series_groups?.[0]?.key || null;
@@ -2141,24 +2534,42 @@ function jumpToDeptChart(deptName) {
   if (!detail) return;
   STATE.bollLevel = 'dept';
   STATE.bollSubKey = deptName;
-  STATE.bollChartMode = 'line';
   openUnivDetail(STATE.selectedUnivSlug, true, true);
 }
 
-function buildBollLegendHtml(color, isCandle) {
-  if (isCandle) {
-    return `
-      <span class="legend-item"><span class="legend-swatch" style="background:#9A3412;border:1.5px solid #EA580C"></span>상승 캔들(▲)</span>
-      <span class="legend-item"><span class="legend-swatch" style="background:#1E3A5F;border:1.5px solid #2563EB"></span>조정 캔들(▼)</span>
-      <span class="legend-item"><span class="legend-swatch" style="background:rgba(30,58,95,0.14);border:1px dashed #64748B"></span>최근 3년 변동폭</span>
-      <span class="legend-item">진한 60% 핵심 · 연한 80% 밀집 · 흰 선 정원가중 평균</span>`;
+function buildBollLegendHtml(color, isCandle, hasTail) {
+  const layers = getBollLayers();
+  const mkToggle = (key, indicatorHtml, labelText) => {
+    const on = !!layers[key];
+    return `<label class="legend-toggle${on ? '' : ' is-off'}" title="${labelText} 표시/숨기기">
+      <input type="checkbox" ${on ? 'checked' : ''} onchange="toggleBollLayer('${key}')">
+      ${indicatorHtml}
+      <span>${labelText}</span>
+    </label>`;
+  };
+  const sharedRow = [
+    mkToggle('actual', isCandle
+      ? `<span class="legend-swatch" style="background:#9A3412;border:1.5px solid #EA580C"></span>`
+      : `<span class="legend-line" style="color:${color}"></span>`,
+      isCandle ? '캔들 본체(입결 분포)' : '실제 입결(70%컷)'),
+    mkToggle('center', `<span class="legend-dash"></span>`, '최근 3년 중심선'),
+    mkToggle('band1', `<span class="legend-swatch" style="background:${color};opacity:0.36;border:1px solid ${hexToRgbaSafe(color,0.55)}"></span>`, '적정·소신'),
+    mkToggle('band15', `<span class="legend-swatch" style="background:${color};opacity:0.22;border:1px solid ${hexToRgbaSafe(color,0.35)}"></span>`, '안전·도전'),
+    mkToggle('band2', `<span class="legend-swatch" style="background:${color};opacity:0.12;border:1px solid ${hexToRgbaSafe(color,0.5)}"></span>`, '상한·위험 참고'),
+    hasTail ? mkToggle('tail', `<span class="legend-dot-dash"></span>`, '2026 추정 80%·90%컷') : ''
+  ].filter(Boolean).join('');
+
+  if (!isCandle) {
+    return `<div class="legend-row">${sharedRow}</div>`;
   }
-  return `
-    <span class="legend-item"><span class="legend-line" style="color:${color}"></span>실제 입결(70%컷)</span>
-    <span class="legend-item"><span class="legend-dash"></span>최근 3년 중심선</span>
-    <span class="legend-item"><span class="legend-swatch" style="background:${color};opacity:0.32"></span>적정·소신</span>
-    <span class="legend-item"><span class="legend-swatch" style="background:${color};opacity:0.20"></span>안전·도전</span>
-    <span class="legend-item"><span class="legend-swatch" style="background:${color};opacity:0.10;border:1px solid ${color}"></span>상한·위험 참고</span>`;
+  const candleRow = `
+    <div class="legend-row">
+      <span class="legend-static-chip"><span class="legend-swatch" style="background:#9A3412;border:1.5px solid #EA580C"></span>상승(▲)</span>
+      <span class="legend-static-chip"><span class="legend-swatch" style="background:#1E3A5F;border:1.5px solid #2563EB"></span>조정(▼)</span>
+      ${mkToggle('candleBox', `<span class="legend-swatch" style="background:rgba(30,58,95,0.14);border:1px dashed #64748B"></span>`, '연도별 박스(선택)')}
+      <span class="legend-static-chip">진한 60% 핵심 · 연한 80% 밀집 · 흰 선 정원가중 평균</span>
+    </div>`;
+  return `<div class="legend-row">${sharedRow}</div>${candleRow}`;
 }
 
 function refreshBollingerChartOnly() {
@@ -2170,18 +2581,19 @@ function refreshBollingerChartOnly() {
     const it = t.item;
     const yearCandles = computeBollYearCandles(slug, t.years);
     const canCandle = !!yearCandles;
-    if (!canCandle && STATE.bollChartMode === 'candle') STATE.bollChartMode = 'line';
     const isCandle = (STATE.bollChartMode === 'candle' && canCandle);
     const tailEst = (it.tail_80_est != null || it.tail_90_est != null) ? { t80: it.tail_80_est, t90: it.tail_90_est } : null;
     wrap.innerHTML = isCandle
-      ? buildBollingerCandleSVG(t.years, yearCandles, STATE.myScore?.avg, t.label)
+      ? buildBollingerCandleSVG(t.years, yearCandles, STATE.myScore?.avg, t.label, t.color, it.series, tailEst)
       : buildBollingerSVG(t.years, it.series, it.center, it.band_safe, it.band_reach, t.color, STATE.myScore?.avg, tailEst);
-    if (leg) leg.innerHTML = buildBollLegendHtml(t.color, isCandle);
+    if (leg) leg.innerHTML = buildBollLegendHtml(t.color, isCandle, !!tailEst);
+    document.querySelectorAll('.chart-mode-toggle button').forEach(btn => {
+      const m = btn.dataset.mode;
+      const isActive = isCandle ? (m === 'candle') : (m === 'line');
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
   }
-  document.querySelectorAll('.chart-mode-toggle button').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.mode === STATE.bollChartMode);
-    btn.setAttribute('aria-pressed', btn.dataset.mode === STATE.bollChartMode ? 'true' : 'false');
-  });
 }
 
 async function openUnivDetail(slug, stayInView, keepLevel) {
@@ -2213,10 +2625,9 @@ async function openUnivDetail(slug, stayInView, keepLevel) {
   const tailEst = (it.tail_80_est != null || it.tail_90_est != null) ? { t80: it.tail_80_est, t90: it.tail_90_est } : null;
   const yearCandles = computeBollYearCandles(slug, t.years);
   const canCandle = !!yearCandles;
-  if (!canCandle && STATE.bollChartMode === 'candle') STATE.bollChartMode = 'line';
   const isCandleMode = (STATE.bollChartMode === 'candle' && canCandle);
   const svg = isCandleMode
-    ? buildBollingerCandleSVG(t.years, yearCandles, STATE.myScore?.avg, `${u.name} ${t.label}`)
+    ? buildBollingerCandleSVG(t.years, yearCandles, STATE.myScore?.avg, `${u.name} ${t.label}`, t.color, it.series, tailEst)
     : buildBollingerSVG(t.years, it.series, it.center, it.band_safe, it.band_reach, t.color, STATE.myScore?.avg, tailEst);
   const isFav = STATE.favorites.some(f => f.key === 'u:' + u.slug);
 
@@ -2304,7 +2715,7 @@ async function openUnivDetail(slug, stayInView, keepLevel) {
     <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
       <div>
         <span class="card-tag">${u.region} · 7개년 입결 볼린저 밴드 · ${t.label}</span>
-        <h3 style="margin:0;font-size:20px;font-weight:900;">${u.name}${!t.isUniv ? ` <span style="font-size:15px;color:var(--gold-deep);">· ${it.label || it.dept}</span>` : ''} <span class="badge ${ev.cls}" style="vertical-align:middle;">${ev.label}</span></h3>
+        <h3 style="margin:0;font-size:20px;font-weight:900;"><span class="univ-title-wrap">${getUnivLogoHtml(u.slug, u.name, t.color, 30)}<span>${u.name}</span>${!t.isUniv ? `<span style="font-size:15px;color:var(--gold-deep);">· ${it.label || it.dept}</span>` : ''}<span class="badge ${ev.cls}" style="vertical-align:middle;">${ev.label}</span></span></h3>
         <div style="font-size:12.5px;color:var(--text-sub);margin-top:3px;">${metaLine}</div>
         ${noteLine}
       </div>
@@ -2318,14 +2729,15 @@ async function openUnivDetail(slug, stayInView, keepLevel) {
     <div class="chart-box">
       <div class="chart-header">
         <div id="bollChartLegend" class="chart-legend" aria-label="입결 볼린저 차트 범례">
-          ${buildBollLegendHtml(t.color, isCandleMode)}
+          ${buildBollLegendHtml(t.color, isCandleMode, !!tailEst)}
         </div>
         <div class="chart-mode-toggle" role="group" aria-label="차트 유형 전환">
           <button type="button" data-mode="line" class="${!isCandleMode ? 'active' : ''}" aria-pressed="${!isCandleMode}" onclick="setBollChartMode('line')">꺾은선 차트</button>
-          <button type="button" data-mode="candle" class="${isCandleMode ? 'active' : ''}" aria-pressed="${isCandleMode}" ${!canCandle ? 'disabled title="학과 단건 또는 단일 분포에서는 꺾은선 차트만 지원합니다."' : ''} onclick="setBollChartMode('candle')">캔들 차트</button>
+          <button type="button" data-mode="candle" class="${isCandleMode ? 'active' : ''}" aria-pressed="${isCandleMode}" ${!canCandle ? 'disabled title="학과 단건 또는 단일 분포에서는 꺾은선 차트만 표시됩니다. 전체·계열·분야로 돌아오면 캔들 설정이 유지됩니다."' : ''} onclick="setBollChartMode('candle')">캔들 차트</button>
         </div>
       </div>
       <div id="bollingerSvgWrap">${svg}</div>
+      ${(!canCandle && STATE.bollChartMode === 'candle') ? `<div class="boll-chart-note">※ 학과 단건은 단일 분포라 꺾은선으로 표시됩니다. <strong>전체·계열·분야</strong> 탭으로 이동하면 캔들 차트와 범례 선택 상태가 그대로 유지됩니다.</div>` : ''}
       ${tailStripHtml}
     </div>
     ${shard.partialPreview ? `<div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">※ 미리보기 단일 파일에서는 주요 20개 대학의 전체 학과를 내장했으며, GitHub Pages ZIP 배포 시 전국 203개 대학 4,113개 전 학과가 온디맨드 로드됩니다.</div>` : ''}
@@ -2367,7 +2779,7 @@ function renderReportsHub() {
         <span class="card-tag" style="margin:0;">${r.wave} · ${pub ? '무료 공개' : '확장 예정'}</span>
         <span style="font-size:11px;color:var(--text-muted)">${(r.tags||[]).join(' · ')}</span>
       </div>
-      <h3>${r.name}</h3>
+      <h3 style="display:flex;align-items:center;gap:8px;">${getUnivLogoHtml(r.slug, r.name, r.color, 24)}<span>${r.name}</span></h3>
       <p style="margin-bottom:12px;">${r.headline}</p>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
         ${pub ? `<button class="btn-gold" style="padding:6px 12px;font-size:12px;" onclick="openReportModal('${r.slug}')">간략 보고서 보기</button>` : ''}
@@ -2395,7 +2807,7 @@ function openReportModal(slug) {
     return;
   }
   const url = r.web_path + (STATE.env === 'app' ? '?env=app' : '');
-  document.getElementById('reportModalTitle').textContent = `${r.name} 웹 간략 보고서 (무료 공개)`;
+  document.getElementById('reportModalTitle').innerHTML = `<span class="univ-title-wrap">${getUnivLogoHtml(r.slug, r.name, r.color, 22)}<span>${r.name} 웹 간략 보고서 (무료 공개)</span></span>`;
   document.getElementById('reportModalNewTab').href = url;
   document.getElementById('reportModalFrame').src = url;
   document.getElementById('reportModal').classList.add('open');
@@ -2419,7 +2831,7 @@ function openClusterReport(clusterId) {
   const rows = univObjs.map(u => {
     const ev = evalScoreBand(STATE.myScore?.avg, u);
     return `<tr class="row-click" onclick="openUnivDetail('${u.slug}')">
-      <td><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${u.color};margin-right:6px;"></span><strong>${u.name}</strong></td>
+      <td><span class="univ-title-wrap" style="gap:6px;">${getUnivLogoHtml(u.slug, u.name, u.color, 20)}<strong>${u.name}</strong></span></td>
       <td class="num">${(u.quota_2026||0).toLocaleString()}명</td>
       <td class="num" style="color:var(--gold-deep)">${u.score_2026?.toFixed(2) ?? '-'}</td>
       <td class="num">${u.center?.toFixed(2) ?? '-'}</td>
@@ -2508,7 +2920,7 @@ function renderCompareColumns() {
 
     return `<div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-        <h3 style="margin:0;font-size:16px;">${col.univ} ${col.gun}군</h3>
+        <h3 style="margin:0;font-size:16px;"><span class="univ-title-wrap" style="gap:6px;">${(() => { const _um = getUnivMetaByName(col.univ); return getUnivLogoHtml(_um ? _um.slug : '', col.univ, _um ? _um.color : '#D9A400', 22); })()}<span>${col.univ} ${col.gun}군</span></span></h3>
         <span class="badge b-muted">${col.summary.dept_count}개 학과</span>
       </div>
       <div style="font-size:12px;color:var(--text-sub);margin-bottom:10px;">2027 예측평균 <strong>${col.summary.avg_pred_2027?.toFixed(2) ?? '-'}</strong> · 중앙 충원율 ${col.summary.median_fill_rate ?? '-'}%</div>
