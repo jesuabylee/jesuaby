@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.0.0",
+  "project": "세계대학순위-아대순-반영",
+  "stage": "1/4회차",
+  "created_at": "2026-12-22T09:00:00+09:00",
+  "web_baseline": "jesuaby_web_v4.3.15_github_pages.zip",
+  "menu_config": {
+    "menu_id": "world-university-ranking",
+    "menu_title": "세계대학순위(아대순)",
+    "default_subtab_id": "A",
+    "data_year": "2026",
+    "year_badge": "2026 기준"
+  },
+  "render_policy": {
+    "loading": "lazy",
+    "lazy_mount_active_tab_only": true,
+    "max_concurrent_iframes": 1,
+    "responsive_width": "100%",
+    "frameborder": "0",
+    "scrolling": "no"
+  },
+  "governance": {
+    "originals_preserved_unmodified": true,
+    "forbidden_terms_count": 0,
+    "private_edit_links_count": 0
+  },
+  "charts": [
+    {
+      "order": 1,
+      "subtab_id": "A",
+      "subtab_label": "전체 배치",
+      "subtab_group": "종합",
+      "title": "[웹임베드-2026] 세계대학 종합 위상(아대순) 전체 배치",
+      "display_title": "세계대학 종합 위상(아대순) 전체 배치",
+      "chart_type": "scatter",
+      "data_year": "2026",
+      "year_badge": "2026 기준",
+      "visualisation_id": "31305676",
+      "public_url": "https://public.flourish.studio/visualisation/31305676/",
+      "embed_iframe_url": "https://flo.uri.sh/visualisation/31305676/embed",
+      "embed_data_src": "visualisation/31305676",
+      "recommended_height_px": {
+        "desktop": 680,
+        "mobile": 560
+      },
+      "loading": "lazy",
+      "lazy_mount": true,
+      "sandbox": "allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"
+    },
+    {
+      "order": 2,
+      "subtab_id": "B",
+      "subtab_label": "상위 25개교 5행",
+      "subtab_group": "종합",
+      "title": "[웹임베드-2026] 세계대학순위 상위 25개교 5행 아대순 비교",
+      "display_title": "세계대학순위 상위 25개교 5행 아대순 비교",
+      "chart_type": "scatter",
+      "data_year": "2026",
+      "year_badge": "2026 기준",
+      "visualisation_id": "31305679",
+      "public_url": "https://public.flourish.studio/visualisation/31305679/",
+      "embed_iframe_url": "https://flo.uri.sh/visualisation/31305679/embed",
+      "embed_data_src": "visualisation/31305679",
+      "recommended_height_px": {
+        "desktop": 720,
+        "mobile": 600
+      },
+      "loading": "lazy",
+      "lazy_mount": true,
+      "sandbox": "allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"
+    },
+    {
+      "order": 3,
+      "subtab_id": "C-01",
+      "subtab_label": "분할 비교 01 (상위권)",
+      "subtab_group": "분할 비교",
+      "title": "[웹임베드-2026] 5행 아대순 분할 비교 01 (상위권)",
+      "display_title": "5행 아대순 분할 비교 01 (상위권)",
+      "chart_type": "scatter",
+      "data_year": "2026",
+      "year_badge": "2026 기준",
+      "visualisation_id": "31305680",
+      "public_url": "https://public.flourish.studio/visualisation/31305680/",
+      "embed_iframe_url": "https://flo.uri.sh/visualisation/31305680/embed",
+      "embed_data_src": "visualisation/31305680",
+      "recommended_height_px": {
+        "desktop": 660,
+        "mobile": 540
+      },
+      "loading": "lazy",
+      "lazy_mount": true,
+      "sandbox": "allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"
+    },
+    {
+      "order": 4,
+      "subtab_id": "C-02",
+      "subtab_label": "분할 비교 02 (중상위권·주요 종합대)",
+      "subtab_group": "분할 비교",
+      "title": "[웹임베드-2026] 5행 아대순 분할 비교 02 (중상위권·주요 종합대)",
+      "display_title": "5행 아대순 분할 비교 02 (중상위권·주요 종합대)",
+      "chart_type": "scatter",
+      "data_year": "2026",
+      "year_badge": "2026 기준",
+      "visualisation_id": "31305683",
+      "public_url": "https://public.flourish.studio/visualisation/31305683/",
+      "embed_iframe_url": "https://flo.uri.sh/visualisation/31305683/embed",
+      "embed_data_src": "visualisation/31305683",
+      "recommended_height_px": {
+        "desktop": 660,
+        "mobile": 540
+      },
+      "loading": "lazy",
+      "lazy_mount": true,
+      "sandbox": "allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"
+    },
+    {
+      "order": 5,
+      "subtab_id": "C-03",
+      "subtab_label": "분할 비교 03 (거점·특화대)",
+      "subtab_group": "분할 비교",
+      "title": "[웹임베드-2026] 5행 아대순 분할 비교 03 (거점·특화대)",
+      "display_title": "5행 아대순 분할 비교 03 (거점·특화대)",
+      "chart_type": "radar",
+      "data_year": "2026",
+      "year_badge": "2026 기준",
+      "visualisation_id": "31305686",
+      "public_url": "https://public.flourish.studio/visualisation/31305686/",
+      "embed_iframe_url": "https://flo.uri.sh/visualisation/31305686/embed",
+      "embed_data_src": "visualisation/31305686",
+      "recommended_height_px": {
+        "desktop": 660,
+        "mobile": 540
+      },
+      "loading": "lazy",
+      "lazy_mount": true,
+      "sandbox": "allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"
+    }
+  ]
+}

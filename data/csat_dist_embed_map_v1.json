@@ -1,0 +1,337 @@
+{
+  "schema_version": "1.0.0",
+  "project": "수능도수-분석-웹보고서-반영",
+  "stage": "1/3회차",
+  "created_at": "2026-12-22T13:30:00+09:00",
+  "web_baseline": "jesuaby_web_v4.3.16_github_pages.zip",
+  "menu_config": {
+    "menu_id": "csat-distribution",
+    "menu_title": "수능 도수·내 위치 진단",
+    "default_step_id": "step-1",
+    "default_subtab_id": "S1-A",
+    "funnel_steps": [
+      {
+        "step_id": "step-1",
+        "step_order": 1,
+        "title": "Step 1 · 내 점수대 밀집도 진단",
+        "description": "2027 수능 국어·수학·영어·한국사·사탐·과탐 표준점수/등급 도수분포로 동점자 밀집 구간을 확인합니다.",
+        "chart_subtabs": [
+          "S1-A",
+          "S1-B",
+          "S1-C",
+          "S1-D",
+          "S1-E",
+          "S1-F"
+        ]
+      },
+      {
+        "step_id": "step-2",
+        "step_order": 2,
+        "title": "Step 2 · 3~4개년 난이도·비율 비교",
+        "description": "최근 3~4개년 수능 국어·수학 도수 추이와 구간별 변별력 변화를 비교해 체감 난이도와 유불리를 판독합니다.",
+        "chart_subtabs": [
+          "S2-A",
+          "S2-B"
+        ]
+      },
+      {
+        "step_id": "step-3",
+        "step_order": 3,
+        "title": "Step 3 · 전국 대학 누적·군별 배치",
+        "description": "내 점수대 위치를 전국 대학 4영역 환산 누적 위상(2026 기준) 및 가·나·다군 배치 구조(2025 기준)와 대조합니다.",
+        "chart_subtabs": [
+          "S3-A",
+          "S3-B"
+        ]
+      },
+      {
+        "step_id": "step-4",
+        "step_order": 4,
+        "title": "Step 4 · 원서 3장 검증 직결",
+        "description": "내 성적(jesuaby_my_score_v1)을 바탕으로 대학별 환산점수·지원 가능 대학·가/나/다군 3장 조합 검증으로 즉시 이동합니다.",
+        "local_storage_key": "jesuaby_my_score_v1",
+        "bridge_action": "open_my_score_simulator",
+        "chart_subtabs": []
+      }
+    ]
+  },
+  "render_policy": {
+    "loading": "lazy",
+    "lazy_mount_active_tab_only": true,
+    "max_concurrent_iframes": 1,
+    "responsive_width": "100%",
+    "frameborder": "0",
+    "scrolling": "no"
+  },
+  "governance": {
+    "originals_preserved_unmodified": true,
+    "forbidden_terms_count": 0,
+    "private_edit_links_count": 0,
+    "http_200_verified_count": 10,
+    "chart_9_subtitle_purified": true,
+    "chart_7_term_purified": true,
+    "csat_2027_data_integrated": true
+  },
+  "charts": [
+    {
+      "order": 1,
+      "source_chart_no": 8,
+      "step_id": "step-1",
+      "step_label": "Step 1 · 내 점수대 밀집도",
+      "subtab_id": "S1-A",
+      "subtab_label": "영역별 도수 종합",
+      "is_extension": false,
+      "title": "[웹임베드-수능도수] 수능 영역별 도수분포 종합 모음",
+      "display_title": "수능 영역별 도수분포 종합 모음",
+      "internal_subtitle": "2024~2027 수능 표준점수 도수 및 누적 (평가원 공식)",
+      "chart_type": "line_bar_combo",
+      "data_year": "2024-2027",
+      "year_badge": "2024~2027 4개년 (2027 반영)",
+      "visualisation_id": "31305701",
+      "public_url": "https://public.flourish.studio/visualisation/31305701/",
+      "embed_iframe_url": "https://flo.uri.sh/visualisation/31305701/embed",
+      "embed_data_src": "visualisation/31305701",
+      "recommended_height_px": {
+        "desktop": 660,
+        "mobile": 540
+      },
+      "loading": "lazy",
+      "lazy_mount": true,
+      "sandbox": "allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"
+    },
+    {
+      "order": 2,
+      "source_chart_no": 10,
+      "step_id": "step-1",
+      "step_label": "Step 1 · 내 점수대 밀집도",
+      "subtab_id": "S1-B",
+      "subtab_label": "국어·수학 도수·누적 (2027)",
+      "is_extension": false,
+      "title": "[웹임베드-2027기준] 국어·수학 점수대별 응시자 도수분포",
+      "display_title": "국어·수학 점수대별 응시자 도수분포",
+      "internal_subtitle": "2027학년도 수능 표준점수별 응시 인원 및 누적 인원 (평가원 공식)",
+      "chart_type": "line_bar_combo",
+      "data_year": "2027",
+      "year_badge": "2027 기준",
+      "visualisation_id": "31305709",
+      "public_url": "https://public.flourish.studio/visualisation/31305709/",
+      "embed_iframe_url": "https://flo.uri.sh/visualisation/31305709/embed",
+      "embed_data_src": "visualisation/31305709",
+      "recommended_height_px": {
+        "desktop": 640,
+        "mobile": 520
+      },
+      "loading": "lazy",
+      "lazy_mount": true,
+      "sandbox": "allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"
+    },
+    {
+      "order": 3,
+      "source_chart_no": 12,
+      "step_id": "step-1",
+      "step_label": "Step 1 · 내 점수대 밀집도",
+      "subtab_id": "S1-C",
+      "subtab_label": "영어·한국사 등급분포 (2027)",
+      "is_extension": true,
+      "title": "[웹임베드-2027기준] 영어·한국사 2개년(2026~2027) 등급별 도수 비교",
+      "display_title": "영어·한국사 2개년(2026~2027) 등급별 도수 비교",
+      "internal_subtitle": "2026~2027학년도 절대평가 등급별 응시 인원 및 비율 (평가원 공식)",
+      "chart_type": "bar_grouped",
+      "data_year": "2026-2027",
+      "year_badge": "2026~2027 2개년 (2027 반영)",
+      "visualisation_id": "31305939",
+      "public_url": "https://public.flourish.studio/visualisation/31305939/",
+      "embed_iframe_url": "https://flo.uri.sh/visualisation/31305939/embed",
+      "embed_data_src": "visualisation/31305939",
+      "recommended_height_px": {
+        "desktop": 620,
+        "mobile": 500
+      },
+      "loading": "lazy",
+      "lazy_mount": true,
+      "sandbox": "allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"
+    },
+    {
+      "order": 4,
+      "source_chart_no": 13,
+      "step_id": "step-1",
+      "step_label": "Step 1 · 내 점수대 밀집도",
+      "subtab_id": "S1-D",
+      "subtab_label": "사회탐구 9과목 (2027)",
+      "is_extension": true,
+      "title": "[웹임베드-2027기준] 사회탐구 9과목 표준점수 도수분포",
+      "display_title": "사회탐구 9과목 표준점수 도수분포",
+      "internal_subtitle": "2027학년도 사회탐구 9과목 표준점수별 응시 인원 (평가원 공식)",
+      "chart_type": "line_multi",
+      "data_year": "2027",
+      "year_badge": "2027 기준",
+      "visualisation_id": "31305963",
+      "public_url": "https://public.flourish.studio/visualisation/31305963/",
+      "embed_iframe_url": "https://flo.uri.sh/visualisation/31305963/embed",
+      "embed_data_src": "visualisation/31305963",
+      "recommended_height_px": {
+        "desktop": 660,
+        "mobile": 540
+      },
+      "loading": "lazy",
+      "lazy_mount": true,
+      "sandbox": "allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"
+    },
+    {
+      "order": 5,
+      "source_chart_no": 14,
+      "step_id": "step-1",
+      "step_label": "Step 1 · 내 점수대 밀집도",
+      "subtab_id": "S1-E",
+      "subtab_label": "과학탐구 I 4과목 (2027)",
+      "is_extension": true,
+      "title": "[웹임베드-2027기준] 과학탐구 I (물·화·생·지 I) 표준점수 도수·누적 비교",
+      "display_title": "과학탐구 I (물·화·생·지 I) 표준점수 도수·누적 비교",
+      "internal_subtitle": "2027학년도 과학탐구 I 4과목 표준점수 도수·누적 (평가원 공식)",
+      "chart_type": "line_multi",
+      "data_year": "2027",
+      "year_badge": "2027 기준",
+      "visualisation_id": "31305994",
+      "public_url": "https://public.flourish.studio/visualisation/31305994/",
+      "embed_iframe_url": "https://flo.uri.sh/visualisation/31305994/embed",
+      "embed_data_src": "visualisation/31305994",
+      "recommended_height_px": {
+        "desktop": 640,
+        "mobile": 520
+      },
+      "loading": "lazy",
+      "lazy_mount": true,
+      "sandbox": "allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"
+    },
+    {
+      "order": 6,
+      "source_chart_no": 15,
+      "step_id": "step-1",
+      "step_label": "Step 1 · 내 점수대 밀집도",
+      "subtab_id": "S1-F",
+      "subtab_label": "과학탐구 II 4과목 (2027)",
+      "is_extension": true,
+      "title": "[웹임베드-2027기준] 과학탐구 II (물·화·생·지 II) 표준점수 도수·누적 비교",
+      "display_title": "과학탐구 II (물·화·생·지 II) 표준점수 도수·누적 비교",
+      "internal_subtitle": "2027학년도 과학탐구 II 4과목 표준점수 도수·누적 (평가원 공식)",
+      "chart_type": "line_multi",
+      "data_year": "2027",
+      "year_badge": "2027 기준",
+      "visualisation_id": "31306009",
+      "public_url": "https://public.flourish.studio/visualisation/31306009/",
+      "embed_iframe_url": "https://flo.uri.sh/visualisation/31306009/embed",
+      "embed_data_src": "visualisation/31306009",
+      "recommended_height_px": {
+        "desktop": 640,
+        "mobile": 520
+      },
+      "loading": "lazy",
+      "lazy_mount": true,
+      "sandbox": "allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"
+    },
+    {
+      "order": 7,
+      "source_chart_no": 9,
+      "step_id": "step-2",
+      "step_label": "Step 2 · 연도별 난이도·비율",
+      "subtab_id": "S2-A",
+      "subtab_label": "국어·수학 4개년 도수 비교",
+      "is_extension": false,
+      "title": "[웹임베드-수능도수] 국어·수학 최근 4개년(2024~2027) 도수분포 비교",
+      "display_title": "국어·수학 최근 4개년(2024~2027) 도수분포 비교",
+      "internal_subtitle": "2024~2027 수능 표준점수별 응시 인원 (평가원 공식)",
+      "chart_type": "line_multi",
+      "data_year": "2024-2027",
+      "year_badge": "2024~2027 4개년 (2027 반영)",
+      "visualisation_id": "31305705",
+      "public_url": "https://public.flourish.studio/visualisation/31305705/",
+      "embed_iframe_url": "https://flo.uri.sh/visualisation/31305705/embed",
+      "embed_data_src": "visualisation/31305705",
+      "recommended_height_px": {
+        "desktop": 660,
+        "mobile": 540
+      },
+      "loading": "lazy",
+      "lazy_mount": true,
+      "sandbox": "allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"
+    },
+    {
+      "order": 8,
+      "source_chart_no": 11,
+      "step_id": "step-2",
+      "step_label": "Step 2 · 연도별 난이도·비율",
+      "subtab_id": "S2-B",
+      "subtab_label": "국어 구간별 비율·변별력",
+      "is_extension": false,
+      "title": "[웹임베드-수능도수] 국어 영역 구간별 응시자 비율·변별력 비교",
+      "display_title": "국어 영역 구간별 응시자 비율·변별력 비교",
+      "internal_subtitle": "2025~2027학년도 수능 국어 표준점수 분포 (평가원 공식)",
+      "chart_type": "line_bar_combo",
+      "data_year": "2025-2027",
+      "year_badge": "2025~2027 3개년 (2027 반영)",
+      "visualisation_id": "31305713",
+      "public_url": "https://public.flourish.studio/visualisation/31305713/",
+      "embed_iframe_url": "https://flo.uri.sh/visualisation/31305713/embed",
+      "embed_data_src": "visualisation/31305713",
+      "recommended_height_px": {
+        "desktop": 640,
+        "mobile": 520
+      },
+      "loading": "lazy",
+      "lazy_mount": true,
+      "sandbox": "allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"
+    },
+    {
+      "order": 9,
+      "source_chart_no": 7,
+      "step_id": "step-3",
+      "step_label": "Step 3 · 전국 누적·군별 배치",
+      "subtab_id": "S3-A",
+      "subtab_label": "전국 대학 누적 입결 위상",
+      "is_extension": false,
+      "title": "[웹임베드-2026기준] 전국 대학 누적 입결 위상(4영역 환산 기준)",
+      "display_title": "전국 대학 누적 입결 위상(4영역 환산 기준)",
+      "internal_subtitle": "전국 대학 위상 배치표 (2026년 ver.0.1)",
+      "chart_type": "scatter",
+      "data_year": "2026",
+      "year_badge": "2026 기준",
+      "visualisation_id": "31305698",
+      "public_url": "https://public.flourish.studio/visualisation/31305698/",
+      "embed_iframe_url": "https://flo.uri.sh/visualisation/31305698/embed",
+      "embed_data_src": "visualisation/31305698",
+      "recommended_height_px": {
+        "desktop": 700,
+        "mobile": 580
+      },
+      "loading": "lazy",
+      "lazy_mount": true,
+      "sandbox": "allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"
+    },
+    {
+      "order": 10,
+      "source_chart_no": 6,
+      "step_id": "step-3",
+      "step_label": "Step 3 · 전국 누적·군별 배치",
+      "subtab_id": "S3-B",
+      "subtab_label": "전국 대학 가·나·다군별 배치",
+      "is_extension": false,
+      "title": "[웹임베드-2025기준] 전국 대학 가·나·다군별 배치 구조",
+      "display_title": "전국 대학 가·나·다군별 배치 구조",
+      "internal_subtitle": "전국 대학 군별배치 (2025 기준)",
+      "chart_type": "scatter",
+      "data_year": "2025",
+      "year_badge": "2025 기준",
+      "visualisation_id": "31305694",
+      "public_url": "https://public.flourish.studio/visualisation/31305694/",
+      "embed_iframe_url": "https://flo.uri.sh/visualisation/31305694/embed",
+      "embed_data_src": "visualisation/31305694",
+      "recommended_height_px": {
+        "desktop": 700,
+        "mobile": 580
+      },
+      "loading": "lazy",
+      "lazy_mount": true,
+      "sandbox": "allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"
+    }
+  ]
+}
