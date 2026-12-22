@@ -9,7 +9,7 @@
 <title>재수아비 JESUABY — 전국 대학 입결 볼린저 밴드 · 맞춤 리포트</title>
 <meta name="description" content="전국 203개 대학 4,113개 학과 7개년 입결 볼린저 밴드, 대학별 간략 보고서, 2027 3열 비교 및 내 성적 맞춤 리포트 — 재수아비 공식 웹서비스">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="assets/scarecrow_j.png?v=4317">
+<link rel="icon" type="image/png" href="assets/scarecrow_j.png?v=4318">
 <!-- ===== Cloudflare Web Analytics 설정 (v4.3.8) =====
   Cloudflare 대시보드 → Web Analytics에서 jesuaby.com 추가 후 발급받은 token만 입력하세요.
   빈 문자열('') 상태에서는 비콘 스크립트를 삽입하지 않아 오류 및 불필요한 외부 요청이 0건입니다.
@@ -1250,6 +1250,36 @@ html, body { max-width: 100%; overflow-x: hidden; }
   .csat-sub-pill { font-size: 11.5px; padding: 5px 9px; min-height: 32px; }
   .csat-step4-card { padding: 12px; }
 }
+
+/* v4.3.18 revisions: hide #btnEnvToggle, CSAT score report table, native dist chart */
+#btnEnvToggle { display: none !important; }
+#view-worldrank { display: none !important; }
+.score-report-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 8px 0 10px; }
+.score-report-table th, .score-report-table td { border: 1px solid var(--border); padding: 6px 6px; text-align: center; vertical-align: middle; }
+.score-report-table th { background: var(--bg-soft, rgba(148,163,184,0.1)); font-weight: 800; font-size: 11.5px; color: var(--text-sub); }
+.score-report-table td.subj-cell { font-weight: 800; text-align: left; padding-left: 8px; white-space: nowrap; }
+.score-report-table input, .score-report-table select { width: 100%; min-width: 58px; padding: 5px 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--text); font-size: 12px; font-weight: 700; text-align: center; box-sizing: border-box; }
+.score-report-table select.subj-select { min-width: 112px; text-align: left; }
+.csat-mode-switch { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.csat-mode-btn { padding: 9px 15px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--card); color: var(--text); font-weight: 800; font-size: 13px; cursor: pointer; transition: all .15s; }
+.csat-mode-btn.active { background: var(--navy, #0F172A); color: #FFC600; border-color: var(--navy, #0F172A); }
+.csat-native-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+.csat-native-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.csat-subj-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.csat-subj-pill { padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-soft, rgba(148,163,184,0.08)); color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer; }
+.csat-subj-pill.active { background: #FFC600; color: #0F172A; border-color: #D9A400; font-weight: 900; }
+.csat-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.csat-kpi-box { padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-soft, rgba(148,163,184,0.05)); }
+.csat-kpi-box .k-lbl { font-size: 11px; color: var(--text-muted); font-weight: 700; }
+.csat-kpi-box .k-val { font-size: 16px; font-weight: 900; margin-top: 2px; color: var(--text); }
+.csat-kpi-box.k-highlight { border-left: 4px solid #EF4444; background: rgba(239,68,68,0.06); }
+.csat-kpi-box.k-cum { border-left: 4px solid #0284C7; background: rgba(2,132,199,0.06); }
+@media (max-width: 640px) {
+  .score-report-table { font-size: 11.5px; }
+  .score-report-table th, .score-report-table td { padding: 4px 3px; }
+  .score-report-table select.subj-select { min-width: 86px; font-size: 11px; }
+  .score-report-table input, .score-report-table select { min-width: 46px; padding: 4px 3px; font-size: 11.5px; }
+}
 </style>
 </head>
 <body>
@@ -1259,7 +1289,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
 <header class="site-header">
   <div class="header-inner">
     <a href="#view-home" class="brand-mini" onclick="switchView('home'); return false;">
-      <img src="assets/scarecrow_j.png?v=4317" alt="재수아비 J">
+      <img src="assets/scarecrow_j.png?v=4318" alt="재수아비 J">
       <span>재수아비 <span style="color:var(--gold-deep)">JESUABY</span></span>
     </a>
 
@@ -1270,13 +1300,12 @@ html, body { max-width: 100%; overflow-x: hidden; }
       <button class="nav-btn" data-view="reports" onclick="switchView('reports')">대학·비교 리포트</button>
       <button class="nav-btn" data-view="compare" onclick="switchView('compare')">2027 3열 비교</button>
       <button class="nav-btn" data-view="myreport" onclick="switchView('myreport')">나의 맞춤 리포트</button>
-      <button class="nav-btn" data-view="worldrank" onclick="switchView('worldrank')">세계대학순위(아대순)</button>
       <button class="nav-btn" data-view="csatdist" onclick="switchView('csatdist')">수능 도수·내 위치 진단</button>
     </nav>
 
     <div class="header-actions">
       <button id="btnScoreOpen" class="chip-btn" onclick="openScoreModal()">내 성적 입력</button>
-      <button id="btnEnvToggle" class="chip-btn" onclick="toggleEnv()" title="웹(www.jesuaby.com) vs 앱(Capacitor)">웹 모드</button>
+      <button id="btnEnvToggle" class="chip-btn" hidden style="display:none" onclick="toggleEnv()" title="웹(www.jesuaby.com) vs 앱(Capacitor)">웹 모드</button>
       <button id="btnThemeToggle" class="chip-btn" onclick="toggleTheme()" title="라이트/다크 전환">다크</button>
       <a class="btn-member-top web-only-cta" href="https://www.youtube.com/channel/UCiUl3HtI-BANFACHBU8FNJA/join" target="_blank" rel="noopener">유튜브 멤버십</a>
     </div>
@@ -1290,9 +1319,9 @@ html, body { max-width: 100%; overflow-x: hidden; }
     <div class="hero-a">
       <span class="hero-handle">@JESUABY · WWW.JESUABY.COM · 무료 정시 데이터 허브</span>
       <div class="hero-brand-row">
-        <img class="hero-profile" src="assets/profile_circle.png?v=4317" alt="재수아비 프로필">
+        <img class="hero-profile" src="assets/profile_circle.png?v=4318" alt="재수아비 프로필">
         <h1 class="hero-wordmark">재수아비</h1>
-        <img class="hero-scarecrow" src="assets/scarecrow_j.png?v=4317" alt="허수아비 J 엠블럼">
+        <img class="hero-scarecrow" src="assets/scarecrow_j.png?v=4318" alt="허수아비 J 엠블럼">
       </div>
       <p class="hero-slogan">모든 대학은 다 좋은 대학입니다. Every university is good.</p>
 
@@ -1740,7 +1769,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
   </section>
 
   <!-- ===== VIEW: WORLD UNIVERSITY RANKING (아대순) ===== -->
-  <section id="view-worldrank" class="view-section" aria-label="세계대학순위(아대순)">
+  <section id="view-worldrank" class="view-section" aria-hidden="true" style="display:none !important;" aria-label="세계대학순위(유보)">
     <div class="sec-head">
       <div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -1805,25 +1834,92 @@ html, body { max-width: 100%; overflow-x: hidden; }
       </div>
     </div>
 
-    <div class="csat-steps" role="tablist" aria-label="수능 도수 진단 4단계 퍼널">
-      <button type="button" class="csat-step-btn active" data-cstep="step-1" onclick="selectCsatStep('step-1')"><span class="step-kicker">Step 1</span>내 점수대 밀집도 진단</button>
-      <button type="button" class="csat-step-btn" data-cstep="step-2" onclick="selectCsatStep('step-2')"><span class="step-kicker">Step 2</span>3~4개년 난이도·비율 비교</button>
-      <button type="button" class="csat-step-btn" data-cstep="step-3" onclick="selectCsatStep('step-3')"><span class="step-kicker">Step 3</span>전국 누적·군별 배치</button>
-      <button type="button" class="csat-step-btn" data-cstep="step-4" onclick="selectCsatStep('step-4')"><span class="step-kicker">Step 4</span>원서 3장 검증 직결</button>
+    <div class="csat-mode-switch" role="tablist" aria-label="도수·누적 차트 보기 모드">
+      <button type="button" class="csat-mode-btn active" data-cmode="native" onclick="setCsatViewMode('native')">🎯 내 위치 진단 (자체 차트 · 2027 평가원 원자료)</button>
+      <button type="button" class="csat-mode-btn" data-cmode="flourish" onclick="setCsatViewMode('flourish')">🎬 동적 애니메이션 (Flourish 원본 · Lazy Mount)</button>
     </div>
 
-    <div id="csatSubBar" class="csat-subbar" role="group" aria-label="단계별 세부 차트 선택"></div>
-
-    <div id="csatChartCard" class="wr-stage-card">
-      <div class="wr-stage-head">
-        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
-          <span id="csatChartYearBadge" class="wr-year-badge">2024~2027 4개년 (2027 반영)</span>
-          <strong id="csatChartTitle" style="font-size:14.5px;">수능 영역별 표준점수·등급 도수분포 종합</strong>
-          <span id="csatChartMeta" style="font-size:11.5px;color:var(--text-muted);">활성 탭 단독 로드</span>
+    <!-- Track A: Native JSON-Driven CSAT Frequency & Cumulative Chart with Real-time Student Marker -->
+    <div id="csatNativePanel" class="csat-native-wrap">
+      <div class="csat-native-controls">
+        <div class="csat-subj-pills" id="csatNativeSubjPills">
+          <button type="button" class="csat-subj-pill active" data-subj="국어" onclick="selectCsatNativeSubject('국어')">국어</button>
+          <button type="button" class="csat-subj-pill" data-subj="수학" onclick="selectCsatNativeSubject('수학')">수학</button>
+          <button type="button" class="csat-subj-pill" data-subj="영어" onclick="selectCsatNativeSubject('영어')">영어</button>
+          <button type="button" class="csat-subj-pill" data-subj="한국사" onclick="selectCsatNativeSubject('한국사')">한국사</button>
+          <select id="csatNativeTamSelect" class="chip-btn" style="padding:5px 10px;font-size:12px;" onchange="if(this.value) selectCsatNativeSubject(this.value)" aria-label="탐구 과목 선택">
+            <option value="">탐구 과목 선택 (17과목) ▾</option>
+            <optgroup label="사회탐구 (9과목)">
+              <option value="생활과 윤리">생활과 윤리</option>
+              <option value="윤리와 사상">윤리와 사상</option>
+              <option value="한국지리">한국지리</option>
+              <option value="세계지리">세계지리</option>
+              <option value="동아시아사">동아시아사</option>
+              <option value="세계사">세계사</option>
+              <option value="경제">경제</option>
+              <option value="정치와 법">정치와 법</option>
+              <option value="사회·문화">사회·문화</option>
+            </optgroup>
+            <optgroup label="과학탐구 I (4과목)">
+              <option value="물리학 I">물리학 I</option>
+              <option value="화학 I">화학 I</option>
+              <option value="생명과학 I">생명과학 I</option>
+              <option value="지구과학 I">지구과학 I</option>
+            </optgroup>
+            <optgroup label="과학탐구 II (4과목)">
+              <option value="물리학 II">물리학 II</option>
+              <option value="화학 II">화학 II</option>
+              <option value="생명과학 II">생명과학 II</option>
+              <option value="지구과학 II">지구과학 II</option>
+            </optgroup>
+          </select>
         </div>
-        <a id="csatPublicLink" class="chip-btn" href="https://public.flourish.studio/visualisation/31305701/" target="_blank" rel="noopener" style="text-decoration:none;font-size:11.5px;">새 창에서 크게 보기 ↗</a>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="csat-subj-pill active" data-cseries="all" onclick="setCsatNativeSeries('all')">전체(도수+누적)</button>
+          <button type="button" class="csat-subj-pill" data-cseries="freq" onclick="setCsatNativeSeries('freq')">도수만</button>
+          <button type="button" class="csat-subj-pill" data-cseries="cum" onclick="setCsatNativeSeries('cum')">누적만</button>
+        </div>
       </div>
-      <div id="csatDistStage" class="wr-iframe-wrap" aria-live="polite"></div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;background:var(--bg-soft, rgba(148,163,184,0.08));margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;">
+          <strong id="csatNativeInputLabel">내 표준점수 위치:</strong>
+          <input id="csatNativeScoreInput" type="number" step="1" style="width:74px;padding:5px 8px;border:1px solid var(--border);border-radius:8px;font-weight:800;text-align:center;background:var(--card);color:var(--text);" oninput="onCsatNativeScoreChange(this.value)">
+          <input id="csatNativeScoreRange" type="range" style="width:150px;accent-color:#D9A400;" oninput="onCsatNativeScoreChange(this.value)">
+          <span id="csatNativeSyncNote" style="font-size:11.5px;color:var(--text-muted);">성적 입력 시 자동 연동</span>
+        </div>
+        <button type="button" class="chip-btn" onclick="openScoreModal()" style="font-size:12px;">🎯 내 성적통지표 입력</button>
+      </div>
+
+      <div id="csatNativeKpi" class="csat-kpi-grid"></div>
+      <div id="csatNativeSvgWrap" style="width:100%;overflow-x:auto;"></div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:8px;">
+        ※ 출처: 2027학년도 대학수학능력시험 채점결과 보도자료(한국교육과정평가원). X축은 표준점수 오름차순(좌→우) 정렬이며, 상위 누적 인원은 해당 표준점수 이상 동점자를 포함한 전체 누적 인원입니다.
+      </div>
+    </div>
+
+    <!-- Track B: Flourish Animation Funnel (Lazy Mount max 1 iframe) -->
+    <div id="csatFlourishWrap" style="display:none;">
+      <div class="csat-steps" role="tablist" aria-label="수능 도수 진단 4단계 퍼널">
+        <button type="button" class="csat-step-btn active" data-cstep="step-1" onclick="selectCsatStep('step-1')"><span class="step-kicker">Step 1</span>내 점수대 밀집도 진단</button>
+        <button type="button" class="csat-step-btn" data-cstep="step-2" onclick="selectCsatStep('step-2')"><span class="step-kicker">Step 2</span>3~4개년 난이도·비율 비교</button>
+        <button type="button" class="csat-step-btn" data-cstep="step-3" onclick="selectCsatStep('step-3')"><span class="step-kicker">Step 3</span>전국 누적·군별 배치</button>
+        <button type="button" class="csat-step-btn" data-cstep="step-4" onclick="selectCsatStep('step-4')"><span class="step-kicker">Step 4</span>원서 3장 검증 직결</button>
+      </div>
+
+      <div id="csatSubBar" class="csat-subbar" role="group" aria-label="단계별 세부 차트 선택"></div>
+
+      <div id="csatChartCard" class="wr-stage-card">
+        <div class="wr-stage-head">
+          <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
+            <span id="csatChartYearBadge" class="wr-year-badge">2024~2027 4개년 (2027 반영)</span>
+            <strong id="csatChartTitle" style="font-size:14.5px;">수능 영역별 표준점수·등급 도수분포 종합</strong>
+            <span id="csatChartMeta" style="font-size:11.5px;color:var(--text-muted);">활성 탭 단독 로드</span>
+          </div>
+          <a id="csatPublicLink" class="chip-btn" href="https://public.flourish.studio/visualisation/31305701/" target="_blank" rel="noopener" style="text-decoration:none;font-size:11.5px;">새 창에서 크게 보기 ↗</a>
+        </div>
+        <div id="csatDistStage" class="wr-iframe-wrap" aria-live="polite"></div>
+      </div>
     </div>
 
     <div id="csatStep4Panel" class="csat-step4-card" style="display:none;"></div>
@@ -1858,84 +1954,149 @@ html, body { max-width: 100%; overflow-x: hidden; }
   <button class="app-tab-btn" data-view="reports" onclick="switchView('reports')"><span>📑</span>리포트</button>
   <button class="app-tab-btn" data-view="compare" onclick="switchView('compare')"><span>⚖️</span>3열비교</button>
   <button class="app-tab-btn" data-view="myreport" onclick="switchView('myreport')"><span>🎯</span>내리포트</button>
-  <button class="app-tab-btn" data-view="worldrank" onclick="switchView('worldrank')"><span>🌍</span>세계순위</button>
   <button class="app-tab-btn" data-view="csatdist" onclick="switchView('csatdist')"><span>📈</span>도수진단</button>
 </nav>
 
-<!-- Personal Score Modal -->
+<!-- Personal Score Modal (v4.3.18 CSAT 성적통지표 양식) -->
 <div id="scoreModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="scoreModalTitle">
-  <div class="modal-box">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <h3 id="scoreModalTitle" style="margin:0;font-size:18px;font-weight:900;">🎯 내 성적 입력 (기기 내 저장)</h3>
+  <div class="modal-box" style="max-width:720px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+      <h3 id="scoreModalTitle" style="margin:0;font-size:18px;font-weight:900;">🎯 내 성적 입력 · 수능 성적통지표 양식 (기기 내 저장)</h3>
       <button class="chip-btn" onclick="closeScoreModal()">닫기 ✕</button>
     </div>
-    <p style="font-size:12.5px;color:var(--text-sub);margin:0 0 10px;">국·수·탐 백분위와 영어 등급을 한 번만 입력하면 전국 203개 대학 볼린저 밴드, 3열 비교, 경외시 보고서 전체에 내 점수 위치선이 자동 반영됩니다.</p>
+    <p style="font-size:12.5px;color:var(--text-sub);margin:0 0 8px;">수능 성적통지표 그대로 입력하면 전국 203개 대학 맞춤 리포트, 3열 비교, 수능 도수·누적 내 위치 차트에 자동 반영됩니다. (백분위는 필수, 표준점수·등급 입력 시 도수 위치까지 정밀 표시)</p>
 
-    <div class="form-grid">
-      <div class="form-field">
-        <label for="inKor">국어 백분위 (0~100)</label>
-        <input id="inKor" type="number" min="0" max="100" step="0.5" placeholder="예: 91">
-      </div>
-      <div class="form-field">
-        <label for="inMath">수학 백분위 (0~100)</label>
-        <input id="inMath" type="number" min="0" max="100" step="0.5" placeholder="예: 93">
-      </div>
-      <div class="form-field">
-        <label for="inTam1">탐구1 백분위 (0~100)</label>
-        <input id="inTam1" type="number" min="0" max="100" step="0.5" placeholder="예: 89">
-      </div>
-      <div class="form-field">
-        <label for="inTam2">탐구2 백분위 (0~100)</label>
-        <input id="inTam2" type="number" min="0" max="100" step="0.5" placeholder="예: 87">
-      </div>
-      <div class="form-field">
-        <label for="inEng">영어 등급 (1~9)</label>
-        <select id="inEng">
-          <option value="1">1등급</option><option value="2" selected>2등급</option>
-          <option value="3">3등급</option><option value="4">4등급</option>
-          <option value="5">5등급</option><option value="6">6등급 이하</option>
-        </select>
-      </div>
-      <div class="form-field">
-        <label for="inTrack">희망 계열</label>
-        <select id="inTrack">
-          <option value="전체">전체 계열</option>
-          <option value="문과(인문)">문과(인문)</option>
-          <option value="이과(자연)">이과(자연)</option>
-        </select>
-      </div>
+    <div style="overflow-x:auto;">
+      <table class="score-report-table" aria-label="수능 성적통지표 입력표">
+        <thead>
+          <tr>
+            <th style="width:15%;">영역</th>
+            <th style="width:27%;">선택과목</th>
+            <th style="width:19%;">표준점수</th>
+            <th style="width:20%;">백분위 (필수)</th>
+            <th style="width:19%;">등급</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="subj-cell">한국사</td>
+            <td style="color:var(--text-muted);font-size:11.5px;">필수 (절대평가)</td>
+            <td style="color:var(--text-muted);">-</td>
+            <td style="color:var(--text-muted);">-</td>
+            <td>
+              <select id="inHist" aria-label="한국사 등급">
+                <option value="1" selected>1등급</option><option value="2">2등급</option><option value="3">3등급</option>
+                <option value="4">4등급</option><option value="5">5등급</option><option value="6">6등급</option>
+                <option value="7">7등급</option><option value="8">8등급</option><option value="9">9등급</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td class="subj-cell">국어</td>
+            <td style="color:var(--text-muted);font-size:11.5px;">화작 / 언매</td>
+            <td><input id="inKorStd" type="number" min="40" max="200" step="1" placeholder="예: 129" aria-label="국어 표준점수"></td>
+            <td><input id="inKor" type="number" min="0" max="100" step="0.5" placeholder="예: 91" aria-label="국어 백분위"></td>
+            <td><select id="inKorGrade" aria-label="국어 등급"><option value="">자동</option><option value="1">1등급</option><option value="2">2등급</option><option value="3">3등급</option><option value="4">4등급</option><option value="5">5등급</option><option value="6">6등급</option><option value="7">7등급</option><option value="8">8등급</option><option value="9">9등급</option></select></td>
+          </tr>
+          <tr>
+            <td class="subj-cell">수학</td>
+            <td style="color:var(--text-muted);font-size:11.5px;">확통 / 미적 / 기하</td>
+            <td><input id="inMathStd" type="number" min="40" max="200" step="1" placeholder="예: 126" aria-label="수학 표준점수"></td>
+            <td><input id="inMath" type="number" min="0" max="100" step="0.5" placeholder="예: 92" aria-label="수학 백분위"></td>
+            <td><select id="inMathGrade" aria-label="수학 등급"><option value="">자동</option><option value="1">1등급</option><option value="2">2등급</option><option value="3">3등급</option><option value="4">4등급</option><option value="5">5등급</option><option value="6">6등급</option><option value="7">7등급</option><option value="8">8등급</option><option value="9">9등급</option></select></td>
+          </tr>
+          <tr>
+            <td class="subj-cell">영어</td>
+            <td style="color:var(--text-muted);font-size:11.5px;">절대평가</td>
+            <td style="color:var(--text-muted);">-</td>
+            <td style="color:var(--text-muted);">-</td>
+            <td>
+              <select id="inEng" aria-label="영어 등급">
+                <option value="1">1등급</option><option value="2" selected>2등급</option><option value="3">3등급</option>
+                <option value="4">4등급</option><option value="5">5등급</option><option value="6">6등급</option>
+                <option value="7">7등급</option><option value="8">8등급</option><option value="9">9등급</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td class="subj-cell">탐구 1</td>
+            <td><select id="inTam1Subj" class="subj-select" aria-label="탐구1 선택과목"><optgroup label="사회탐구">
+              <option value="생활과 윤리">생활과 윤리</option>
+              <option value="윤리와 사상">윤리와 사상</option>
+              <option value="한국지리">한국지리</option>
+              <option value="세계지리">세계지리</option>
+              <option value="동아시아사">동아시아사</option>
+              <option value="세계사">세계사</option>
+              <option value="경제">경제</option>
+              <option value="정치와 법">정치와 법</option>
+              <option value="사회·문화">사회·문화</option>
+            </optgroup>
+            <optgroup label="과학탐구 I">
+              <option value="물리학 I">물리학 I</option>
+              <option value="화학 I">화학 I</option>
+              <option value="생명과학 I">생명과학 I</option>
+              <option value="지구과학 I">지구과학 I</option>
+            </optgroup>
+            <optgroup label="과학탐구 II">
+              <option value="물리학 II">물리학 II</option>
+              <option value="화학 II">화학 II</option>
+              <option value="생명과학 II">생명과학 II</option>
+              <option value="지구과학 II">지구과학 II</option>
+            </optgroup></select></td>
+            <td><input id="inTam1Std" type="number" min="20" max="100" step="1" placeholder="예: 62" aria-label="탐구1 표준점수"></td>
+            <td><input id="inTam1" type="number" min="0" max="100" step="0.5" placeholder="예: 89" aria-label="탐구1 백분위"></td>
+            <td><select id="inTam1Grade" aria-label="탐구1 등급"><option value="">자동</option><option value="1">1등급</option><option value="2">2등급</option><option value="3">3등급</option><option value="4">4등급</option><option value="5">5등급</option><option value="6">6등급</option><option value="7">7등급</option><option value="8">8등급</option><option value="9">9등급</option></select></td>
+          </tr>
+          <tr>
+            <td class="subj-cell">탐구 2</td>
+            <td><select id="inTam2Subj" class="subj-select" aria-label="탐구2 선택과목"><optgroup label="사회탐구">
+              <option value="생활과 윤리">생활과 윤리</option>
+              <option value="윤리와 사상">윤리와 사상</option>
+              <option value="한국지리">한국지리</option>
+              <option value="세계지리">세계지리</option>
+              <option value="동아시아사">동아시아사</option>
+              <option value="세계사">세계사</option>
+              <option value="경제">경제</option>
+              <option value="정치와 법">정치와 법</option>
+              <option value="사회·문화">사회·문화</option>
+            </optgroup>
+            <optgroup label="과학탐구 I">
+              <option value="물리학 I">물리학 I</option>
+              <option value="화학 I">화학 I</option>
+              <option value="생명과학 I">생명과학 I</option>
+              <option value="지구과학 I">지구과학 I</option>
+            </optgroup>
+            <optgroup label="과학탐구 II">
+              <option value="물리학 II">물리학 II</option>
+              <option value="화학 II">화학 II</option>
+              <option value="생명과학 II">생명과학 II</option>
+              <option value="지구과학 II">지구과학 II</option>
+            </optgroup></select></td>
+            <td><input id="inTam2Std" type="number" min="20" max="100" step="1" placeholder="예: 63" aria-label="탐구2 표준점수"></td>
+            <td><input id="inTam2" type="number" min="0" max="100" step="0.5" placeholder="예: 87" aria-label="탐구2 백분위"></td>
+            <td><select id="inTam2Grade" aria-label="탐구2 등급"><option value="">자동</option><option value="1">1등급</option><option value="2">2등급</option><option value="3">3등급</option><option value="4">4등급</option><option value="5">5등급</option><option value="6">6등급</option><option value="7">7등급</option><option value="8">8등급</option><option value="9">9등급</option></select></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
 
-    <details style="margin:8px 0 6px;border:1px solid var(--border);border-radius:10px;padding:8px 10px;background:var(--bg-soft, rgba(148,163,184,0.06));">
-      <summary style="font-size:12px;font-weight:700;cursor:pointer;color:var(--text-sub);">+ 선택 입력: 표준점수 (입력 시 단순 표점합 자동 산출)</summary>
-      <div class="form-grid" style="margin-top:8px;">
-        <div class="form-field">
-          <label for="inKorStd">국어 표점 (선택)</label>
-          <input id="inKorStd" type="number" min="0" max="200" step="1" placeholder="예: 132">
-        </div>
-        <div class="form-field">
-          <label for="inMathStd">수학 표점 (선택)</label>
-          <input id="inMathStd" type="number" min="0" max="200" step="1" placeholder="예: 136">
-        </div>
-        <div class="form-field">
-          <label for="inTam1Std">탐구1 표점 (선택)</label>
-          <input id="inTam1Std" type="number" min="0" max="100" step="1" placeholder="예: 65">
-        </div>
-        <div class="form-field">
-          <label for="inTam2Std">탐구2 표점 (선택)</label>
-          <input id="inTam2Std" type="number" min="0" max="100" step="1" placeholder="예: 63">
-        </div>
-      </div>
-    </details>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+      <label for="inTrack" style="font-size:12.5px;font-weight:800;">희망 계열</label>
+      <select id="inTrack" style="padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font-size:12.5px;font-weight:700;">
+        <option value="전체">전체 계열</option>
+        <option value="문과(인문)">문과(인문)</option>
+        <option value="이과(자연)">이과(자연)</option>
+      </select>
+    </div>
 
-    <div class="disclaimer-strong" style="margin:10px 0 14px;font-size:11.5px;padding:10px 12px;">
-      <strong>[개인화 참고용 면책 고지]</strong> 입력하신 성적은 브라우저 기기 내부에만 저장되며 서버로 전송되지 않습니다. 산출되는 국·수·탐 평균(참고용) 및 구간 판정은 대학별 실제 환산점수·변환표준점수와 다를 수 있으며 합격을 보장하지 않습니다.
+    <div class="disclaimer-strong" style="margin:8px 0 12px;font-size:11.5px;padding:10px 12px;">
+      <strong>[개인화 참고용 면책 고지]</strong> 입력하신 성적은 브라우저 기기 내부에만 저장되며 서버로 전송되지 않습니다. 산출되는 4영역 환산 점수(참고용) 및 구간 판정은 대학별 실제 환산점수·변환표준점수와 다를 수 있으며 합격을 보장하지 않습니다.
     </div>
 
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
       <button class="btn-outline" onclick="clearMyScore()">초기화</button>
-      <div style="display:flex;gap:8px;">
-        <button class="chip-btn" onclick="fillDemoScore()">샘플 점수(90.3점)</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="chip-btn" onclick="fillDemoScore()">샘플 점수(87.33점)</button>
         <button class="btn-gold" onclick="saveMyScore()">저장하고 맞춤 리포트 보기</button>
       </div>
     </div>
@@ -1960,7 +2121,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
 <div id="candleTooltip" class="candle-tooltip" role="tooltip"></div>
 
 <script>
-const JESUABY_VER = '4317';
+const JESUABY_VER = '4318';
 const vUrl = (p) => p.includes('?') ? p : `${p}?v=${JESUABY_VER}`;
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.getRegistrations()
@@ -2083,7 +2244,7 @@ async function initApp() {
 
   // v4.3.17 URL query view routing (?view=csatdist, ?view=worldrank, etc.)
   const qView = (params.get('view') || '').trim().toLowerCase();
-  const validViews = ['home', 'candle', 'bollinger', 'reports', 'compare', 'myreport', 'worldrank', 'csatdist'];
+  const validViews = ['home', 'candle', 'bollinger', 'reports', 'compare', 'myreport', 'csatdist'];
   if (qView && validViews.includes(qView)) {
     const qStep = params.get('step');
     const qSub = params.get('subtab');
@@ -2299,11 +2460,8 @@ function switchView(viewId) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
   if (viewId === 'myreport') renderMyReport();
   if (viewId === 'candle') renderCandleHub();
-  if (viewId === 'worldrank') {
-    mountWorldRankView();
-  } else {
-    unmountWorldRankIframe();
-  }
+  if (viewId === 'worldrank') { switchView('home'); return; }
+  unmountWorldRankIframe();
   if (viewId === 'csatdist') {
     mountCsatDistView();
   } else {
@@ -2561,7 +2719,12 @@ function renderCsatStep4Panel() {
 
 async function mountCsatDistView() {
   await ensureCsatDistMapLoaded();
-  renderActiveCsatFunnel();
+  if (STATE.csatViewMode === 'native') {
+    unmountCsatDistIframe();
+    await renderCsatNativeChart();
+  } else {
+    renderActiveCsatFunnel();
+  }
 }
 
 function selectCsatStep(stepId) {
@@ -2670,6 +2833,262 @@ function openCsatDistFromReportModal() {
   switchView('csatdist');
 }
 
+// ===== v4.3.18 NATIVE CSAT FREQUENCY & CUMULATIVE CHART CONTROLLER =====
+STATE.csatViewMode = 'native';
+STATE.csatNativeData = null;
+STATE.csatNativeSubject = '국어';
+STATE.csatNativeSeries = 'all';
+STATE.csatNativeCustomScore = {};
+
+async function loadCsatNativeData() {
+  if (STATE.csatNativeData) return STATE.csatNativeData;
+  try {
+    const res = await fetch(vUrl('data/csat_dist_native_2027.json'));
+    if (res.ok) STATE.csatNativeData = await res.json();
+  } catch (e) {}
+  return STATE.csatNativeData;
+}
+
+function getStudentScoreForSubject(subjName, subjData) {
+  if (STATE.csatNativeCustomScore[subjName] != null) return Number(STATE.csatNativeCustomScore[subjName]);
+  const s = STATE.myScore;
+  if (subjData.type === 'grade') {
+    if (subjName === '영어') return s && s.eng ? parseInt(s.eng, 10) : 2;
+    if (subjName === '한국사') return s && s.hist ? parseInt(s.hist, 10) : 1;
+    return 2;
+  }
+  if (s) {
+    if (subjName === '국어' && s.korStd != null) return Number(s.korStd);
+    if (subjName === '수학' && s.mathStd != null) return Number(s.mathStd);
+    if (s.tam1Subj === subjName && s.tam1Std != null) return Number(s.tam1Std);
+    if (s.tam2Subj === subjName && s.tam2Std != null) return Number(s.tam2Std);
+    // Estimate standard score from percentile if std score not entered
+    let pct = null;
+    if (subjName === '국어') pct = s.kor;
+    else if (subjName === '수학') pct = s.math;
+    else if (s.tam1Subj === subjName) pct = s.tam1;
+    else if (s.tam2Subj === subjName) pct = s.tam2;
+    if (pct != null && subjData.scores && subjData.pct_top) {
+      const targetTop = Math.max(0.01, 100 - Number(pct));
+      let bestScore = subjData.scores[0], bestDiff = 999;
+      for (let i = 0; i < subjData.scores.length; i++) {
+        const d = Math.abs(subjData.pct_top[i] - targetTop);
+        if (d < bestDiff) { bestDiff = d; bestScore = subjData.scores[i]; }
+      }
+      return bestScore;
+    }
+  }
+  return subjData.grade_cuts?.['2'] ?? subjData.grade_cuts?.['1'] ?? subjData.scores[Math.floor(subjData.scores.length * 0.75)];
+}
+
+function setCsatViewMode(mode) {
+  STATE.csatViewMode = mode === 'flourish' ? 'flourish' : 'native';
+  document.querySelectorAll('.csat-mode-btn').forEach(b => b.classList.toggle('active', b.dataset.cmode === STATE.csatViewMode));
+  const nativePanel = document.getElementById('csatNativePanel');
+  const flourishWrap = document.getElementById('csatFlourishWrap');
+  if (nativePanel) nativePanel.style.display = STATE.csatViewMode === 'native' ? 'block' : 'none';
+  if (flourishWrap) flourishWrap.style.display = STATE.csatViewMode === 'flourish' ? 'block' : 'none';
+  if (STATE.csatViewMode === 'native') {
+    unmountCsatDistIframe();
+    renderCsatNativeChart();
+  } else {
+    renderActiveCsatFunnel();
+  }
+}
+
+function selectCsatNativeSubject(subjName) {
+  STATE.csatNativeSubject = subjName;
+  document.querySelectorAll('#csatNativeSubjPills .csat-subj-pill').forEach(b => {
+    b.classList.toggle('active', b.dataset.subj === subjName);
+  });
+  const sel = document.getElementById('csatNativeTamSelect');
+  if (sel) {
+    const isCore = ['국어', '수학', '영어', '한국사'].includes(subjName);
+    sel.value = isCore ? '' : subjName;
+  }
+  renderCsatNativeChart();
+}
+
+function setCsatNativeSeries(seriesMode) {
+  STATE.csatNativeSeries = seriesMode;
+  document.querySelectorAll('[data-cseries]').forEach(b => b.classList.toggle('active', b.dataset.cseries === seriesMode));
+  renderCsatNativeChart();
+}
+
+function onCsatNativeScoreChange(val) {
+  const num = parseInt(val, 10);
+  if (isNaN(num)) return;
+  STATE.csatNativeCustomScore[STATE.csatNativeSubject] = num;
+  const inp = document.getElementById('csatNativeScoreInput');
+  const rng = document.getElementById('csatNativeScoreRange');
+  if (inp && Number(inp.value) !== num) inp.value = num;
+  if (rng && Number(rng.value) !== num) rng.value = num;
+  renderCsatNativeChart();
+}
+
+async function renderCsatNativeChart() {
+  const wrap = document.getElementById('csatNativeSvgWrap');
+  const kpiWrap = document.getElementById('csatNativeKpi');
+  if (!wrap || !kpiWrap) return;
+  const data = await loadCsatNativeData();
+  if (!data || !data.subjects) {
+    wrap.innerHTML = '<div style="padding:20px;text-align:center;color:var(--text-muted);">2027 평가원 도수분포 원자료를 불러오는 중입니다...</div>';
+    return;
+  }
+  const subjName = data.subjects[STATE.csatNativeSubject] ? STATE.csatNativeSubject : '국어';
+  const subj = data.subjects[subjName];
+  const myValRaw = getStudentScoreForSubject(subjName, subj);
+
+  // Sync input controls
+  const inp = document.getElementById('csatNativeScoreInput');
+  const rng = document.getElementById('csatNativeScoreRange');
+  const lbl = document.getElementById('csatNativeInputLabel');
+  const note = document.getElementById('csatNativeSyncNote');
+
+  if (subj.type === 'grade') {
+    const g = Math.max(1, Math.min(9, parseInt(myValRaw, 10) || 2));
+    if (lbl) lbl.textContent = `${subjName} 내 등급:`;
+    if (inp) { inp.min = 1; inp.max = 9; inp.value = g; }
+    if (rng) { rng.min = 1; rng.max = 9; rng.value = g; }
+    if (note) note.textContent = STATE.myScore ? '입력된 성적통지표 기준' : '샘플 등급 표시 중 (슬라이더 조절 가능)';
+
+    const idx = g - 1;
+    const myFreq = subj.freq[idx] || 0;
+    const myPct = subj.pct[idx] || 0;
+    const myCum = subj.cum_top[idx] || 0;
+    const myCumPct = subj.pct_top[idx] || 0;
+    kpiWrap.innerHTML = `
+      <div class="csat-kpi-box"><div class="k-lbl">${subjName} 전체 응시 (2027)</div><div class="k-val">${subj.total.toLocaleString()}명</div></div>
+      <div class="csat-kpi-box"><div class="k-lbl">내 등급 위치</div><div class="k-val">${g}등급</div></div>
+      <div class="csat-kpi-box k-highlight"><div class="k-lbl">내 도수 (해당 등급 인원)</div><div class="k-val">${myFreq.toLocaleString()}명 <span style="font-size:12px;font-weight:700;color:var(--text-sub)">(${myPct.toFixed(2)}%)</span></div></div>
+      <div class="csat-kpi-box k-cum"><div class="k-lbl">내 누적 인원 · 상위 %</div><div class="k-val">${myCum.toLocaleString()}명 <span style="font-size:12px;font-weight:700;color:#0284C7">(상위 ${myCumPct.toFixed(2)}%)</span></div></div>
+    `;
+    const W = 820, H = 320, pl = 66, pr = 64, pt = 34, pb = 42;
+    const cw = W - pl - pr, ch = H - pt - pb;
+    const maxF = Math.max(...subj.freq, 1);
+    const barW = Math.floor(cw / 9 * 0.56);
+    const bars = subj.grades.map((gr, i) => {
+      const cx = pl + (i + 0.5) * (cw / 9);
+      const bh = (subj.freq[i] / maxF) * ch;
+      const by = pt + ch - bh;
+      const isMe = gr === g;
+      return `<rect x="${(cx - barW/2).toFixed(1)}" y="${by.toFixed(1)}" width="${barW}" height="${bh.toFixed(1)}" rx="5" fill="${isMe ? '#EF4444' : '#FFC600'}" opacity="${isMe ? '0.95' : '0.72'}"/>
+        <text x="${cx.toFixed(1)}" y="${(by - 6).toFixed(1)}" font-size="10.5" font-weight="${isMe ? '900' : '700'}" fill="${isMe ? '#EF4444' : 'var(--text-sub)'}" text-anchor="middle">${subj.pct[i].toFixed(1)}%</text>
+        <text x="${cx.toFixed(1)}" y="${H - 18}" font-size="11.5" font-weight="${isMe ? '900' : '700'}" fill="${isMe ? '#EF4444' : 'var(--text)'}" text-anchor="middle">${gr}등급</text>`;
+    }).join('');
+    const cumPts = subj.grades.map((gr, i) => {
+      const cx = pl + (i + 0.5) * (cw / 9);
+      const cy = pt + ch - (subj.pct_top[i] / 100) * ch;
+      return `${cx.toFixed(1)},${cy.toFixed(1)}`;
+    }).join(' ');
+    const myCx = pl + (idx + 0.5) * (cw / 9);
+    const myCumY = pt + ch - (myCumPct / 100) * ch;
+    wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:860px;display:block;margin:0 auto;" role="img" aria-label="${subjName} 2027 등급별 도수 및 누적 분포">
+      <line x1="${pl}" y1="${pt+ch}" x2="${W-pr}" y2="${pt+ch}" stroke="var(--border)" stroke-width="1.5"/>
+      ${STATE.csatNativeSeries !== 'cum' ? bars : ''}
+      ${STATE.csatNativeSeries !== 'freq' ? `<polyline points="${cumPts}" fill="none" stroke="#0284C7" stroke-width="2.5"/><circle cx="${myCx.toFixed(1)}" cy="${myCumY.toFixed(1)}" r="6" fill="#0284C7" stroke="#fff" stroke-width="2"/>` : ''}
+      <line x1="${myCx.toFixed(1)}" y1="${pt-4}" x2="${myCx.toFixed(1)}" y2="${pt+ch}" stroke="#EF4444" stroke-width="2" stroke-dasharray="4,3"/>
+      <text x="${pl}" y="18" font-size="11" font-weight="800" fill="var(--text-sub)">좌축: 등급별 인원(명) · 우축: 상위 누적 비율(%)</text>
+      <text x="${W-pr}" y="18" font-size="11" font-weight="800" fill="#EF4444" text-anchor="end">내 위치: ${g}등급 (상위 ${myCumPct.toFixed(2)}%)</text>
+    </svg>`;
+    return;
+  }
+
+  // Standard score subject (X-axis strictly ascending left -> right)
+  const minS = subj.min_score, maxS = subj.max_score;
+  const myS = Math.max(minS, Math.min(maxS, Math.round(myValRaw)));
+  if (lbl) lbl.textContent = `${subjName} 내 표준점수:`;
+  if (inp) { inp.min = minS; inp.max = maxS; inp.value = myS; }
+  if (rng) { rng.min = minS; rng.max = maxS; rng.value = myS; }
+  if (note) note.textContent = STATE.myScore ? '입력된 성적통지표 자동 반영 (직접 조절 가능)' : '샘플 표준점수 표시 중 (슬라이더 조절 가능)';
+
+  let idx = subj.scores.indexOf(myS);
+  if (idx < 0) {
+    idx = 0;
+    let bd = 999;
+    subj.scores.forEach((sc, i) => { if (Math.abs(sc - myS) < bd) { bd = Math.abs(sc - myS); idx = i; } });
+  }
+  const actualS = subj.scores[idx];
+  const myFreq = subj.freq[idx];
+  const myCum = subj.cum_top[idx];
+  const myPctTop = subj.pct_top[idx];
+
+  kpiWrap.innerHTML = `
+    <div class="csat-kpi-box"><div class="k-lbl">${subjName} 전체 응시 (2027)</div><div class="k-val">${subj.total.toLocaleString()}명 <span style="font-size:11px;font-weight:700;color:var(--text-muted)">(최고 ${maxS}점 · 만점 ${subj.perfect_count.toLocaleString()}명)</span></div></div>
+    <div class="csat-kpi-box"><div class="k-lbl">내 표준점수</div><div class="k-val">${actualS}점 <span style="font-size:11.5px;font-weight:700;color:var(--text-muted)">(1등급컷 ${subj.grade_cuts['1']}점)</span></div></div>
+    <div class="csat-kpi-box k-highlight"><div class="k-lbl">내 도수 (동점자 수)</div><div class="k-val">${myFreq.toLocaleString()}명</div></div>
+    <div class="csat-kpi-box k-cum"><div class="k-lbl">내 누적 인원 · 상위 %</div><div class="k-val">${myCum.toLocaleString()}명 <span style="font-size:12px;font-weight:700;color:#0284C7">(상위 ${myPctTop.toFixed(2)}%)</span></div></div>
+  `;
+
+  const W = 840, H = 350, pl = 66, pr = 68, pt = 40, pb = 46;
+  const cw = W - pl - pr, ch = H - pt - pb;
+  const maxF = Math.max(subj.max_freq, 1);
+  const maxC = Math.max(subj.total, 1);
+  const xOf = sc => pl + ((sc - minS) / Math.max(1, maxS - minS)) * cw;
+  const yFreq = f => pt + ch - (f / maxF) * ch;
+  const yCum = c => pt + ch - (c / maxC) * ch;
+
+  // Grid lines
+  const gridHtml = [0, 0.25, 0.5, 0.75, 1].map(r => {
+    const yy = pt + ch - r * ch;
+    const fLbl = Math.round(maxF * r).toLocaleString();
+    const cLbl = Math.round(maxC * r / 1000) + 'k';
+    return `<line x1="${pl}" y1="${yy.toFixed(1)}" x2="${W-pr}" y2="${yy.toFixed(1)}" stroke="var(--border)" stroke-width="1" stroke-dasharray="3,3" opacity="0.6"/>
+      <text x="${pl-8}" y="${(yy+3).toFixed(1)}" font-size="10" fill="var(--text-muted)" text-anchor="end">${fLbl}</text>
+      <text x="${W-pr+8}" y="${(yy+3).toFixed(1)}" font-size="10" fill="#0284C7" text-anchor="start">${cLbl}</text>`;
+  }).join('');
+
+  // X-axis ticks (ascending)
+  const step = (maxS - minS) > 50 ? 10 : 5;
+  const firstTick = Math.ceil(minS / step) * step;
+  let xTicks = '';
+  for (let sc = firstTick; sc <= maxS; sc += step) {
+    const xx = xOf(sc);
+    xTicks += `<line x1="${xx.toFixed(1)}" y1="${pt+ch}" x2="${xx.toFixed(1)}" y2="${pt+ch+5}" stroke="var(--text-muted)" stroke-width="1"/>
+      <text x="${xx.toFixed(1)}" y="${pt+ch+18}" font-size="10.5" font-weight="700" fill="var(--text-sub)" text-anchor="middle">${sc}</text>`;
+  }
+
+  // Grade 1, 2 cut subtle vertical lines
+  const cutLines = ['1', '2'].map(g => {
+    const cs = subj.grade_cuts[g];
+    if (!cs) return '';
+    const xx = xOf(cs);
+    return `<line x1="${xx.toFixed(1)}" y1="${pt}" x2="${xx.toFixed(1)}" y2="${pt+ch}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,3"/>
+      <text x="${xx.toFixed(1)}" y="${pt-6}" font-size="9.5" font-weight="700" fill="var(--text-muted)" text-anchor="middle">${g}컷(${cs})</text>`;
+  }).join('');
+
+  // Frequency area + polyline
+  const freqPts = subj.scores.map((sc, i) => `${xOf(sc).toFixed(1)},${yFreq(subj.freq[i]).toFixed(1)}`).join(' ');
+  const freqArea = `${xOf(minS).toFixed(1)},${pt+ch} ${freqPts} ${xOf(maxS).toFixed(1)},${pt+ch}`;
+
+  // Cumulative polyline
+  const cumPts = subj.scores.map((sc, i) => `${xOf(sc).toFixed(1)},${yCum(subj.cum_top[i]).toFixed(1)}`).join(' ');
+
+  // Student marker coordinates
+  const mx = xOf(actualS);
+  const myFy = yFreq(myFreq);
+  const myCy = yCum(myCum);
+  const badgeAnchor = mx > W - pr - 150 ? 'end' : 'start';
+  const badgeDx = badgeAnchor === 'end' ? -8 : 8;
+
+  wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:860px;display:block;margin:0 auto;" role="img" aria-label="${subjName} 2027 표준점수 도수 및 상위 누적 분포 차트">
+    ${gridHtml}
+    <line x1="${pl}" y1="${pt+ch}" x2="${W-pr}" y2="${pt+ch}" stroke="var(--text-muted)" stroke-width="1.5"/>
+    ${xTicks}
+    ${cutLines}
+    ${STATE.csatNativeSeries !== 'cum' ? `<polygon points="${freqArea}" fill="#FFC600" opacity="0.22"/><polyline points="${freqPts}" fill="none" stroke="#D9A400" stroke-width="2.4"/>` : ''}
+    ${STATE.csatNativeSeries !== 'freq' ? `<polyline points="${cumPts}" fill="none" stroke="#0284C7" stroke-width="2.4"/>` : ''}
+    <line x1="${mx.toFixed(1)}" y1="${pt}" x2="${mx.toFixed(1)}" y2="${pt+ch}" stroke="#EF4444" stroke-width="2.2" stroke-dasharray="5,3"/>
+    ${STATE.csatNativeSeries !== 'cum' ? `<circle cx="${mx.toFixed(1)}" cy="${myFy.toFixed(1)}" r="5.5" fill="#EF4444" stroke="#fff" stroke-width="2"/>
+      <text x="${(mx + badgeDx).toFixed(1)}" y="${Math.max(pt + 14, myFy - 8).toFixed(1)}" font-size="11" font-weight="900" fill="#EF4444" text-anchor="${badgeAnchor}">내 도수 ${myFreq.toLocaleString()}명</text>` : ''}
+    ${STATE.csatNativeSeries !== 'freq' ? `<circle cx="${mx.toFixed(1)}" cy="${myCy.toFixed(1)}" r="5.5" fill="#0284C7" stroke="#fff" stroke-width="2"/>
+      <text x="${(mx + badgeDx).toFixed(1)}" y="${Math.min(pt + ch - 8, myCy + 16).toFixed(1)}" font-size="11" font-weight="900" fill="#0284C7" text-anchor="${badgeAnchor}">내 누적 ${myCum.toLocaleString()}명 (상위 ${myPctTop.toFixed(2)}%)</text>` : ''}
+    <text x="${pl}" y="16" font-size="11" font-weight="800" fill="#D9A400">■ 좌축: 도수(동점자 수, 명)</text>
+    <text x="${W-pr}" y="16" font-size="11" font-weight="800" fill="#0284C7" text-anchor="end">■ 우축: 상위 누적 인원(명)</text>
+    <text x="${(pl+W-pr)/2}" y="${H-6}" font-size="11" font-weight="800" fill="var(--text-sub)" text-anchor="middle">${subjName} 표준점수 (오름차순 →)</text>
+  </svg>`;
+}
+
 window.JESUABY_CSAT_DIST_API = {
   selectStep: selectCsatStep,
   selectSubtab: selectCsatSubtab,
@@ -2677,12 +3096,14 @@ window.JESUABY_CSAT_DIST_API = {
   unmount: unmountCsatDistIframe,
   getChartById: getCsatChartById,
   renderStep4: renderCsatStep4Panel,
-  openFromReportModal: openCsatDistFromReportModal
+  openFromReportModal: openCsatDistFromReportModal,
+  setMode: setCsatViewMode,
+  renderNative: renderCsatNativeChart
 };
 
 function applyEnv() {
   document.documentElement.setAttribute('data-env', STATE.env);
-  document.getElementById('btnEnvToggle').textContent = STATE.env === 'app' ? '📱 앱(Capacitor) 모드' : '🌐 웹 모드';
+  const _envBtn = document.getElementById('btnEnvToggle'); if (_envBtn) _envBtn.textContent = STATE.env === 'app' ? '📱 앱(Capacitor) 모드' : '🌐 웹 모드';
   const favEl = document.getElementById('favCountApp');
   if (favEl) favEl.textContent = STATE.favorites.length;
 }
@@ -2725,19 +3146,32 @@ function nativeShareCurrent() {
   }
 }
 
-// ===== SCORING & EVALUATION =====
+// ===== SCORING & EVALUATION (v4.3.18 확정 보고서 임계 기준 + ±1.5%p 경계 가드레일) =====
+function getUnivCutBase(item) {
+  if (!item) return null;
+  const v = item.pred_2027 ?? item.score_2026 ?? item.center;
+  return (v != null && !isNaN(Number(v))) ? Number(v) : null;
+}
+
+function getStudentEvalScore(s) {
+  if (!s) return null;
+  const v = (s.boj && s.boj.mid != null) ? s.boj.mid : s.avg;
+  return (v != null && !isNaN(Number(v))) ? Number(v) : null;
+}
+
 function evalScoreBand(score, item) {
-  if (score == null || !item) return { label: '성적 미입력', cls: 'b-muted', tier: 0 };
-  const safe = item.band_safe ?? item.pred_2027 ?? item.center;
-  const fit = item.band_fit ?? item.center;
-  const bold = item.band_bold ?? item.line_bold ?? item.center;
-  const reach = item.band_reach ?? item.line_reach ?? bold;
-  if (safe == null && bold == null) return { label: '기준 참고', cls: 'b-muted', tier: 0 };
-  if (score >= (safe ?? 100)) return { label: '안전 구간', cls: 'b-safe', tier: 1 };
-  if (score >= (fit ?? item.center ?? safe)) return { label: '적정 구간', cls: 'b-fit', tier: 2 };
-  if (score >= (bold ?? reach)) return { label: '소신 구간', cls: 'b-bold', tier: 3 };
-  if (score >= (reach ?? bold - 1.5)) return { label: '도전 구간', cls: 'b-reach', tier: 4 };
-  return { label: '상향 주의', cls: 'b-risk', tier: 5 };
+  if (score == null || isNaN(Number(score)) || !item) {
+    return { label: '성적 미입력', cls: 'b-muted', tier: 0, diff: null, guardrail: false };
+  }
+  const base = getUnivCutBase(item);
+  if (base == null) return { label: '기준 참고', cls: 'b-muted', tier: 0, diff: null, guardrail: false };
+  const q = round2(Number(score) - base);
+  // 확정 임계 기준(+2.0 / -0.5 / -3.0%p) + ±1.5%p 경계 가드레일(q>=0 적정 이상 고정, q<0 소신 이하 고정)
+  if (q >= 2.0) return { label: '안전 구간', cls: 'b-safe', tier: 1, diff: q, guardrail: false };
+  if (q >= 0.0) return { label: '적정 구간', cls: 'b-fit', tier: 2, diff: q, guardrail: q <= 1.5 };
+  if (q >= -3.0) return { label: '소신 구간', cls: 'b-bold', tier: 3, diff: q, guardrail: q >= -1.5 };
+  if (q >= -6.0) return { label: '도전 구간', cls: 'b-reach', tier: 4, diff: q, guardrail: false };
+  return { label: '상향 주의', cls: 'b-risk', tier: 5, diff: q, guardrail: false };
 }
 
 // ===== 2027 STUDENT SCORE CALCULATION ENGINE (v4.3.12 · 6/9회차) =====
@@ -2807,6 +3241,8 @@ function computeStudentScoreProfile(raw) {
     min: bojToLowerCumPct(boj.min)
   };
 
+  const estGrade = p => p >= 96 ? '1' : p >= 89 ? '2' : p >= 77 ? '3' : p >= 60 ? '4' : p >= 40 ? '5' : p >= 23 ? '6' : p >= 11 ? '7' : p >= 4 ? '8' : '9';
+  const histGrade = String(Math.max(1, Math.min(9, parseInt(raw.hist, 10) || 1)));
   return {
     kor,
     math,
@@ -2816,6 +3252,13 @@ function computeStudentScoreProfile(raw) {
     mathStd,
     tam1Std,
     tam2Std,
+    korGrade: raw.korGrade ? String(raw.korGrade) : estGrade(kor),
+    mathGrade: raw.mathGrade ? String(raw.mathGrade) : estGrade(math),
+    tam1Grade: raw.tam1Grade ? String(raw.tam1Grade) : estGrade(tam1),
+    tam2Grade: raw.tam2Grade ? String(raw.tam2Grade) : estGrade(tam2),
+    tam1Subj: raw.tam1Subj || '생활과 윤리',
+    tam2Subj: raw.tam2Subj || '사회·문화',
+    hist: histGrade,
     simpleStdSum,
     tamAvg: round2(tamAvg),
     avg: round2(simplePctAvg),
@@ -2850,25 +3293,30 @@ function renderScoreTierCardHtml(s) {
     const lo = Math.max(0, Math.floor(Math.min(s.boj.min, avg90) - 5));
     const hi = Math.min(100, Math.ceil(Math.max(s.boj.max, avg50) + 5));
     const span = Math.max(10, hi - lo);
-    const xOf = v => 16 + ((clamp100(v) - lo) / span) * 288;
+    const xOf = v => 24 + ((clamp100(v) - lo) / span) * 312;
+    const clampTxtX = x => Math.max(40, Math.min(320, x));
+    const xMin = xOf(s.boj.min), xMid = xOf(s.boj.mid), xMax = xOf(s.boj.max), x70 = xOf(avg70);
     cutSvg = `
       <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
         <div style="font-size:11.5px;color:var(--text-sub);margin-bottom:6px;">
-          내 보정백평 범위(최소~최대) vs 2027 예측 ${predCnt}건 평균 등록선 <span style="color:var(--text-muted)">(70%컷* = 최종 등록자 10명 중 7등 위치)</span>
+          내 4영역 환산 점수 범위(최소~최대) vs 2027 예측 ${predCnt}건 평균 등록선 <span style="color:var(--text-muted)">(70%컷* = 최종 등록자 10명 중 7등 위치)</span>
         </div>
-        <svg viewBox="0 0 320 56" width="100%" style="max-width:520px;display:block;" role="img" aria-label="내 점수 최소·중간·최대 및 2027 예상컷 등록선 비교">
-          <line x1="16" y1="30" x2="304" y2="30" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
-          <line x1="${xOf(avg90).toFixed(1)}" y1="18" x2="${xOf(avg90).toFixed(1)}" y2="42" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="2,2"/>
-          <line x1="${xOf(avg70).toFixed(1)}" y1="14" x2="${xOf(avg70).toFixed(1)}" y2="44" stroke="#38bdf8" stroke-width="2"/>
-          <line x1="${xOf(avg50).toFixed(1)}" y1="18" x2="${xOf(avg50).toFixed(1)}" y2="42" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="2,2"/>
-          <line x1="${xOf(s.boj.min).toFixed(1)}" y1="30" x2="${xOf(s.boj.max).toFixed(1)}" y2="30" stroke="#FFC600" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
-          <circle cx="${xOf(s.boj.min).toFixed(1)}" cy="30" r="4.5" fill="#cbd5e1" stroke="#0f172a" stroke-width="1"/>
-          <circle cx="${xOf(s.boj.mid).toFixed(1)}" cy="30" r="5.5" fill="#FFC600" stroke="#0f172a" stroke-width="1.2"/>
-          <circle cx="${xOf(s.boj.max).toFixed(1)}" cy="30" r="4.5" fill="#34d399" stroke="#0f172a" stroke-width="1"/>
-          <text x="${xOf(avg70).toFixed(1)}" y="11" font-size="8.5" fill="#38bdf8" text-anchor="middle">70%컷* ${avg70.toFixed(1)}</text>
-          <text x="${xOf(s.boj.min).toFixed(1)}" y="51" font-size="8.5" fill="currentColor" text-anchor="middle">최소 ${s.boj.min.toFixed(1)}</text>
-          <text x="${xOf(s.boj.mid).toFixed(1)}" y="51" font-size="8.5" fill="#D9A400" font-weight="700" text-anchor="middle">중간 ${s.boj.mid.toFixed(1)}</text>
-          <text x="${xOf(s.boj.max).toFixed(1)}" y="51" font-size="8.5" fill="#10b981" text-anchor="middle">최대 ${s.boj.max.toFixed(1)}</text>
+        <svg id="myReportMiniGaugeSvg" viewBox="0 0 360 78" width="100%" style="max-width:560px;display:block;" role="img" aria-label="내 점수 최소·중간·최대 및 2027 예상컷 등록선 비교">
+          <line x1="24" y1="39" x2="336" y2="39" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+          <line x1="${xOf(avg90).toFixed(1)}" y1="29" x2="${xOf(avg90).toFixed(1)}" y2="49" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="2,2"/>
+          <line x1="${x70.toFixed(1)}" y1="14" x2="${x70.toFixed(1)}" y2="51" stroke="#38bdf8" stroke-width="2"/>
+          <line x1="${xOf(avg50).toFixed(1)}" y1="29" x2="${xOf(avg50).toFixed(1)}" y2="49" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="2,2"/>
+          <line x1="${xMin.toFixed(1)}" y1="39" x2="${xMax.toFixed(1)}" y2="39" stroke="#FFC600" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+          <line x1="${xMid.toFixed(1)}" y1="27" x2="${xMid.toFixed(1)}" y2="34" stroke="#D9A400" stroke-width="1.2" stroke-dasharray="2,1"/>
+          <line x1="${xMin.toFixed(1)}" y1="44" x2="${xMin.toFixed(1)}" y2="50" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="2,1"/>
+          <line x1="${xMax.toFixed(1)}" y1="44" x2="${xMax.toFixed(1)}" y2="64" stroke="#10b981" stroke-width="1.2" stroke-dasharray="2,1"/>
+          <circle cx="${xMin.toFixed(1)}" cy="39" r="4.5" fill="#cbd5e1" stroke="#0f172a" stroke-width="1"/>
+          <circle cx="${xMid.toFixed(1)}" cy="39" r="5.5" fill="#FFC600" stroke="#0f172a" stroke-width="1.2"/>
+          <circle cx="${xMax.toFixed(1)}" cy="39" r="4.5" fill="#34d399" stroke="#0f172a" stroke-width="1"/>
+          <text x="${clampTxtX(x70).toFixed(1)}" y="11" font-size="8.5" font-weight="700" fill="#0284C7" text-anchor="middle">70%컷* ${avg70.toFixed(1)}</text>
+          <text x="${clampTxtX(xMid).toFixed(1)}" y="24" font-size="8.5" fill="#D9A400" font-weight="800" text-anchor="middle">중간 ${s.boj.mid.toFixed(1)}</text>
+          <text x="${clampTxtX(xMin).toFixed(1)}" y="58" font-size="8.5" font-weight="700" fill="currentColor" text-anchor="middle">최소 ${s.boj.min.toFixed(1)}</text>
+          <text x="${clampTxtX(xMax).toFixed(1)}" y="72" font-size="8.5" font-weight="700" fill="#10b981" text-anchor="middle">최대 ${s.boj.max.toFixed(1)}</text>
         </svg>
       </div>`;
   }
@@ -2906,10 +3354,17 @@ function openScoreModal() {
     document.getElementById('inTam2').value = STATE.myScore.tam2 ?? '';
     document.getElementById('inEng').value = STATE.myScore.eng ?? '2';
     document.getElementById('inTrack').value = STATE.myScore.track ?? '전체';
+    if (document.getElementById('inHist')) document.getElementById('inHist').value = STATE.myScore.hist ?? '1';
     if (document.getElementById('inKorStd')) document.getElementById('inKorStd').value = STATE.myScore.korStd ?? '';
     if (document.getElementById('inMathStd')) document.getElementById('inMathStd').value = STATE.myScore.mathStd ?? '';
     if (document.getElementById('inTam1Std')) document.getElementById('inTam1Std').value = STATE.myScore.tam1Std ?? '';
     if (document.getElementById('inTam2Std')) document.getElementById('inTam2Std').value = STATE.myScore.tam2Std ?? '';
+    if (document.getElementById('inKorGrade')) document.getElementById('inKorGrade').value = STATE.myScore.korGrade ?? '';
+    if (document.getElementById('inMathGrade')) document.getElementById('inMathGrade').value = STATE.myScore.mathGrade ?? '';
+    if (document.getElementById('inTam1Grade')) document.getElementById('inTam1Grade').value = STATE.myScore.tam1Grade ?? '';
+    if (document.getElementById('inTam2Grade')) document.getElementById('inTam2Grade').value = STATE.myScore.tam2Grade ?? '';
+    if (document.getElementById('inTam1Subj') && STATE.myScore.tam1Subj) document.getElementById('inTam1Subj').value = STATE.myScore.tam1Subj;
+    if (document.getElementById('inTam2Subj') && STATE.myScore.tam2Subj) document.getElementById('inTam2Subj').value = STATE.myScore.tam2Subj;
   }
   document.getElementById('scoreModal').classList.add('open');
 }
@@ -2917,11 +3372,22 @@ function closeScoreModal() {
   document.getElementById('scoreModal').classList.remove('open');
 }
 function fillDemoScore() {
-  document.getElementById('inKor').value = 91;
-  document.getElementById('inMath').value = 92;
-  document.getElementById('inTam1').value = 89;
-  document.getElementById('inTam2').value = 87;
+  document.getElementById('inHist').value = '1';
+  document.getElementById('inKorStd').value = 126;
+  document.getElementById('inKor').value = 88;
+  document.getElementById('inKorGrade').value = '3';
+  document.getElementById('inMathStd').value = 123;
+  document.getElementById('inMath').value = 89;
+  document.getElementById('inMathGrade').value = '2';
   document.getElementById('inEng').value = '2';
+  document.getElementById('inTam1Subj').value = '생활과 윤리';
+  document.getElementById('inTam1Std').value = 61;
+  document.getElementById('inTam1').value = 86;
+  document.getElementById('inTam1Grade').value = '3';
+  document.getElementById('inTam2Subj').value = '사회·문화';
+  document.getElementById('inTam2Std').value = 61;
+  document.getElementById('inTam2').value = 84;
+  document.getElementById('inTam2Grade').value = '3';
   document.getElementById('inTrack').value = '전체';
 }
 function saveMyScore() {
@@ -2930,6 +3396,7 @@ function saveMyScore() {
   const tam1 = parseFloat(document.getElementById('inTam1').value);
   const tam2 = parseFloat(document.getElementById('inTam2').value);
   const eng = document.getElementById('inEng').value;
+  const hist = document.getElementById('inHist')?.value ?? '1';
   const track = document.getElementById('inTrack').value;
   if ([kor, math, tam1, tam2].some(v => isNaN(v) || v < 0 || v > 100)) {
     showToast('국어·수학·탐구1·탐구2 백분위를 0~100 사이 숫자로 입력해 주세요.');
@@ -2939,8 +3406,17 @@ function saveMyScore() {
   const mathStd = document.getElementById('inMathStd')?.value ?? '';
   const tam1Std = document.getElementById('inTam1Std')?.value ?? '';
   const tam2Std = document.getElementById('inTam2Std')?.value ?? '';
+  const korGrade = document.getElementById('inKorGrade')?.value ?? '';
+  const mathGrade = document.getElementById('inMathGrade')?.value ?? '';
+  const tam1Grade = document.getElementById('inTam1Grade')?.value ?? '';
+  const tam2Grade = document.getElementById('inTam2Grade')?.value ?? '';
+  const tam1Subj = document.getElementById('inTam1Subj')?.value ?? '생활과 윤리';
+  const tam2Subj = document.getElementById('inTam2Subj')?.value ?? '사회·문화';
+  STATE.csatNativeCustomScore = {};
   STATE.myScore = computeStudentScoreProfile({
-    kor, math, tam1, tam2, korStd, mathStd, tam1Std, tam2Std, eng, track,
+    kor, math, tam1, tam2, korStd, mathStd, tam1Std, tam2Std,
+    korGrade, mathGrade, tam1Grade, tam2Grade, tam1Subj, tam2Subj,
+    eng, hist, track,
     savedAt: new Date().toLocaleDateString('ko-KR')
   });
   try { localStorage.setItem('jesuaby_my_score_v1', JSON.stringify(STATE.myScore)); } catch (e) {}
@@ -2954,6 +3430,7 @@ function saveMyScore() {
   renderMyReport();
   if (BUBBLE_STATE.initialized) updateBubbleView();
   if (typeof renderCsatStep4Panel === 'function') renderCsatStep4Panel();
+  if (typeof renderCsatNativeChart === 'function' && STATE.csatNativeData) renderCsatNativeChart();
   switchView('myreport');
 }
 function clearMyScore() {
@@ -3055,7 +3532,7 @@ function renderBollingerList() {
 
   const tbody = document.getElementById('bollingerTableBody');
   tbody.innerHTML = list.slice(0, 80).map(u => {
-    const ev = evalScoreBand(STATE.myScore?.avg, u);
+    const ev = evalScoreBand(getStudentEvalScore(STATE.myScore), u);
     const bandTxt = (u.band_bold != null && u.band_fit != null) ? `${u.band_bold.toFixed(1)} ~ ${u.band_fit.toFixed(1)}` : '-';
     const repBtn = u.has_report
       ? `<button class="chip-btn" style="padding:3px 8px;font-size:11px;" onclick="event.stopPropagation();openReportModal('${u.slug}')">간략보고서</button>`
@@ -4007,7 +4484,7 @@ async function openUnivDetail(slug, stayInView, keepLevel) {
 
   const t = getActiveBollTarget(slug);
   const it = t.item;
-  const ev = evalScoreBand(STATE.myScore?.avg, it);
+  const ev = evalScoreBand(getStudentEvalScore(STATE.myScore), it);
   const tailEst = (it.tail_80_est != null || it.tail_90_est != null) ? { t80: it.tail_80_est, t90: it.tail_90_est } : null;
   const yearCandles = computeBollYearCandles(slug, t.years);
   const canCandle = !!yearCandles;
@@ -4062,7 +4539,7 @@ async function openUnivDetail(slug, stayInView, keepLevel) {
       : deptSourceList;
 
   const deptRows = filteredDepts.slice(0, 120).map(d => {
-    const dev = evalScoreBand(STATE.myScore?.avg, d);
+    const dev = evalScoreBand(getStudentEvalScore(STATE.myScore), d);
     const dFav = STATE.favorites.some(f => f.key === `d:${u.slug}:${d.dept}`);
     const k = normKey(u.slug, d.dept);
     const bpItem = STATE.byeonpyoMap[k] || null;
@@ -4215,7 +4692,7 @@ function openClusterReport(clusterId) {
   const box = document.getElementById('clusterViewer');
   const univObjs = c.univ_slugs.map(s => STATE.bollingerIndex.univs.find(u => u.slug === s)).filter(Boolean);
   const rows = univObjs.map(u => {
-    const ev = evalScoreBand(STATE.myScore?.avg, u);
+    const ev = evalScoreBand(getStudentEvalScore(STATE.myScore), u);
     return `<tr class="row-click" onclick="openUnivDetail('${u.slug}')">
       <td><span class="univ-title-wrap" style="gap:6px;">${getUnivLogoHtml(u.slug, u.name, u.color, 20)}<strong>${u.name}</strong></span></td>
       <td class="num">${(u.quota_2026||0).toLocaleString()}명</td>
@@ -4294,7 +4771,7 @@ function renderCompareColumns() {
       return true;
     });
     const rows = filtered.slice(0, 25).map(d => {
-      const ev = evalScoreBand(score, { band_safe: d.pred_2027 + 0.8, band_fit: d.pred_2027, band_bold: d.line_bold, band_reach: d.line_reach });
+      const ev = evalScoreBand(score, { pred_2027: d.pred_2027, score_2026: d.score_2026, center: d.pred_2027 });
       return `<div style="padding:8px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:6px;">
         <div>
           <div style="font-weight:800;font-size:13px;">${d.dept} ${d.is_moved ? `<span class="badge b-warn">군 이동 주의</span>` : ''}</div>
@@ -4327,22 +4804,28 @@ function renderMyReport() {
     return;
   }
   const s = STATE.myScore;
+  const evalScore = getStudentEvalScore(s);
   const univs = (STATE.bollingerIndex?.univs || []).filter(u => u.quota_2026 >= 100 && u.score_2026 != null);
   const buckets = { safe: [], fit: [], bold: [], reach: [] };
   univs.forEach(u => {
-    const ev = evalScoreBand(s.avg, u);
-    if (ev.tier === 1 && s.avg - u.score_2026 <= 6) buckets.safe.push(u);
-    else if (ev.tier === 2) buckets.fit.push(u);
-    else if (ev.tier === 3) buckets.bold.push(u);
-    else if (ev.tier === 4) buckets.reach.push(u);
+    const ev = evalScoreBand(evalScore, u);
+    const entry = { ...u, _diff: ev.diff, _guard: ev.guardrail };
+    if (ev.tier === 1 && ev.diff <= 8.0) buckets.safe.push(entry);
+    else if (ev.tier === 2) buckets.fit.push(entry);
+    else if (ev.tier === 3) buckets.bold.push(entry);
+    else if (ev.tier === 4) buckets.reach.push(entry);
   });
+  buckets.safe.sort((a, b) => a._diff - b._diff);
+  buckets.fit.sort((a, b) => Math.abs(a._diff) - Math.abs(b._diff));
+  buckets.bold.sort((a, b) => Math.abs(a._diff) - Math.abs(b._diff));
+  buckets.reach.sort((a, b) => Math.abs(a._diff) - Math.abs(b._diff));
 
   const renderBucket = (title, cls, arr) => `<div class="card">
     <span class="badge ${cls}" style="margin-bottom:8px;">${title} (${arr.length}개교)</span>
     <div style="display:flex;flex-direction:column;gap:6px;">
-      ${arr.slice(0, 8).map(u => `<div style="display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px solid var(--border);cursor:pointer;" onclick="openUnivDetail('${u.slug}')">
+      ${arr.slice(0, 8).map(u => `<div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:4px 0;border-bottom:1px solid var(--border);cursor:pointer;" onclick="openUnivDetail('${u.slug}')">
         <span><strong>${u.name}</strong> <span style="font-size:11px;color:var(--text-muted)">${u.region}</span></span>
-        <span style="font-weight:800;color:var(--gold-deep)">${u.score_2026.toFixed(2)}</span>
+        <span style="font-weight:800;color:var(--gold-deep)">${u.score_2026.toFixed(2)} <span style="font-size:11px;color:var(--text-muted)">(${u._diff >= 0 ? '+' : ''}${u._diff.toFixed(1)}%p)</span></span>
       </div>`).join('') || '<div style="font-size:12.5px;color:var(--text-muted)">해당 구간 주요 대학 없음</div>'}
     </div>
   </div>`;
