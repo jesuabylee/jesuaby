@@ -9,7 +9,7 @@
 <title>재수아비 JESUABY — 전국 대학 입결 볼린저 밴드 · 맞춤 리포트</title>
 <meta name="description" content="전국 203개 대학 4,113개 학과 7개년 입결 볼린저 밴드, 대학별 간략 보고서, 2027 3열 비교 및 내 성적 맞춤 리포트 — 재수아비 공식 웹서비스">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="assets/scarecrow_j.png?v=4318">
+<link rel="icon" type="image/png" href="assets/scarecrow_j.png?v=4320">
 <!-- ===== Cloudflare Web Analytics 설정 (v4.3.8) =====
   Cloudflare 대시보드 → Web Analytics에서 jesuaby.com 추가 후 발급받은 token만 입력하세요.
   빈 문자열('') 상태에서는 비콘 스크립트를 삽입하지 않아 오류 및 불필요한 외부 요청이 0건입니다.
@@ -1280,6 +1280,141 @@ html, body { max-width: 100%; overflow-x: hidden; }
   .score-report-table select.subj-select { min-width: 86px; font-size: 11px; }
   .score-report-table input, .score-report-table select { min-width: 46px; padding: 4px 3px; font-size: 11.5px; }
 }
+
+/* v4.3.19: 2027 웹 배치표 & 도수분포 전략 배지 */
+.snipe-badge { display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px; font-size:12.5px; font-weight:900; letter-spacing:-0.01em; }
+.snipe-gold { background:#F4B400; color:#141C2B; }
+.snipe-navy { background:#141C2B; color:#FFFFFF; }
+.snipe-teal { background:#0F766E; color:#FFFFFF; }
+.snipe-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:11px 14px; border-radius:12px; border:1px solid var(--border); background:var(--bg-soft, rgba(148,163,184,0.08)); margin-bottom:12px; }
+.snipe-flag { display:inline-block; padding:3px 8px; border-radius:6px; font-size:11px; font-weight:800; background:rgba(220,38,38,0.12); color:#DC2626; border:1px solid rgba(220,38,38,0.28); margin-left:4px; }
+.p27-filters { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:12px; border:1px solid var(--border); border-radius:12px; background:var(--card); margin-bottom:12px; }
+.p27-filters select, .p27-filters input[type="text"] { padding:7px 10px; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font-size:12.5px; font-weight:700; }
+.p27-kpi-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(145px, 1fr)); gap:8px; margin-bottom:12px; }
+.p27-tier-cal { background:rgba(244,180,0,0.18); color:#8a6500; border:1px solid rgba(244,180,0,0.45); padding:2px 6px; border-radius:6px; font-size:10.5px; font-weight:800; white-space:nowrap; }
+.p27-tier-exp { background:rgba(15,118,110,0.12); color:#0F766E; border:1px solid rgba(15,118,110,0.3); padding:2px 6px; border-radius:6px; font-size:10.5px; font-weight:800; white-space:nowrap; }
+.p27-table-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:12px; background:var(--card); }
+.p27-table { width:100%; border-collapse:collapse; font-size:12.2px; }
+.p27-table th, .p27-table td { padding:8px 8px; border-bottom:1px solid var(--border); text-align:left; vertical-align:middle; }
+.p27-table th { background:var(--bg-soft, rgba(148,163,184,0.1)); font-weight:800; font-size:11.5px; color:var(--text-sub); position:sticky; top:0; z-index:2; white-space:nowrap; }
+.p27-table td.num, .p27-table th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.p27-table tr:hover td { background:rgba(244,180,0,0.06); }
+@media (max-width: 640px) {
+  .p27-filters { gap:6px; padding:10px; }
+  .p27-filters select, .p27-filters input[type="text"] { font-size:11.5px; padding:6px 8px; flex:1 1 42%; }
+  .p27-table { font-size:11.2px; }
+  .p27-table th, .p27-table td { padding:6px 5px; }
+}
+
+/* v4.3.20: 변형 반영기준(정규 3-4영역 / 선택 1-2영역) UI 배너 및 배지 */
+.p27-variant-banner {
+  margin: 0 0 12px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  color: #78350F;
+  font-size: 12px;
+  line-height: 1.5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+}
+.p27-variant-banner strong { color: #92400E; }
+.p27-basis-std {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #F1F5F9;
+  color: #475569;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.p27-basis-var {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #F59E0B;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.p27-basis-sub {
+  display: block;
+  font-size: 10px;
+  color: #92400E;
+  margin-top: 2px;
+  font-weight: 600;
+}
+/* v4.3.19 final: 외부 공개 요약 심층보고서(?view=report2027) & A4 3쪽 간략 상담 보고서(?view=briefprint) */
+.rep-sticky-bar { position:sticky; top:62px; z-index:20; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; padding:10px 14px; border-radius:12px; background:var(--card); border:1px solid var(--border); box-shadow:0 4px 14px rgba(15,23,42,0.06); margin-bottom:14px; }
+.rep-jump-chips { display:flex; flex-wrap:wrap; gap:5px; }
+.rep-jump-chip { padding:5px 10px; border-radius:999px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:11.5px; font-weight:800; cursor:pointer; }
+.rep-jump-chip:hover { border-color:#F4B400; background:rgba(244,180,0,0.12); }
+.rep-sheet { max-width:900px; margin:0 auto 18px; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:26px 28px; box-shadow:0 6px 20px rgba(15,23,42,0.05); word-break:keep-all; overflow-wrap:break-word; }
+.rep-sheet-head { display:flex; align-items:center; justify-content:space-between; border-bottom:2px solid #141C2B; padding-bottom:8px; margin-bottom:14px; gap:8px; }
+.rep-kicker { font-size:11px; font-weight:900; color:#B45309; letter-spacing:0.03em; }
+.rep-pg-badge { font-size:11px; font-weight:900; background:#141C2B; color:#F4B400; padding:3px 9px; border-radius:999px; white-space:nowrap; }
+.rep-kpi4 { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin:12px 0; }
+.rep-kpi-card { border:1px solid var(--border); border-top:3px solid #F4B400; border-radius:10px; padding:10px 10px; background:var(--bg-soft, rgba(148,163,184,0.06)); }
+.rep-kpi-card .rk-lbl { font-size:10.5px; color:var(--text-muted); font-weight:800; }
+.rep-kpi-card .rk-val { font-size:19px; font-weight:900; color:var(--text); margin:2px 0; }
+.rep-kpi-card .rk-sub { font-size:10.5px; color:var(--text-sub); }
+.rep-table { width:100%; border-collapse:collapse; font-size:12px; margin:10px 0; break-inside:avoid; page-break-inside:avoid; }
+.rep-table th, .rep-table td { border:1px solid var(--border); padding:6px 8px; text-align:left; vertical-align:middle; }
+.rep-table th { background:#141C2B; color:#FFFFFF; font-weight:800; font-size:11px; white-space:nowrap; }
+.rep-table td.num, .rep-table th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.rep-table tr:nth-child(even) td { background:rgba(148,163,184,0.05); }
+.rep-callout { border-left:4px solid #F4B400; background:rgba(244,180,0,0.09); padding:10px 13px; border-radius:0 10px 10px 0; font-size:12px; margin:10px 0; line-height:1.5; }
+.rep-grid-3 { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin:10px 0; }
+.rep-card-mini { border:1px solid var(--border); border-radius:10px; padding:11px 12px; background:var(--bg); }
+.yt-banner-box { background:#141C2B; color:#FFFFFF; border-radius:12px; padding:14px 18px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin:12px 0 8px; break-inside:avoid; page-break-inside:avoid; }
+.yt-banner-box strong { color:#F4B400; font-size:13.5px; display:block; margin-bottom:3px; }
+.yt-banner-box span { font-size:11.5px; color:#E2E8F0; line-height:1.45; }
+.brief-disclaimer { border:1px solid #FCA5A5; background:#FEF2F2; color:#7F1D1D; border-radius:8px; padding:8px 11px; font-size:10.5px; line-height:1.45; margin-top:8px; break-inside:avoid; page-break-inside:avoid; }
+.brief-page { max-width:900px; margin:0 auto 18px; background:#FFFFFF; color:#1F2937; border:1px solid #CBD5E1; border-radius:12px; padding:18px 20px; word-break:keep-all; overflow-wrap:break-word; }
+.brief-page .brief-head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; border-bottom:2px solid #141C2B; padding-bottom:7px; margin-bottom:9px; }
+.brief-page h3 { margin:0; font-size:16px; color:#141C2B; font-weight:900; }
+.brief-page h4 { margin:9px 0 4px; font-size:12px; color:#141C2B; font-weight:900; }
+.brief-page .brief-meta { font-size:10.5px; color:#475569; margin-top:2px; }
+.brief-page .brief-kpi-row { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; margin:7px 0 8px; }
+.brief-page .brief-kpi { border:1px solid #CBD5E1; border-top:3px solid #F4B400; border-radius:7px; padding:6px 8px; background:#F8FAFC; }
+.brief-page .brief-kpi .bk-l { font-size:9.5px; font-weight:800; color:#64748B; }
+.brief-page .brief-kpi .bk-v { font-size:14.5px; font-weight:900; color:#0F172A; margin:1px 0; }
+.brief-page .brief-kpi .bk-s { font-size:9px; color:#475569; }
+.brief-page .brief-tbl { width:100%; border-collapse:collapse; font-size:10px; margin:5px 0; break-inside:avoid; page-break-inside:avoid; }
+.brief-page .brief-tbl th, .brief-page .brief-tbl td { border:1px solid #CBD5E1; padding:4px 5px; text-align:left; }
+.brief-page .brief-tbl th { background:#141C2B; color:#FFFFFF; font-weight:800; font-size:9.5px; }
+.brief-page .brief-tbl td.num, .brief-page .brief-tbl th.num { text-align:right; font-variant-numeric:tabular-nums; }
+.brief-page .brief-tbl tr:nth-child(even) td { background:#F8FAFC; }
+.brief-tag { display:inline-block; padding:2px 6px; border-radius:4px; font-size:9px; font-weight:800; color:#FFFFFF; white-space:nowrap; }
+.brief-tag-bold { background:#DC2626; }
+.brief-tag-fit { background:#B45309; }
+.brief-tag-safe { background:#0F766E; }
+.brief-tag-reach { background:#6D28D9; }
+.brief-foot { display:flex; justify-content:space-between; font-size:9px; color:#64748B; border-top:1px solid #E2E8F0; padding-top:4px; margin-top:8px; }
+.brief-chart-box { border:1px solid #CBD5E1; border-radius:8px; padding:6px 8px; background:#FFFFFF; margin:6px 0; break-inside:avoid; page-break-inside:avoid; }
+@media (max-width: 720px) {
+  .rep-sheet { padding:16px 14px; }
+  .rep-kpi4, .rep-grid-3, .brief-page .brief-kpi-row { grid-template-columns:repeat(2, 1fr); }
+  .rep-sticky-bar { top:54px; padding:8px 10px; }
+}
+@page { size: A4 portrait; margin: 14mm 14mm 14mm 14mm; }
+@media print {
+  header, footer, .app-bottom-bar, .no-print, .web-only-bridge, .web-only-cta, .rep-sticky-bar { display:none !important; }
+  body { background:#FFFFFF !important; color:#1F2937 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; margin:0 !important; padding:0 !important; }
+  main.container { max-width:none !important; padding:0 !important; margin:0 !important; }
+  .view-section:not(.active) { display:none !important; }
+  .brief-page, .rep-sheet { max-width:none !important; width:100% !important; margin:0 !important; border:none !important; box-shadow:none !important; border-radius:0 !important; padding:0 !important; page-break-after:always; break-after:page; }
+  .brief-page:last-of-type, .rep-sheet:last-of-type { page-break-after:auto; break-after:auto; }
+  .brief-chart-box, .rep-table, .brief-tbl, .yt-banner-box, .brief-disclaimer { break-inside:avoid; page-break-inside:avoid; }
+}
 </style>
 </head>
 <body>
@@ -1289,7 +1424,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
 <header class="site-header">
   <div class="header-inner">
     <a href="#view-home" class="brand-mini" onclick="switchView('home'); return false;">
-      <img src="assets/scarecrow_j.png?v=4318" alt="재수아비 J">
+      <img src="assets/scarecrow_j.png?v=4320" alt="재수아비 J">
       <span>재수아비 <span style="color:var(--gold-deep)">JESUABY</span></span>
     </a>
 
@@ -1300,6 +1435,8 @@ html, body { max-width: 100%; overflow-x: hidden; }
       <button class="nav-btn" data-view="reports" onclick="switchView('reports')">대학·비교 리포트</button>
       <button class="nav-btn" data-view="compare" onclick="switchView('compare')">2027 3열 비교</button>
       <button class="nav-btn" data-view="myreport" onclick="switchView('myreport')">나의 맞춤 리포트</button>
+      <button class="nav-btn" data-view="placement2027" onclick="switchView('placement2027')">2027 웹 배치표</button>
+      <button class="nav-btn" data-view="report2027" onclick="switchView('report2027')">실증 리포트</button>
       <button class="nav-btn" data-view="csatdist" onclick="switchView('csatdist')">수능 도수·내 위치 진단</button>
     </nav>
 
@@ -1319,9 +1456,9 @@ html, body { max-width: 100%; overflow-x: hidden; }
     <div class="hero-a">
       <span class="hero-handle">@JESUABY · WWW.JESUABY.COM · 무료 정시 데이터 허브</span>
       <div class="hero-brand-row">
-        <img class="hero-profile" src="assets/profile_circle.png?v=4318" alt="재수아비 프로필">
+        <img class="hero-profile" src="assets/profile_circle.png?v=4320" alt="재수아비 프로필">
         <h1 class="hero-wordmark">재수아비</h1>
-        <img class="hero-scarecrow" src="assets/scarecrow_j.png?v=4318" alt="허수아비 J 엠블럼">
+        <img class="hero-scarecrow" src="assets/scarecrow_j.png?v=4320" alt="허수아비 J 엠블럼">
       </div>
       <p class="hero-slogan">모든 대학은 다 좋은 대학입니다. Every university is good.</p>
 
@@ -1375,7 +1512,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
             <button type="button" id="bLayoutPack" onclick="setBubbleLayout('pack')">모음형</button>
           </div>
           <div class="bubble-seg" role="group" aria-label="X축 지표 전환">
-            <button type="button" id="bXMetricBoj" class="active" onclick="setBubbleXMetric('boj')">보정백평</button>
+            <button type="button" id="bXMetricBoj" class="active" onclick="setBubbleXMetric('boj')">4영역 환산</button>
             <button type="button" id="bXMetricCum" onclick="setBubbleXMetric('cum')">하위누적백분위</button>
           </div>
         </div>
@@ -1628,7 +1765,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
         <select id="pred27UnivSel" class="select-ctrl" style="max-width:210px;" onchange="onPred27UnivChange(this.value)" aria-label="예측 대상 대학 선택"></select>
         <select id="pred27DeptSel" class="select-ctrl" style="max-width:280px;" onchange="onPred27DeptChange(this.value)" aria-label="세부 학과 선택"></select>
         <div class="pred27-seg" role="group" aria-label="2027 예상컷 지표 전환">
-          <button type="button" id="pred27MetricBoj" class="active" onclick="setPred27Metric('boj')">보정백평</button>
+          <button type="button" id="pred27MetricBoj" class="active" onclick="setPred27Metric('boj')">4영역 환산</button>
           <button type="button" id="pred27MetricCum" onclick="setPred27Metric('cum')">하위누적백분위</button>
         </div>
         <button type="button" class="chip-btn" onclick="openScoreModal()">🎯 내 점수 설정</button>
@@ -1756,7 +1893,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="chip-btn" onclick="openScoreModal()">✏️ 성적 수정</button>
-        <button class="chip-btn" onclick="window.print()">🖨️ A4 PDF 저장 · 인쇄</button>
+        <button class="btn-gold" style="padding:7px 12px;font-size:12px;" onclick="switchView('briefprint')">🖨️ A4 3쪽 간략 상담 보고서</button>
         <button class="chip-btn" onclick="nativeShareCurrent()">📤 공유</button>
       </div>
     </div>
@@ -1891,6 +2028,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
         <button type="button" class="chip-btn" onclick="openScoreModal()" style="font-size:12px;">🎯 내 성적통지표 입력</button>
       </div>
 
+      <div id="csatNativeStrategyBar" class="snipe-bar" aria-live="polite"></div>
       <div id="csatNativeKpi" class="csat-kpi-grid"></div>
       <div id="csatNativeSvgWrap" style="width:100%;overflow-x:auto;"></div>
       <div style="font-size:11px;color:var(--text-muted);margin-top:8px;">
@@ -1936,6 +2074,320 @@ html, body { max-width: 100%; overflow-x: hidden; }
     </div>
   </section>
 
+
+  <!-- ==================== VIEW: 2027 WEB PLACEMENT TABLE (v4.3.19) ==================== -->
+  <section id="view-placement2027" class="view-section" aria-label="2027 웹 배치표">
+    <div class="sec-head">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <h2 style="margin:0;">2027 웹 배치표</h2>
+          <span id="p27TotalBadge" class="wr-year-badge">217개교 · 4,258건 (1·2계층 하이브리드)</span>
+        </div>
+        <div class="sub">순수 수능 일반·계약 모집단위 4,258건의 2027 예상 50·70·80·90%컷*을 내 성적 기준선과 실시간 대조합니다. (JSON 탑재 자체 차트 · 70%컷* = 최종 등록자 10명 중 7등 위치)</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="chip-btn" onclick="openScoreModal()">🎯 내 성적통지표 입력</button>
+        <button type="button" class="btn-gold" style="padding:7px 12px;font-size:12px;" onclick="switchView('briefprint')">🖨️ A4 간략 보고서</button>
+        <button type="button" class="chip-btn" onclick="switchView('csatdist')">📈 도수·전략 진단 →</button>
+      </div>
+    </div>
+
+    <div id="p27StrategyBar" class="snipe-bar" aria-live="polite"></div>
+    <div id="p27KpiGrid" class="p27-kpi-grid"></div>
+
+    <div id="p27VariantBanner" class="p27-variant-banner" role="note" aria-label="변형 반영기준 안내">
+      <strong>반영기준 안내</strong>
+      <span><strong>정규(3-4영역)</strong>와 <strong>선택(1-2영역)</strong>을 구분 표기합니다. 서경대학교 등 선택(1-2영역) 3건은 숫자 신뢰도·배지(<strong>3/②</strong>), <strong>회귀보정</strong> 및 <strong>영어 4등급 상한캡</strong> 적용 여부를 표·차트 툴팁에 함께 표시합니다.</span>
+    </div>
+    <div class="p27-filters" role="search" aria-label="2027 웹 배치표 필터">
+      <select id="p27FilterRegion" onchange="p27ApplyFilters(true)" aria-label="권역 선택">
+        <option value="전체">전체 권역</option>
+        <option value="서울권">서울권</option>
+        <option value="경기권">경기권</option>
+        <option value="충청권">충청권</option>
+        <option value="영남권">영남권</option>
+        <option value="호남권">호남권</option>
+        <option value="강원권">강원권</option>
+      </select>
+      <select id="p27FilterTrack" onchange="p27ApplyFilters(true)" aria-label="계열 선택">
+        <option value="전체">전체 계열</option>
+        <option value="인문">인문</option>
+        <option value="자연">자연</option>
+        <option value="의약·보건">의약·보건</option>
+        <option value="자유전공·융합">자유전공·융합</option>
+      </select>
+      <select id="p27FilterGun" onchange="p27ApplyFilters(true)" aria-label="모집군 선택">
+        <option value="전체">전체 군</option>
+        <option value="가">가군</option>
+        <option value="나">나군</option>
+        <option value="다">다군</option>
+        <option value="요강대조">요강대조(1계층)</option>
+      </select>
+      <select id="p27FilterTier" onchange="p27ApplyFilters(true)" aria-label="데이터 계층 선택">
+        <option value="전체">전체 계층 (1+2)</option>
+        <option value="calibrated">1계층 (실측·표본 보정)</option>
+        <option value="expanded">2계층 (공식입결·꼬리 확장)</option>
+      </select>
+      <select id="p27FilterBand" onchange="p27ApplyFilters(true)" aria-label="도달 구간 선택">
+        <option value="전체">전체 구간</option>
+        <option value="1">안전 구간</option>
+        <option value="2">적정 구간</option>
+        <option value="3">소신 구간</option>
+        <option value="4">도전 구간</option>
+        <option value="5">상향 주의</option>
+      </select>
+      <select id="p27FilterMetric" onchange="p27ApplyFilters(false)" aria-label="점수 척도 선택">
+        <option value="boj">4영역 환산 (100점 만점)</option>
+        <option value="cum">하위누적백분위 (100점 근접)</option>
+      </select>
+      <input id="p27FilterQuery" type="text" placeholder="대학명·학과명 검색" oninput="p27ApplyFilters(true)" aria-label="대학명·학과명 검색" style="min-width:160px;">
+    </div>
+
+    <div class="card" style="padding:14px;margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+        <strong id="p27ChartTitle" style="font-size:14.5px;">내 점수 기준 50·70·80·90%컷* 분포 (자체 SVG 차트)</strong>
+        <span style="font-size:11.5px;color:var(--text-muted);">굵은 점 = 70%컷* · 가로 막대 = 50%~90% 구간 · 세로선 = 내 점수(최대·중간·최소)</span>
+      </div>
+      <div id="p27SvgWrap" style="width:100%;overflow-x:auto;"></div>
+    </div>
+
+    <div class="p27-table-wrap">
+      <table class="p27-table" aria-label="2027 웹 배치표 목록">
+        <thead>
+          <tr>
+            <th>계층</th>
+            <th>권역</th>
+            <th>대학명</th>
+            <th>모집단위</th>
+            <th>계열</th>
+            <th>군</th>
+            <th class="num">50%컷</th>
+            <th class="num">70%컷*</th>
+            <th class="num">80%컷</th>
+            <th class="num">90%컷</th>
+            <th class="num">내 점수 차</th>
+            <th>도달 구간</th>
+          </tr>
+        </thead>
+        <tbody id="p27TableBody"></tbody>
+      </table>
+    </div>
+    <div id="p27MoreWrap" style="text-align:center;margin:12px 0;"></div>
+    <div style="font-size:11px;color:var(--text-muted);margin-top:8px;">
+      ※ 출처: 대학어디가·대학알리미 공시 및 자체 검증 모델 기반 <code>pred_2027_cuts_v4.json</code> (217개교 · 4,258건). 학생 점수 3단계(최대·중간·최소)는 대학 관점의 상향·적정·안정과 엄격히 구분되며, 본 표는 참고용 자료로 최종 지원 결정 책임은 수험생·학부모 본인에게 있습니다.
+    </div>
+  </section>
+
+
+  <!-- ==================== VIEW: 2027 EXTERNAL PUBLIC SUMMARY REPORT (?view=report2027) ==================== -->
+  <section id="view-report2027" class="view-section" aria-label="도수분포·변동폭·추합 꼬리 실증 리포트">
+    <div class="rep-sticky-bar no-print">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <strong style="font-size:13.5px;">📄 도수분포·변동폭·추합 꼬리 실증 리포트</strong>
+        <div class="rep-jump-chips" role="navigation" aria-label="페이지 점프">
+          <button type="button" class="rep-jump-chip" onclick="document.getElementById('rep-p1').scrollIntoView({behavior:'smooth'})">P1 요약</button>
+          <button type="button" class="rep-jump-chip" onclick="document.getElementById('rep-p2').scrollIntoView({behavior:'smooth'})">P2 동점자 밀도</button>
+          <button type="button" class="rep-jump-chip" onclick="document.getElementById('rep-p3').scrollIntoView({behavior:'smooth'})">P3 충원 꼬리</button>
+          <button type="button" class="rep-jump-chip" onclick="document.getElementById('rep-p4').scrollIntoView({behavior:'smooth'})">P4 펑크 패턴</button>
+          <button type="button" class="rep-jump-chip" onclick="document.getElementById('rep-p5').scrollIntoView({behavior:'smooth'})">P5 9건 비교표</button>
+          <button type="button" class="rep-jump-chip" onclick="document.getElementById('rep-p6').scrollIntoView({behavior:'smooth'})">P6 원서 3장 전략</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="btn-gold" style="padding:6px 12px;font-size:12px;" onclick="window.print()">🖨️ PDF 인쇄/저장</button>
+        <button type="button" class="chip-btn" style="font-size:12px;" onclick="switchView('csatdist')">내 성적 진단 →</button>
+      </div>
+    </div>
+
+    <!-- P1 -->
+    <article id="rep-p1" class="rep-sheet">
+      <div class="rep-sheet-head">
+        <div>
+          <div class="rep-kicker">PUBLIC EDITION · 웹 열람·인쇄 &amp; 유튜브 해설 기본 소스</div>
+          <h2 style="margin:3px 0 0;font-size:21px;">정시 합격선, 왜 70%컷만 보면 실패할까?</h2>
+          <div style="font-size:12.5px;color:var(--text-sub);margin-top:3px;">도수분포 · 변동폭 · 추합 꼬리 실증 리포트 (전국 217개교 · 4,258개 모집단위 확장 기반)</div>
+        </div>
+        <span class="rep-pg-badge">1 / 6</span>
+      </div>
+      <div class="rep-kpi4">
+        <div class="rep-kpi-card"><div class="rk-lbl">실측 검증 표본</div><div class="rk-val">630건</div><div class="rk-sub">편향보정 후 적중률 80.8%</div></div>
+        <div class="rep-kpi-card"><div class="rk-lbl">주요 16개교 정합성</div><div class="rk-val">81.3%</div><div class="rk-sub">13/16개교 적정~도전 적중</div></div>
+        <div class="rep-kpi-card"><div class="rk-lbl">추합 꼬리 실측 규모</div><div class="rk-val">438학과</div><div class="rk-sub">유효표본 8,249건 검증</div></div>
+        <div class="rep-kpi-card"><div class="rk-lbl">2027 예상컷 확장</div><div class="rk-val">217개교</div><div class="rk-sub">총 4,258건 · 오류 0건</div></div>
+      </div>
+      <h3 style="margin:14px 0 8px;font-size:15px;">이 리포트가 증명하는 4가지 정시 핵심 원칙</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;">
+        <div class="rep-card-mini"><strong>1. 같은 점수라도 동점자 밀도가 당락을 가른다</strong><p style="margin:4px 0 0;font-size:12px;color:var(--text-sub);">내 점수 동점자와 바로 위 +1~2점 구간의 인원 밀도에 따라 상향 도전 가능 여부가 크게 달라집니다.</p></div>
+        <div class="rep-card-mini"><strong>2. 70%컷은 '합격 확률 70%'가 아니다</strong><p style="margin:4px 0 0;font-size:12px;color:var(--text-sub);">공식 70%컷은 10명 중 7등 위치(상위 70% 등록선)입니다. 진짜 기회는 추가합격으로 열리는 80~90% 구간과 최종 하한선에 숨어 있습니다.</p></div>
+        <div class="rep-card-mini"><strong>3. 펑크는 인기학과·고충원에서도 일어난다</strong><p style="margin:4px 0 0;font-size:12px;color:var(--text-sub);">실제 펑크 사례 9건 분석 결과, 상위권 대학 이탈이 잦은 중상위권·인기학과에서도 충원율 급등과 함께 큰 폭의 하방 이탈이 발생했습니다.</p></div>
+        <div class="rep-card-mini"><strong>4. 안정 3장이 아닌 3장 포트폴리오 조합이 답</strong><p style="margin:4px 0 0;font-size:12px;color:var(--text-sub);">가·나·다군 원서 3장은 3개년 변동폭과 충원 꼬리, 수능 도수분포 밀도를 함께 결합해 도전·적정·안정 카드로 입체 설계해야 합니다.</p></div>
+      </div>
+      <div class="rep-callout"><strong>2027학년도 수능 핵심 변수:</strong> 전체 한국사 응시 인원(추정) 395,415명, 영어 1등급 비율 <strong>9.76%</strong>(전년 3.10% 대비 +6.66%p 급증). 영어 변별력이 크게 낮아지면서 국어·수학·탐구의 동점자 밀도 판독이 그 어느 해보다 중요해졌습니다.</div>
+    </article>
+
+    <!-- P2 -->
+    <article id="rep-p2" class="rep-sheet">
+      <div class="rep-sheet-head">
+        <div>
+          <div class="rep-kicker">도수분포·변동폭·추합 꼬리 실증 리포트 (공개 요약판)</div>
+          <h2 style="margin:2px 0 0;font-size:18px;">1장. 왜 같은 점수인데 합격 결과가 크게 갈릴까?</h2>
+        </div>
+        <span class="rep-pg-badge">2 / 6</span>
+      </div>
+      <p style="font-size:12.5px;color:var(--text-sub);margin:0 0 10px;">2026년 실측 표본 630건의 잔차를 분석한 결과, 중심값(−0.16%p)은 정확히 맞더라도 극단 이탈 구간(|잔차|≥10%p)이 58건(9.2%)에 달했습니다. 단일 70%컷만으로는 이 변동성을 방어할 수 없습니다.</p>
+      <div style="font-weight:800;font-size:12.5px;margin-bottom:4px;">표 1. 수능 도수분포 밀도 비율 기반 3가지 원서 전략 판정표</div>
+      <table class="rep-table">
+        <thead><tr><th>도수분포 판정 지표</th><th>내 점수대 인원 구조</th><th>전략 판정</th><th>권장 원서 방향</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1.25 이상</strong></td><td>내 점수 동점자 많음 / +1~2점 적음</td><td><span class="snipe-badge snipe-gold" style="padding:3px 9px;font-size:11px;">상향 스나이핑 우위</span></td><td>충원율 120% 이상·변동폭 하단 근접 학과 중심 도전</td></tr>
+          <tr><td><strong>0.85 ~ 1.25</strong></td><td>내 점수·+1~2점 인원 균형</td><td><span class="snipe-badge snipe-navy" style="padding:3px 9px;font-size:11px;">혼합·분산 전략</span></td><td>적정 1 + 도전 1 + 안정 1 표준 3장 균형 조합</td></tr>
+          <tr><td><strong>0.85 미만</strong></td><td>내 점수 동점자 적음 / +1~2점 많음</td><td><span class="snipe-badge snipe-teal" style="padding:3px 9px;font-size:11px;">동일 레벨 인기학과 우위</span></td><td>무리한 상향 대신 같은 대학군 내 선호·상위학과 공략</td></tr>
+        </tbody>
+      </table>
+      <div class="rep-callout"><strong>편향보정 검증 성과:</strong> 실측 630건에 보정 모델을 적용한 결과, 경계 구간(±1.5%p) 판정 역전이 <strong>41건 → 0건</strong>으로 완전히 해소되고 ±1단계 적중률이 <strong>70.6% → 80.8% (+10.2%p)</strong>로 크게 개선되었습니다.</div>
+    </article>
+
+    <!-- P3 -->
+    <article id="rep-p3" class="rep-sheet">
+      <div class="rep-sheet-head">
+        <div>
+          <div class="rep-kicker">도수분포·변동폭·추합 꼬리 실증 리포트 (공개 요약판)</div>
+          <h2 style="margin:2px 0 0;font-size:18px;">2장. 충원율이 높으면 정말 합격선이 크게 떨어질까?</h2>
+        </div>
+        <span class="rep-pg-badge">3 / 6</span>
+      </div>
+      <p style="font-size:12.5px;color:var(--text-sub);margin:0 0 10px;">전국 438개 학과 · 8,249건을 분석한 결과, 충원율이 높을수록 70%컷 아래로 열리는 추가합격 꼬리가 이론상 정규분포보다 최대 <strong>+21.2%</strong> 더 깊게 확장되었습니다.</p>
+      <div style="font-weight:800;font-size:12.5px;margin-bottom:4px;">표 2. 충원율 구간별 추가합격 하방 확장 계수 실측 요약 (438학과 · 8,249건)</div>
+      <table class="rep-table">
+        <thead><tr><th>충원율 구간</th><th class="num">분석 학과 수</th><th class="num">80% 구간 계수</th><th class="num">90% 구간 계수</th><th class="num">최종 하한 계수</th><th>수험생 핵심 해석</th></tr></thead>
+        <tbody>
+          <tr><td>저충원 (50% 미만)</td><td class="num">76학과</td><td class="num">0.502</td><td class="num">1.232</td><td class="num">2.500</td><td>이탈이 적어 합격선이 정규 이론선과 유사하게 마감</td></tr>
+          <tr><td>중충원 (50~120%)</td><td class="num">197학과</td><td class="num">0.564</td><td class="num">1.386</td><td class="num">2.656</td><td>70%컷 아래 80~90% 구간으로 완만한 하방 개방</td></tr>
+          <tr><td><strong>고충원 (120% 이상)</strong></td><td class="num"><strong>155학과</strong></td><td class="num"><strong>0.570</strong></td><td class="num"><strong>1.416</strong></td><td class="num"><strong>3.031</strong></td><td>정규 이론(2.500) 대비 하방 꼬리 <strong>+21.2%</strong> 확대</td></tr>
+          <tr><td>전국 전체 중앙값</td><td class="num">438학과</td><td class="num">0.552</td><td class="num">1.346</td><td class="num">2.736</td><td>대부분의 정시 학과는 이론보다 긴 꼬리를 보유</td></tr>
+        </tbody>
+      </table>
+      <svg viewBox="0 0 760 155" width="100%" style="max-width:760px;display:block;margin:10px auto 6px;" role="img" aria-label="충원율 구간별 최종 하한 계수 비교">
+        <line x1="160" y1="20" x2="720" y2="20" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="590" y1="20" x2="590" y2="128" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="590" y="14" font-size="10" font-weight="800" fill="#DC2626" text-anchor="middle">정규 이론선 (2.500)</text>
+        <text x="150" y="42" font-size="11" font-weight="700" fill="currentColor" text-anchor="end">저충원 (50% 미만)</text>
+        <rect x="160" y="29" width="430" height="18" rx="4" fill="#64748B"/>
+        <text x="598" y="42" font-size="11" font-weight="800" fill="currentColor">2.500</text>
+        <text x="150" y="72" font-size="11" font-weight="700" fill="currentColor" text-anchor="end">중충원 (50~120%)</text>
+        <rect x="160" y="59" width="457" height="18" rx="4" fill="#0F766E"/>
+        <text x="625" y="72" font-size="11" font-weight="800" fill="currentColor">2.656</text>
+        <text x="150" y="102" font-size="11" font-weight="900" fill="#B45309" text-anchor="end">고충원 (120% 이상)</text>
+        <rect x="160" y="89" width="521" height="18" rx="4" fill="#F4B400"/>
+        <text x="688" y="102" font-size="11" font-weight="900" fill="#B45309">3.031 (+21.2%)</text>
+      </svg>
+      <div class="rep-callout"><strong>실전 포인트:</strong> 경쟁률이 높아 보여도 충원율이 120%를 넘어가면 실질경쟁률은 급격히 낮아집니다. 원서 접수 전 반드시 과거 3개년 충원율과 실질경쟁률을 함께 확인하세요.</div>
+    </article>
+
+    <!-- P4 -->
+    <article id="rep-p4" class="rep-sheet">
+      <div class="rep-sheet-head">
+        <div>
+          <div class="rep-kicker">도수분포·변동폭·추합 꼬리 실증 리포트 (공개 요약판)</div>
+          <h2 style="margin:2px 0 0;font-size:18px;">3장. 실제 펑크·폭락 9건이 증명한 3가지 핵심 패턴</h2>
+        </div>
+        <span class="rep-pg-badge">4 / 6</span>
+      </div>
+      <p style="font-size:12.5px;color:var(--text-sub);margin:0 0 10px;">2026 순수수능일반 기준 대표 펑크 사례 9건을 모아보면, 평균 충원율 <strong>104%</strong> · 평균 70→90% 낙폭 <strong>−7.08%p</strong> · 평균 70→100% 하한 낙폭 <strong>−9.54%p</strong>가 실제로 발생했습니다.</p>
+      <div class="rep-grid-3">
+        <div class="rep-card-mini" style="border-top:4px solid #DC2626;">
+          <strong style="font-size:13px;">유형 1 · 상위권 연쇄 이탈형</strong>
+          <p style="margin:6px 0 0;font-size:12px;color:var(--text-sub);">서강대 컴퓨터공학과(충원율 121%, −8.67%p)처럼 의약학·최상위권 중복합격 이탈이 잦은 인기학과에서도 큰 하방 꼬리가 열립니다.</p>
+        </div>
+        <div class="rep-card-mini" style="border-top:4px solid #F4B400;">
+          <strong style="font-size:13px;">유형 2 · 광역·무전공 개편형</strong>
+          <p style="margin:6px 0 0;font-size:12px;color:var(--text-sub);">건국대 KU자유전공학부(−8.23%p)·전북대 융합자율전공학부1(−8.50%p)처럼 신설·개편으로 직전 참조점이 흔들릴 때 펑크가 확대됩니다.</p>
+        </div>
+        <div class="rep-card-mini" style="border-top:4px solid #0F766E;">
+          <strong style="font-size:13px;">유형 3 · 초고충원 연쇄 이동형</strong>
+          <p style="margin:6px 0 0;font-size:12px;color:var(--text-sub);">고려대(세종) 전자및정보공학과(183%, −9.67%p), 유원대 간호학과(258%, −17.00%p)처럼 다군·보건 계열의 초고충원 구조는 실질경쟁률을 1.2~1.5:1까지 낮춥니다.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- P5 -->
+    <article id="rep-p5" class="rep-sheet">
+      <div class="rep-sheet-head">
+        <div>
+          <div class="rep-kicker">도수분포·변동폭·추합 꼬리 실증 리포트 (공개 요약판)</div>
+          <h2 style="margin:2px 0 0;font-size:18px;">4장. 대표 펑크·폭락 사례 9건 핵심 비교표 (2026 실측)</h2>
+        </div>
+        <span class="rep-pg-badge">5 / 6</span>
+      </div>
+      <div style="font-weight:800;font-size:12.5px;margin-bottom:4px;">표 3. 2026 순수수능일반 대표 펑크·폭락 9건 핵심 비교</div>
+      <table class="rep-table">
+        <thead><tr><th>No</th><th>대학명</th><th>군</th><th>모집단위</th><th class="num">충원율</th><th class="num">공식 70%</th><th class="num">실측 90%</th><th class="num">실측 100%</th><th class="num">70→100 낙폭</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>서강대</td><td>나</td><td>컴퓨터공학과</td><td class="num">121%</td><td class="num">95.00</td><td class="num">87.62</td><td class="num">86.33</td><td class="num" style="color:#DC2626;font-weight:800;">−8.67</td></tr>
+          <tr><td>2</td><td>성균관대</td><td>가</td><td>사회과학계열</td><td class="num">53%</td><td class="num">93.00</td><td class="num">87.83</td><td class="num">84.67</td><td class="num" style="color:#DC2626;font-weight:800;">−8.33</td></tr>
+          <tr><td>3</td><td>건국대</td><td>가</td><td>KU자유전공학부</td><td class="num">84%</td><td class="num">85.83</td><td class="num">81.20</td><td class="num">77.60</td><td class="num" style="color:#DC2626;font-weight:800;">−8.23</td></tr>
+          <tr><td>4</td><td>동국대</td><td>나</td><td>불교학부</td><td class="num">43%</td><td class="num">90.00</td><td class="num">80.55</td><td class="num">79.50</td><td class="num" style="color:#DC2626;font-weight:800;">−10.50</td></tr>
+          <tr><td>5</td><td>세종대</td><td>가</td><td>경상호텔관광계열</td><td class="num">34%</td><td class="num">87.00</td><td class="num">81.60</td><td class="num">77.17</td><td class="num" style="color:#DC2626;font-weight:800;">−9.83</td></tr>
+          <tr><td>6</td><td>동국대</td><td>나</td><td>광고홍보학과</td><td class="num">111%</td><td class="num">89.00</td><td class="num">83.95</td><td class="num">83.83</td><td class="num" style="color:#DC2626;font-weight:800;">−5.17</td></tr>
+          <tr><td>7</td><td>전북대</td><td>나</td><td>융합자율전공학부1</td><td class="num">51%</td><td class="num">77.00</td><td class="num">68.85</td><td class="num">68.50</td><td class="num" style="color:#DC2626;font-weight:800;">−8.50</td></tr>
+          <tr><td>8</td><td>고려대(세종)</td><td>다</td><td>전자및정보공학과</td><td class="num">183%</td><td class="num">72.00</td><td class="num">66.25</td><td class="num">62.33</td><td class="num" style="color:#DC2626;font-weight:800;">−9.67</td></tr>
+          <tr><td>9</td><td>유원대</td><td>가</td><td>간호학과</td><td class="num">258%</td><td class="num">65.00</td><td class="num">52.26</td><td class="num">48.00</td><td class="num" style="color:#DC2626;font-weight:900;">−17.00</td></tr>
+          <tr style="font-weight:900;background:rgba(244,180,0,0.14);"><td>−</td><td colspan="3">9건 평균</td><td class="num">104%</td><td class="num">83.76</td><td class="num">76.68</td><td class="num">74.21</td><td class="num" style="color:#DC2626;">−9.54%p</td></tr>
+        </tbody>
+      </table>
+      <div class="rep-callout"><strong>중요 체크:</strong> 위 9개 사례는 "항상 이만큼 떨어진다"는 뜻이 아니라, 충원율 급등·대형 모집·군/학과 개편이 맞물릴 때 70%컷 아래로 이 정도의 실제 하방 공간이 열릴 수 있음을 보여주는 실증 기록입니다.</div>
+    </article>
+
+    <!-- P6 -->
+    <article id="rep-p6" class="rep-sheet">
+      <div class="rep-sheet-head">
+        <div>
+          <div class="rep-kicker">도수분포·변동폭·추합 꼬리 실증 리포트 (공개 요약판)</div>
+          <h2 style="margin:2px 0 0;font-size:18px;">5장. 2027 정시 가·나·다군 원서 3장 실전 전략 및 웹 연동</h2>
+        </div>
+        <span class="rep-pg-badge">6 / 6</span>
+      </div>
+      <div style="font-weight:800;font-size:12.5px;margin-bottom:4px;">표 4. 2027 정시 가·나·다군 3장 포트폴리오 실전 실행표</div>
+      <table class="rep-table">
+        <thead><tr><th>카드 역할</th><th>선별 기준</th><th>핵심 점검 지표</th><th>피해야 할 실수</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1장 · 안정 방어축</strong></td><td>최근 3개년 변동폭 낮은 적정~안정권</td><td>정원 20명 이상 · 저변동 학과</td><td>정원 10명 미만 소규모 학과를 안정으로 오판</td></tr>
+          <tr><td><strong>1장 · 적정 주력축</strong></td><td>내 환산점수 강점 반영비 최대 대학</td><td>영어 감점폭 · 탐구 변표 유불리</td><td>단순 백분위 합산으로 대학별 유불리 생략</td></tr>
+          <tr><td><strong>1장 · 스나이핑 도전축</strong></td><td>충원율 ≥120% · 하방 꼬리 개방 구간</td><td>도수 밀도 비율(1.25 이상) · 실질경쟁률</td><td>상단 대기층 두꺼운 학과에 무리한 상향 지원</td></tr>
+        </tbody>
+      </table>
+      <div class="yt-banner-box web-only-bridge">
+        <div>
+          <strong>더 상세한 1:1 심층 풀상담은 유튜브 영상으로만 제공합니다</strong>
+          <span>본 요약본은 웹 열람·인쇄용 공개판입니다. 모집단위별 5개년 추합 시나리오와 최종 3장 확정 전략은 재수아비 이응TV(@Jesuaby)에서 확인하세요.</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-gold" style="padding:7px 12px;font-size:12px;" onclick="switchView('csatdist')">수능 도수·내 위치 진단 →</button>
+          <button type="button" class="chip-btn" style="font-size:12px;background:#1E293B;color:#fff;border-color:#334155;" onclick="switchView('placement2027')">2027 웹 배치표 →</button>
+        </div>
+      </div>
+      <div class="brief-disclaimer">
+        <strong>[법적 표준 면책 고지]</strong> 본 리포트는 한국교육과정평가원 공식 채점결과(2024~2027학년도), 대학어디가·대학알리미 공시 자료 및 자체 통계 검증 모델을 바탕으로 작성된 참고 자료입니다. 대학별 모집요강 변경, 최종 변환표준점수 적용, 실시간 경쟁률 및 지원자 성향에 따라 실제 합격 결과는 달라질 수 있으며, 최종 원서 접수 및 지원 전략 결정에 대한 책임은 전적으로 수험생과 학부모 본인에게 있습니다. 본 자료의 무단 복제·배포·상업적 이용을 금합니다.
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== VIEW: A4 3-PAGE BRIEF COUNSELING REPORT (?view=briefprint) ==================== -->
+  <section id="view-briefprint" class="view-section" aria-label="2027 정시 간략 상담 보고서 인쇄 뷰">
+    <div class="rep-sticky-bar no-print">
+      <div>
+        <strong style="font-size:13.5px;">🖨️ 2027 정시 간략 상담 보고서 (A4 3쪽 정량 분할)</strong>
+        <span style="font-size:11.5px;color:var(--text-muted);margin-left:8px;">내 성적 + pred_2027_cuts_v4.json + 도수분포 전략 배지 실시간 생성</span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="chip-btn" style="font-size:12px;" onclick="openScoreModal()">🎯 성적 수정</button>
+        <button type="button" class="btn-gold" style="padding:6px 13px;font-size:12px;" onclick="window.print()">🖨️ A4 PDF 저장 / 인쇄</button>
+        <button type="button" class="chip-btn" style="font-size:12px;" onclick="switchView('myreport')">맞춤 리포트로</button>
+      </div>
+    </div>
+    <div id="briefPrintMount"></div>
+  </section>
+
 </main>
 
 <!-- Footer -->
@@ -1954,6 +2406,8 @@ html, body { max-width: 100%; overflow-x: hidden; }
   <button class="app-tab-btn" data-view="reports" onclick="switchView('reports')"><span>📑</span>리포트</button>
   <button class="app-tab-btn" data-view="compare" onclick="switchView('compare')"><span>⚖️</span>3열비교</button>
   <button class="app-tab-btn" data-view="myreport" onclick="switchView('myreport')"><span>🎯</span>내리포트</button>
+  <button class="app-tab-btn" data-view="placement2027" onclick="switchView('placement2027')"><span>🗂️</span>배치표</button>
+  <button class="app-tab-btn" data-view="report2027" onclick="switchView('report2027')"><span>📄</span>실증</button>
   <button class="app-tab-btn" data-view="csatdist" onclick="switchView('csatdist')"><span>📈</span>도수진단</button>
 </nav>
 
@@ -2121,7 +2575,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
 <div id="candleTooltip" class="candle-tooltip" role="tooltip"></div>
 
 <script>
-const JESUABY_VER = '4318';
+const JESUABY_VER = '4320';
 const vUrl = (p) => p.includes('?') ? p : `${p}?v=${JESUABY_VER}`;
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.getRegistrations()
@@ -2244,7 +2698,7 @@ async function initApp() {
 
   // v4.3.17 URL query view routing (?view=csatdist, ?view=worldrank, etc.)
   const qView = (params.get('view') || '').trim().toLowerCase();
-  const validViews = ['home', 'candle', 'bollinger', 'reports', 'compare', 'myreport', 'csatdist'];
+  const validViews = ['home', 'candle', 'bollinger', 'reports', 'compare', 'myreport', 'placement2027', 'report2027', 'briefprint', 'csatdist'];
   if (qView && validViews.includes(qView)) {
     const qStep = params.get('step');
     const qSub = params.get('subtab');
@@ -2354,7 +2808,7 @@ async function loadV42Datasets() {
   const [bp, co, pred27] = await Promise.all([
     safeFetchOptionalJson('data/v42_byeonpyo_filter.json', 'byeonpyoData'),
     safeFetchOptionalJson('data/carryover_2027.json', 'carryoverData'),
-    safeFetchOptionalJson('data/pred_2027_cuts_v1.json', 'pred2027Data')
+    safeFetchOptionalJson('data/pred_2027_cuts_v4.json', 'pred2027Data')
   ]);
   STATE.byeonpyoData = bp;
   STATE.byeonpyoMap = {};
@@ -2462,6 +2916,8 @@ function switchView(viewId) {
   if (viewId === 'candle') renderCandleHub();
   if (viewId === 'worldrank') { switchView('home'); return; }
   unmountWorldRankIframe();
+  if (viewId === 'placement2027') renderPlacement2027();
+  if (viewId === 'briefprint') renderBriefPrint2027();
   if (viewId === 'csatdist') {
     mountCsatDistView();
   } else {
@@ -2957,6 +3413,11 @@ async function renderCsatNativeChart() {
     const myPct = subj.pct[idx] || 0;
     const myCum = subj.cum_top[idx] || 0;
     const myCumPct = subj.pct_top[idx] || 0;
+    const sBarG = document.getElementById('csatNativeStrategyBar');
+    if (sBarG) {
+      const stratG = computeIntegratedSnipeStrategy(data);
+      if (stratG) sBarG.innerHTML = renderSnipeStrategyBarHtml(stratG, `<span style="font-size:12px;color:var(--text-muted);">절대평가(${subjName})는 통합 국·수·탐 전략 기준 표시</span>`);
+    }
     kpiWrap.innerHTML = `
       <div class="csat-kpi-box"><div class="k-lbl">${subjName} 전체 응시 (2027)</div><div class="k-val">${subj.total.toLocaleString()}명</div></div>
       <div class="csat-kpi-box"><div class="k-lbl">내 등급 위치</div><div class="k-val">${g}등급</div></div>
@@ -3013,6 +3474,13 @@ async function renderCsatNativeChart() {
   const myCum = subj.cum_top[idx];
   const myPctTop = subj.pct_top[idx];
 
+  const sBar = document.getElementById('csatNativeStrategyBar');
+  if (sBar) {
+    const strat = computeIntegratedSnipeStrategy(data);
+    const subjM = computeSubjectDensityMetrics(subj, actualS);
+    const rightInfo = subjM ? `<span style="font-size:12px;font-weight:800;color:var(--text);">[${subjName} ${actualS}점] 동점자 ${subjM.d_tie_pct.toFixed(2)}% / +1~2점 평균 ${subjM.d_up2_pct.toFixed(2)}% (비율 R=${subjM.ratio.toFixed(2)})</span>` : '';
+    sBar.innerHTML = strat ? renderSnipeStrategyBarHtml(strat, rightInfo) : rightInfo;
+  }
   kpiWrap.innerHTML = `
     <div class="csat-kpi-box"><div class="k-lbl">${subjName} 전체 응시 (2027)</div><div class="k-val">${subj.total.toLocaleString()}명 <span style="font-size:11px;font-weight:700;color:var(--text-muted)">(최고 ${maxS}점 · 만점 ${subj.perfect_count.toLocaleString()}명)</span></div></div>
     <div class="csat-kpi-box"><div class="k-lbl">내 표준점수</div><div class="k-val">${actualS}점 <span style="font-size:11.5px;font-weight:700;color:var(--text-muted)">(1등급컷 ${subj.grade_cuts['1']}점)</span></div></div>
@@ -3087,6 +3555,631 @@ async function renderCsatNativeChart() {
     <text x="${W-pr}" y="16" font-size="11" font-weight="800" fill="#0284C7" text-anchor="end">■ 우축: 상위 누적 인원(명)</text>
     <text x="${(pl+W-pr)/2}" y="${H-6}" font-size="11" font-weight="800" fill="var(--text-sub)" text-anchor="middle">${subjName} 표준점수 (오름차순 →)</text>
   </svg>`;
+}
+
+
+// ===== v4.3.19 2027 도수분포 전략 판별 지표 (D_tie, D_up2, R_k, R_snipe_w) =====
+function computeSubjectDensityMetrics(subjData, score) {
+  if (!subjData || subjData.type !== 'standard' || !subjData.scores || !subjData.total) return null;
+  const N = subjData.total;
+  const getFreq = sc => {
+    const i = subjData.scores.indexOf(sc);
+    return i >= 0 ? subjData.freq[i] : 0;
+  };
+  const n0 = getFreq(score);
+  const n1 = getFreq(score + 1);
+  const n2 = getFreq(score + 2);
+  const dTie = (n0 / N) * 100;
+  const dUp2 = ((n1 + n2) / (2 * N)) * 100;
+  const ratio = dTie / Math.max(dUp2, 0.05);
+  const flags = [];
+  if (dTie >= 3.0 && ratio >= 1.50) flags.push('TIE_WALL_ALERT');
+  if (dUp2 >= 2.5 && ratio <= 0.70) flags.push('UPPER_WALL_ALERT');
+  return {
+    std: score,
+    n_tie: n0,
+    n_up2_avg: Math.round((n1 + n2) / 2),
+    d_tie_pct: Math.round(dTie * 100) / 100,
+    d_up2_pct: Math.round(dUp2 * 100) / 100,
+    ratio: Math.round(ratio * 100) / 100,
+    flags
+  };
+}
+
+function getSnipeBadgeMeta(r) {
+  if (r >= 1.25) return { label: '상향 스나이핑 우위', cls: 'snipe-gold', desc: '동점자 많음 · +1~2점 희소 (상단 돌파 유리)' };
+  if (r >= 0.85) return { label: '혼합·분산 전략', cls: 'snipe-navy', desc: '동점자 · +1~2점 균형 (적정·도전·방어 배분)' };
+  return { label: '동일 레벨 인기학과 우위', cls: 'snipe-teal', desc: '+1~2점 대기층 밀집 (동일군 상위·인기학과 유리)' };
+}
+
+function computeIntegratedSnipeStrategy(nativeData) {
+  if (!nativeData || !nativeData.subjects) return null;
+  const s = STATE.myScore;
+  const items = [
+    { key: 'kor', name: '국어', weight: 0.35 },
+    { key: 'math', name: '수학', weight: 0.35 },
+    { key: 'inq1', name: (s && s.tam1Subj) ? s.tam1Subj : '생활과 윤리', weight: 0.15 },
+    { key: 'inq2', name: (s && s.tam2Subj) ? s.tam2Subj : '사회·문화', weight: 0.15 }
+  ];
+  let wSum = 0, rSum = 0;
+  const detail = {};
+  const allFlags = new Set();
+  if (s && String(s.eng) === '1') allFlags.add('ENG_GRADE1_CONGESTION');
+  items.forEach(it => {
+    const sd = nativeData.subjects[it.name];
+    if (!sd || sd.type !== 'standard') return;
+    const sc = Math.max(sd.min_score, Math.min(sd.max_score, Math.round(getStudentScoreForSubject(it.name, sd))));
+    const m = computeSubjectDensityMetrics(sd, sc);
+    if (!m) return;
+    detail[it.key] = { subject: it.name, weight: it.weight, ...m };
+    wSum += it.weight;
+    rSum += it.weight * m.ratio;
+    m.flags.forEach(fl => allFlags.add(fl));
+  });
+  if (wSum <= 0) return null;
+  const rSnipeW = Math.round((rSum / wSum) * 100) / 100;
+  return {
+    r_snipe_weighted: rSnipeW,
+    ...getSnipeBadgeMeta(rSnipeW),
+    subject_density: detail,
+    flags: Array.from(allFlags)
+  };
+}
+
+function renderSnipeStrategyBarHtml(strat, extraRightHtml) {
+  if (!strat) return '';
+  const flagLabels = {
+    'ENG_GRADE1_CONGESTION': '영어 1등급 밀집 주의',
+    'TIE_WALL_ALERT': '초밀집 동점 벽 경고',
+    'UPPER_WALL_ALERT': '상단 +1~2점 저항선 경고'
+  };
+  const flagsHtml = (strat.flags || []).map(f => `<span class="snipe-flag">${flagLabels[f] || f}</span>`).join('');
+  return `
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <span class="snipe-badge ${strat.cls}">${strat.label} · R=${strat.r_snipe_weighted.toFixed(2)}</span>
+      <span style="font-size:12px;color:var(--text-sub);">${strat.desc}</span>
+      ${flagsHtml}
+    </div>
+    ${extraRightHtml || ''}
+  `;
+}
+
+// ===== v4.3.19 2027 WEB PLACEMENT TABLE CONTROLLER (JSON 자체 차트, Flourish 미사용) =====
+STATE.p27Filtered = [];
+STATE.p27ShowLimit = 80;
+
+// v4.3.20: 대학명 정규화 기반 권역 매핑 (pred_2027_cuts_v4.json 원본 보존)
+const P27_UNIV_REGION_NORM = {"seoul":"서울권","서울":"서울권","korea":"서울권","고려":"충청권","skku":"서울권","성균관":"서울권","yonsei":"서울권","연세":"강원권","hanyang":"서울권","한양":"경기권","cau":"서울권","중앙":"서울권","sogang":"서울권","서강":"서울권","ewha":"서울권","이화여":"서울권","khu":"서울권","경희":"서울권","hufs":"서울권","한국외":"서울권","konkuk":"서울권","건국":"충청권","uos":"서울권","서울시립":"서울권","dongguk":"서울권","동국":"영남권","gachon":"경기권","가천":"경기권","seoultech":"서울권","서울과기":"서울권","kookmin":"서울권","국민":"서울권","ajou":"경기권","아주":"경기권","hongik":"서울권","홍익":"충청권","ssu":"서울권","숭실":"서울권","inha":"경기권","인하":"경기권","sejong":"서울권","세종":"서울권","kau":"경기권","한국항공":"경기권","sookmyung":"서울권","숙명여":"서울권","knu":"영남권","경북":"영남권","kw":"서울권","광운":"서울권","dankook":"경기권","단국":"충청권","hanyang_erica":"경기권","sungshin":"서울권","성신여":"서울권","myongji":"경기권","명지":"서울권","sangmyung":"서울권","상명":"충청권","incheon":"경기권","인천":"경기권","cnu":"충청권","충남":"충청권","dongduk":"서울권","동덕여":"서울권","swu":"서울권","서울여":"서울권","cbnu":"충청권","충북":"충청권","syu":"서울권","삼육":"서울권","tukorea":"경기권","한국공학":"경기권","duksung":"서울권","덕성여":"서울권","jbnu":"호남권","전북":"호남권","korea_sejong":"충청권","suwon":"경기권","수원":"경기권","hansung":"서울권","한성":"서울권","kangnam":"경기권","강남":"경기권","u_90ec68":"강원권","한림":"강원권","u_2bf595":"경기권","대진":"경기권","gnu":"영남권","경상국립":"영남권","sch":"충청권","순천향":"충청권","yonsei_mirae":"강원권","u_93a649":"호남권","제주":"호남권","u_64626c":"영남권","계명":"영남권","u_98d00a":"영남권","u_273baa":"서울권","감리교신학":"서울권","u_5160c8":"서울권","강서":"서울권","u_e639fd":"서울권","경기":"경기권","u_42f046":"서울권","u_d97a6d":"서울권","서경":"서울권","u_236166":"서울권","서울교육":"서울권","u_c5b6de":"서울권","서울기독":"서울권","u_0cc8f3":"서울권","서울한영":"서울권","u_5fe870":"서울권","성공회":"서울권","u_3ade41":"서울권","장로회신학":"서울권","u_9c66e6":"서울권","한국성서":"서울권","u_95134d":"경기권","가톨릭":"경기권","u_a3d6c9":"경기권","u_029a0c":"경기권","경동":"경기권","u_ac8c42":"경기권","루터":"경기권","u_80f72f":"경기권","서울신학":"경기권","u_92079e":"경기권","서울장신":"경기권","u_c1b82c":"경기권","성결":"경기권","u_dbaf0a":"경기권","신한":"경기권","u_f74b48":"경기권","신한대학교[제2캠퍼스]":"경기권","u_287f0e":"경기권","안양":"경기권","u_3a45b6":"경기권","용인":"경기권","u_52c7e5":"경기권","중앙대학교[제2캠퍼스]":"경기권","u_7b8a60":"경기권","차의과학":"경기권","u_90e43a":"경기권","한경국립":"경기권","u_3ad3a0":"경기권","한세":"경기권","u_d62476":"경기권","한신":"경기권","u_730c2f":"경기권","협성":"경기권","u_a0154a":"경기권","화성의과학":"경기권","u_f2d708":"충청권","가톨릭꽃동네":"충청권","u_961264":"충청권","u_f6d4ea":"충청권","건양":"충청권","u_3d88c5":"충청권","u_e1bbe0":"충청권","공주교육":"충청권","u_36175c":"충청권","국립공주":"충청권","u_88dea9":"충청권","국립한국교통":"충청권","u_ca4a13":"충청권","극동":"충청권","u_e87e4e":"충청권","금강":"충청권","u_2eb99c":"충청권","나사렛":"충청권","u_da56de":"충청권","남서울":"충청권","u_c98d85":"충청권","u_e28668":"충청권","대전":"충청권","u_044486":"충청권","목원":"충청권","u_f1afd1":"충청권","백석":"충청권","u_9de80c":"충청권","u_d5c57c":"충청권","서원":"충청권","u_b67c3f":"충청권","선문":"충청권","u_97a5c0":"충청권","세명":"충청권","u_5733b9":"충청권","우송":"충청권","u_ffbca2":"충청권","유원":"충청권","u_0a02e3":"충청권","을지":"충청권","u_b7d8e8":"충청권","중부":"충청권","u_1f45bd":"충청권","중원":"충청권","u_b04cea":"충청권","청운":"충청권","u_3cf68a":"충청권","청주교육":"충청권","u_eed60c":"충청권","청주":"충청권","u_6edd0c":"충청권","한국교원":"충청권","u_4879fb":"충청권","한국기술교육":"충청권","u_f602b2":"충청권","한남":"충청권","u_ebd3de":"충청권","한밭":"충청권","u_600f5a":"충청권","한서":"충청권","u_daf0e3":"충청권","u_fb1315":"영남권","가야":"영남권","u_9624b7":"영남권","경남":"영남권","u_dc2990":"영남권","경성":"영남권","u_3703dd":"영남권","경운":"영남권","u_2d8e37":"영남권","경일":"영남권","u_aa3a1a":"영남권","고신":"영남권","u_df09bb":"영남권","국립경국":"영남권","u_528241":"영남권","국립금오공과":"영남권","u_824eb4":"영남권","국립부경":"영남권","u_ed6d8f":"영남권","국립창원":"영남권","u_6e4ce4":"영남권","국립한국해양":"영남권","u_7c7ba5":"영남권","김천":"영남권","u_e53cdc":"영남권","대구가톨릭":"영남권","u_7ef3bd":"영남권","대구교육":"영남권","u_36beab":"영남권","대구":"영남권","u_bb6431":"영남권","대구한의":"영남권","u_67c801":"영남권","동명":"영남권","u_f82416":"영남권","동서":"영남권","u_e729ea":"영남권","동아":"영남권","u_ff5d21":"영남권","동양":"영남권","u_ea327c":"영남권","동의":"영남권","u_6c58c1":"영남권","부산가톨릭":"영남권","u_51a496":"영남권","부산교육":"영남권","u_d7f9c5":"영남권","부산":"영남권","u_7c89a5":"영남권","부산외국어":"영남권","u_51adb2":"영남권","신라":"영남권","u_1c0d71":"영남권","영남":"영남권","u_de0dd3":"영남권","울산":"영남권","u_6f16a3":"영남권","위덕":"영남권","u_65e6aa":"영남권","인제":"영남권","u_ebb692":"영남권","창신":"영남권","u_1866fd":"영남권","한동":"영남권","u_662727":"호남권","광주교육":"호남권","u_e7babc":"호남권","광주":"호남권","u_ad6d77":"호남권","광주여자":"호남권","u_ea8f7c":"호남권","국립군산":"호남권","u_a548e6":"호남권","국립목포":"호남권","u_383db8":"호남권","국립목포해양":"호남권","u_88f318":"호남권","국립순천":"호남권","u_194481":"호남권","동신":"호남권","u_a959af":"호남권","목포가톨릭":"호남권","u_930b15":"호남권","예수":"호남권","u_b1cee5":"호남권","우석":"호남권","u_623270":"호남권","원광":"호남권","u_e6b7bf":"호남권","전남":"호남권","u_f1059a":"호남권","u_e56e20":"호남권","전주":"호남권","u_5e5ccd":"호남권","조선":"호남권","u_bb2d6f":"호남권","초당":"호남권","u_7f6be0":"호남권","호남":"호남권","u_288109":"강원권","가톨릭관동":"강원권","u_85c852":"강원권","강원":"강원권","u_6dc437":"강원권","u_414823":"강원권","상지":"강원권","u_9cc313":"강원권","한라":"강원권"};
+function p27NormUnivKey(name) {
+  return String(name || '').replace(/\(.*?\)/g, '').replace(/대학교$/g, '').replace(/대$/g, '').trim();
+}
+function p27ResolveRegion(d) {
+  if (!d) return '-';
+  if (d.region) return d.region;
+  const k1 = p27NormUnivKey(d.univ_name);
+  if (k1 && P27_UNIV_REGION_NORM[k1]) return P27_UNIV_REGION_NORM[k1];
+  const k2 = p27NormUnivKey(d.univ_code);
+  if (k2 && P27_UNIV_REGION_NORM[k2]) return P27_UNIV_REGION_NORM[k2];
+  return '기타';
+}
+function p27GetBasisMeta(d) {
+  if (!d) return { group: '정규(3-4영역)', isVariant: false, relBadge: '3/②', regApplied: false, engCapApplied: false, detail: '공식입결·꼬리 확장' };
+  const cg = String(d.confidence_grade || '');
+  const sb = String(d.source_basis || '');
+  const src = String(d.source || '');
+  const isVar = cg.includes('2영역') || sb.includes('2영역') || src.includes('2영역');
+  const regApplied = sb.includes('회귀보정') || src.includes('회귀보정') || isVar;
+  const engCapApplied = sb.includes('영어4캡') || sb.includes('상한캡') || src.includes('영어4캡');
+  if (isVar) {
+    const capTxt = engCapApplied ? '영어4등급 상한캡 적용' : '영어 상한캡 미적용';
+    return {
+      group: '선택(1-2영역)',
+      isVariant: true,
+      relBadge: '3/②',
+      regApplied: true,
+      engCapApplied,
+      detail: `2영역 회귀보정 · ${capTxt}`
+    };
+  }
+  const isCal = d.tier === 'calibrated';
+  return {
+    group: '정규(3-4영역)',
+    isVariant: false,
+    relBadge: isCal ? '4/③' : '3/②',
+    regApplied: false,
+    engCapApplied: false,
+    detail: isCal ? '실측·표본 보정' : '공식입결·꼬리 확장'
+  };
+}
+function p27GetUnivBasisMeta(univName) {
+  const pred = STATE.pred2027Data;
+  if (!pred || !Array.isArray(pred.departments) || !univName) return null;
+  const nk = p27NormUnivKey(univName);
+  const matches = pred.departments.filter(d => d.univ_name === univName || d.univ_code === univName || p27NormUnivKey(d.univ_name) === nk);
+  if (!matches.length) return null;
+  const vars = matches.filter(d => p27GetBasisMeta(d).isVariant);
+  if (vars.length > 0) {
+    const hasCap = vars.some(d => p27GetBasisMeta(d).engCapApplied);
+    return {
+      group: '선택(1-2영역)',
+      isVariant: true,
+      relBadge: '3/②',
+      detail: hasCap ? '2영역 회귀보정 · 영어4등급 상한캡 적용(일부)' : '2영역 회귀보정'
+    };
+  }
+  return p27GetBasisMeta(matches[0]);
+}
+
+function p27GetMetricVal(dept, key, metric) {
+  const obj = metric === 'cum' ? dept.cum_cuts : dept.boj_cuts;
+  const v = obj ? obj[key] : null;
+  return (v != null && !isNaN(Number(v))) ? Number(v) : null;
+}
+
+function p27GetStudentBandScore(metric) {
+  const s = STATE.myScore;
+  if (!s) return { max: null, mid: null, min: null, isDemo: true };
+  if (metric === 'cum' && s.cum) return { max: s.cum.max, mid: s.cum.mid, min: s.cum.min, isDemo: false };
+  if (s.boj) return { max: s.boj.max, mid: s.boj.mid, min: s.boj.min, isDemo: false };
+  return { max: s.avg, mid: s.avg, min: s.avg, isDemo: false };
+}
+
+async function renderPlacement2027() {
+  const totalBadge = document.getElementById('p27TotalBadge');
+  const sBar = document.getElementById('p27StrategyBar');
+  if (sBar) {
+    const nd = await loadCsatNativeData();
+    const strat = computeIntegratedSnipeStrategy(nd);
+    if (strat) {
+      sBar.innerHTML = renderSnipeStrategyBarHtml(strat, `<button type="button" class="chip-btn" style="font-size:11.5px;" onclick="switchView('csatdist')">과목별 밀도 상세 →</button>`);
+    } else {
+      sBar.innerHTML = `<span style="font-size:12px;color:var(--text-muted);">성적을 입력하면 2027 동점자·+1~2점 밀도 기반 전략 배지가 표시됩니다.</span>`;
+    }
+  }
+  const pred = STATE.pred2027Data;
+  if (!pred || !Array.isArray(pred.departments) || !pred.departments.length) {
+    document.getElementById('p27TableBody').innerHTML = '<tr><td colspan="12" style="text-align:center;padding:24px;color:var(--text-muted);">2027 배치표 데이터(pred_2027_cuts_v4.json)를 불러오는 중입니다...</td></tr>';
+    return;
+  }
+  if (totalBadge) {
+    const uCnt = (pred.metadata && pred.metadata.qa_summary && pred.metadata.qa_summary.total_universities) ? pred.metadata.qa_summary.total_universities : (Array.isArray(pred.universities) ? pred.universities.length : 217);
+    const calCnt = pred.departments.filter(d => d.tier === 'calibrated').length;
+    const expCnt = pred.departments.filter(d => d.tier === 'expanded').length;
+    totalBadge.textContent = `${uCnt}개교 · ${pred.departments.length.toLocaleString()}건 (1계층 ${calCnt.toLocaleString()} + 2계층 ${expCnt.toLocaleString()})`;
+    const vb = document.getElementById('p27VariantBanner');
+    if (vb) {
+      const varDepts = pred.departments.filter(d => p27GetBasisMeta(d).isVariant);
+      const stdCnt = pred.departments.length - varDepts.length;
+      const capCnt = varDepts.filter(d => p27GetBasisMeta(d).engCapApplied).length;
+      const varUnivs = [...new Set(varDepts.map(d => d.univ_name))].join('·');
+      vb.innerHTML = `<strong>반영기준 안내</strong><span><strong>정규(3-4영역)</strong> ${stdCnt.toLocaleString()}건 · <strong>선택(1-2영역)</strong> ${varDepts.length.toLocaleString()}건(${varUnivs || '없음'}, 배지 <strong>3/②</strong>, 회귀보정·영어4등급 상한캡 적용 ${capCnt}건)을 표·차트 툴팁에 구분 표시합니다.</span>`;
+    }
+  }
+  p27ApplyFilters(false);
+}
+
+function p27ApplyFilters(resetLimit) {
+  if (resetLimit) STATE.p27ShowLimit = 80;
+  const pred = STATE.pred2027Data;
+  if (!pred || !Array.isArray(pred.departments)) return;
+  const region = document.getElementById('p27FilterRegion')?.value || '전체';
+  const track = document.getElementById('p27FilterTrack')?.value || '전체';
+  const gun = document.getElementById('p27FilterGun')?.value || '전체';
+  const tier = document.getElementById('p27FilterTier')?.value || '전체';
+  const band = document.getElementById('p27FilterBand')?.value || '전체';
+  const metric = document.getElementById('p27FilterMetric')?.value || 'boj';
+  const q = (document.getElementById('p27FilterQuery')?.value || '').trim().toLowerCase();
+
+  const stu = p27GetStudentBandScore(metric);
+  const stuMid = stu.mid;
+
+  const bandCounts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+  const rows = [];
+  for (let i = 0; i < pred.departments.length; i++) {
+    const d = pred.departments[i];
+    const dReg = p27ResolveRegion(d);
+    if (region !== '전체' && dReg !== region) continue;
+    if (track !== '전체' && d.track !== track) continue;
+    if (gun !== '전체' && d.gun !== gun) continue;
+    if (tier !== '전체' && d.tier !== tier) continue;
+    if (q) {
+      const hay = `${d.univ_name || ''} ${d.dept_name || ''} ${dReg}`.toLowerCase();
+      if (!hay.includes(q)) continue;
+    }
+    const c70 = p27GetMetricVal(d, 'c70', metric);
+    if (c70 == null) continue;
+    const ev = stuMid != null ? evalScoreBand(stuMid, { pred_2027: c70 }) : { label: '성적 미입력', cls: 'b-muted', tier: 0, diff: null };
+    if (ev.tier >= 1 && ev.tier <= 5) bandCounts[ev.tier]++;
+    if (band !== '전체' && String(ev.tier) !== band) continue;
+    rows.push({ d, c50: p27GetMetricVal(d, 'c50', metric), c70, c80: p27GetMetricVal(d, 'c80', metric), c90: p27GetMetricVal(d, 'c90', metric), ev });
+  }
+
+  // Sort: if student score present, sort closest to student mid first; otherwise descending 70% cut
+  if (stuMid != null) {
+    rows.sort((a, b) => Math.abs(a.ev.diff) - Math.abs(b.ev.diff));
+  } else {
+    rows.sort((a, b) => (b.c70 || 0) - (a.c70 || 0));
+  }
+  STATE.p27Filtered = rows;
+
+  // KPI strip
+  const kpi = document.getElementById('p27KpiGrid');
+  if (kpi) {
+    const stuTxt = stuMid != null ? `${stuMid.toFixed(2)}점 <span style="font-size:11px;color:var(--text-muted)">(${stu.min.toFixed(1)}~${stu.max.toFixed(1)})</span>` : '미입력';
+    kpi.innerHTML = `
+      <div class="csat-kpi-box"><div class="k-lbl">내 기준 점수 (${metric === 'cum' ? '하위누백' : '4영역 환산'})</div><div class="k-val">${stuTxt}</div></div>
+      <div class="csat-kpi-box"><div class="k-lbl">필터 결과</div><div class="k-val">${rows.length.toLocaleString()}건</div></div>
+      <div class="csat-kpi-box"><div class="k-lbl">안전 · 적정</div><div class="k-val" style="color:#0F766E;">${bandCounts[1].toLocaleString()} · <span style="color:#B45309;">${bandCounts[2].toLocaleString()}</span></div></div>
+      <div class="csat-kpi-box"><div class="k-lbl">소신 · 도전</div><div class="k-val" style="color:#DC2626;">${bandCounts[3].toLocaleString()} · <span style="color:#7c3aed;">${bandCounts[4].toLocaleString()}</span></div></div>
+    `;
+  }
+
+  // Native SVG chart (top 24 matching rows)
+  p27RenderSvgChart(rows.slice(0, 24), stu, metric);
+
+  // Table rows
+  const tbody = document.getElementById('p27TableBody');
+  const shown = rows.slice(0, STATE.p27ShowLimit);
+  if (!shown.length) {
+    tbody.innerHTML = '<tr><td colspan="12" style="text-align:center;padding:24px;color:var(--text-muted);">조건에 맞는 모집단위가 없습니다. 필터를 조정해 주세요.</td></tr>';
+  } else {
+    tbody.innerHTML = shown.map(r => {
+      const d = r.d;
+      const tierHtml = d.tier === 'calibrated'
+        ? '<span class="p27-tier-cal">1계층</span>'
+        : '<span class="p27-tier-exp">2계층</span>';
+      const diffTxt = r.ev.diff != null ? `${r.ev.diff >= 0 ? '+' : ''}${r.ev.diff.toFixed(2)}` : '-';
+      const bm = p27GetBasisMeta(d);
+      const basisBadge = bm.isVariant
+        ? `<span class="p27-basis-var" title="${bm.detail}">${bm.group} · ${bm.relBadge}</span><span class="p27-basis-sub">${bm.detail}</span>`
+        : `<span class="p27-basis-std" title="${bm.detail}">${bm.group}</span>`;
+      return `<tr>
+        <td>${tierHtml}</td>
+        <td>${p27ResolveRegion(d)}</td>
+        <td><strong>${d.univ_name || '-'}</strong></td>
+        <td>${d.dept_name || '-'}${basisBadge}</td>
+        <td>${d.track || '-'}</td>
+        <td>${d.gun || '-'}</td>
+        <td class="num">${r.c50 != null ? r.c50.toFixed(2) : '-'}</td>
+        <td class="num" style="font-weight:900;color:var(--gold-deep);">${r.c70 != null ? r.c70.toFixed(2) : '-'}</td>
+        <td class="num">${r.c80 != null ? r.c80.toFixed(2) : '-'}</td>
+        <td class="num">${r.c90 != null ? r.c90.toFixed(2) : '-'}</td>
+        <td class="num">${diffTxt}</td>
+        <td><span class="badge ${r.ev.cls}">${r.ev.label}</span></td>
+      </tr>`;
+    }).join('');
+  }
+
+  const more = document.getElementById('p27MoreWrap');
+  if (more) {
+    if (rows.length > shown.length) {
+      more.innerHTML = `<button type="button" class="chip-btn" onclick="STATE.p27ShowLimit+=120;p27ApplyFilters(false);">+ 더 보기 (${shown.length.toLocaleString()} / ${rows.length.toLocaleString()}건 표시 중)</button>`;
+    } else {
+      more.innerHTML = rows.length ? `<span style="font-size:12px;color:var(--text-muted);">전체 ${rows.length.toLocaleString()}건 표시 완료</span>` : '';
+    }
+  }
+}
+
+function p27RenderSvgChart(items, stu, metric) {
+  const wrap = document.getElementById('p27SvgWrap');
+  if (!wrap) return;
+  if (!items.length) {
+    wrap.innerHTML = '<div style="padding:18px;text-align:center;color:var(--text-muted);font-size:12.5px;">표시할 모집단위가 없습니다.</div>';
+    return;
+  }
+  const vals = [];
+  items.forEach(r => {
+    [r.c50, r.c70, r.c80, r.c90].forEach(v => { if (v != null) vals.push(v); });
+  });
+  if (stu.min != null) vals.push(stu.min, stu.mid, stu.max);
+  const lo = Math.max(0, Math.floor(Math.min(...vals) - 2));
+  const hi = Math.min(100, Math.ceil(Math.max(...vals) + 2));
+  const span = Math.max(6, hi - lo);
+
+  const rowH = 24, pt = 34, pb = 28, pl = 190, pr = 28;
+  const W = 820, H = pt + pb + items.length * rowH;
+  const cw = W - pl - pr;
+  const xOf = v => pl + ((Math.max(lo, Math.min(hi, v)) - lo) / span) * cw;
+
+  const tickStep = span <= 14 ? 2 : span <= 30 ? 5 : 10;
+  let gridHtml = '';
+  for (let t = Math.ceil(lo / tickStep) * tickStep; t <= hi; t += tickStep) {
+    const xx = xOf(t);
+    gridHtml += `<line x1="${xx.toFixed(1)}" y1="${pt}" x2="${xx.toFixed(1)}" y2="${H-pb}" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/>
+      <text x="${xx.toFixed(1)}" y="${pt-8}" font-size="10" fill="var(--text-muted)" text-anchor="middle">${t}</text>`;
+  }
+
+  let stuLines = '';
+  if (stu.mid != null) {
+    stuLines = `
+      <line x1="${xOf(stu.min).toFixed(1)}" y1="${pt}" x2="${xOf(stu.min).toFixed(1)}" y2="${H-pb}" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3,2"/>
+      <line x1="${xOf(stu.mid).toFixed(1)}" y1="${pt-2}" x2="${xOf(stu.mid).toFixed(1)}" y2="${H-pb}" stroke="#F4B400" stroke-width="2.4"/>
+      <line x1="${xOf(stu.max).toFixed(1)}" y1="${pt}" x2="${xOf(stu.max).toFixed(1)}" y2="${H-pb}" stroke="#10b981" stroke-width="1.3" stroke-dasharray="3,2"/>
+      <text x="${xOf(stu.mid).toFixed(1)}" y="${H-10}" font-size="10.5" font-weight="900" fill="#B45309" text-anchor="middle">내 중간 ${stu.mid.toFixed(2)}</text>
+    `;
+  }
+
+  const barsHtml = items.map((r, i) => {
+    const cy = pt + i * rowH + rowH / 2;
+    const x90 = xOf(r.c90 ?? r.c70), x80 = xOf(r.c80 ?? r.c70), x70 = xOf(r.c70), x50 = xOf(r.c50 ?? r.c70);
+    const labelRaw = `${r.d.univ_name} · ${r.d.dept_name}`;
+    const label = labelRaw.length > 22 ? labelRaw.slice(0, 21) + '…' : labelRaw;
+    const dotCol = r.ev.tier === 1 ? '#0F766E' : r.ev.tier === 2 ? '#B45309' : r.ev.tier === 3 ? '#DC2626' : r.ev.tier === 4 ? '#7c3aed' : '#475569';
+    return `<line x1="${x90.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${x50.toFixed(1)}" y2="${cy.toFixed(1)}" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+      <line x1="${x80.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${x50.toFixed(1)}" y2="${cy.toFixed(1)}" stroke="${dotCol}" stroke-width="5" stroke-linecap="round" opacity="0.35"/>
+      <circle cx="${x70.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5" fill="${dotCol}" stroke="#fff" stroke-width="1.2"><title>${r.d.univ_name} ${r.d.dept_name} | 70%컷* ${r.c70.toFixed(2)} | ${p27GetBasisMeta(r.d).group} (${p27GetBasisMeta(r.d).relBadge}) | ${p27GetBasisMeta(r.d).detail}</title></circle>
+      <text x="${pl-8}" y="${(cy+3.5).toFixed(1)}" font-size="10.5" font-weight="700" fill="var(--text)" text-anchor="end">${label}</text>`;
+  }).join('');
+
+  wrap.innerHTML = `<svg id="p27PlacementSvg" viewBox="0 0 ${W} ${H}" width="100%" style="max-width:860px;display:block;margin:0 auto;" role="img" aria-label="2027 웹 배치표 50·70·80·90%컷 분포 차트">
+    ${gridHtml}
+    ${barsHtml}
+    ${stuLines}
+    <text x="${pl}" y="14" font-size="10.5" font-weight="800" fill="var(--text-sub)">${metric === 'cum' ? '하위누적백분위 (100점 근접)' : '4영역 환산 점수 (100점 만점)'} · 상위 24건 표시</text>
+  </svg>`;
+}
+
+
+// ===== v4.3.19 A4 3-PAGE PERSONALIZED BRIEF COUNSELING REPORT (?view=briefprint) =====
+async function renderBriefPrint2027() {
+  const mount = document.getElementById('briefPrintMount');
+  if (!mount) return;
+  const s = STATE.myScore || computeStudentScoreProfile({
+    kor: 88, math: 89, tam1: 86, tam2: 84, eng: '2', hist: '1',
+    korStd: 126, mathStd: 123, tam1Std: 61, tam2Std: 61,
+    tam1Subj: '생활과 윤리', tam2Subj: '사회·문화', track: '전체',
+    savedAt: new Date().toLocaleDateString('ko-KR')
+  });
+  const isSample = !STATE.myScore;
+  const nd = await loadCsatNativeData();
+  const strat = computeIntegratedSnipeStrategy(nd) || {
+    r_snipe_weighted: 1.00, label: '혼합·분산 전략', cls: 'snipe-navy',
+    desc: '동점자 · +1~2점 균형', subject_density: {}, flags: []
+  };
+  const depts = (STATE.pred2027Data && Array.isArray(STATE.pred2027Data.departments)) ? STATE.pred2027Data.departments : [];
+  const mid = getStudentEvalScore(s);
+  const sMax = s.boj?.max ?? mid;
+  const sMin = s.boj?.min ?? mid;
+
+  // Build candidate buckets from pred_2027_cuts_v4.json
+  const bSafe = [], bFit = [], bBold = [], bReach = [];
+  depts.forEach(d => {
+    const bc = d.boj_cuts || {};
+    if (bc.c70 == null) return;
+    const ev = evalScoreBand(mid, { pred_2027: bc.c70 });
+    const entry = { d, bc, ev };
+    if (ev.tier === 1 && ev.diff <= 6.0) bSafe.push(entry);
+    else if (ev.tier === 2) bFit.push(entry);
+    else if (ev.tier === 3) bBold.push(entry);
+    else if (ev.tier === 4) bReach.push(entry);
+  });
+  bSafe.sort((a,b) => a.ev.diff - b.ev.diff);
+  bFit.sort((a,b) => Math.abs(a.ev.diff) - Math.abs(b.ev.diff));
+  bBold.sort((a,b) => Math.abs(a.ev.diff) - Math.abs(b.ev.diff));
+  bReach.sort((a,b) => Math.abs(a.ev.diff) - Math.abs(b.ev.diff));
+
+  // Pick 6 balanced P1 summary rows (2 bold/reach + 2 fit + 2 safe)
+  const p1Rows = [
+    ...bBold.slice(0, 2).map(x => ({ ...x, role: '소신(도전)', tagCls: 'brief-tag-bold' })),
+    ...bFit.slice(0, 2).map(x => ({ ...x, role: '적정(주력)', tagCls: 'brief-tag-fit' })),
+    ...bSafe.slice(0, 2).map(x => ({ ...x, role: '안정(방어)', tagCls: 'brief-tag-safe' }))
+  ];
+
+  // Bubble chart SVG (P1): X = 70% cut, Y = 70->90 tail depth, color = role
+  const bItems = [...bSafe.slice(0, 6), ...bFit.slice(0, 6), ...bBold.slice(0, 6), ...bReach.slice(0, 5)];
+  const xVals = bItems.map(x => x.bc.c70).concat([sMin, mid, sMax]);
+  const xLo = Math.max(0, Math.floor(Math.min(...xVals) - 2));
+  const xHi = Math.min(100, Math.ceil(Math.max(...xVals) + 2));
+  const xSpan = Math.max(8, xHi - xLo);
+  const bx = v => 46 + ((v - xLo) / xSpan) * 590;
+  const tails = bItems.map(x => Math.max(0, (x.bc.c70 - (x.bc.c90 ?? x.bc.c70))));
+  const tHi = Math.max(4, Math.ceil(Math.max(...tails, 3) + 1));
+  const by = t => 148 - (t / tHi) * 120;
+  const bubbles = bItems.map((x, i) => {
+    const col = x.ev.tier === 1 ? '#0F766E' : x.ev.tier === 2 ? '#B45309' : x.ev.tier === 3 ? '#DC2626' : '#6D28D9';
+    const tail = Math.max(0, x.bc.c70 - (x.bc.c90 ?? x.bc.c70));
+    const r = x.d.tier === 'calibrated' ? 7 : 5.2;
+    return `<circle cx="${bx(x.bc.c70).toFixed(1)}" cy="${by(tail).toFixed(1)}" r="${r}" fill="${col}" opacity="0.78" stroke="#fff" stroke-width="1"/>`;
+  }).join('');
+  const bubbleSvg = `<svg viewBox="0 0 660 176" width="100%" style="display:block;" role="img" aria-label="후보 대학 버블 차트">
+    <line x1="46" y1="148" x2="636" y2="148" stroke="#94A3B8" stroke-width="1"/>
+    <line x1="46" y1="24" x2="46" y2="148" stroke="#94A3B8" stroke-width="1"/>
+    <line x1="${bx(mid).toFixed(1)}" y1="18" x2="${bx(mid).toFixed(1)}" y2="148" stroke="#F4B400" stroke-width="2.2"/>
+    <line x1="${bx(sMin).toFixed(1)}" y1="24" x2="${bx(sMin).toFixed(1)}" y2="148" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,2"/>
+    <line x1="${bx(sMax).toFixed(1)}" y1="24" x2="${bx(sMax).toFixed(1)}" y2="148" stroke="#10B981" stroke-width="1.2" stroke-dasharray="3,2"/>
+    ${bubbles}
+    <text x="${bx(mid).toFixed(1)}" y="13" font-size="9.5" font-weight="900" fill="#B45309" text-anchor="middle">내 중간 ${mid.toFixed(2)}</text>
+    <text x="340" y="169" font-size="9.5" font-weight="700" fill="#475569" text-anchor="middle">2027 예상 70%컷* (4영역 환산 점수 · 100점 만점)</text>
+    <text x="14" y="88" font-size="9" font-weight="700" fill="#475569" transform="rotate(-90 14 88)" text-anchor="middle">70→90% 꼬리폭(%p)</text>
+    <circle cx="485" cy="14" r="4" fill="#0F766E"/><text x="492" y="17" font-size="9" fill="#334155">안정</text>
+    <circle cx="525" cy="14" r="4" fill="#B45309"/><text x="532" y="17" font-size="9" fill="#334155">적정</text>
+    <circle cx="565" cy="14" r="4" fill="#DC2626"/><text x="572" y="17" font-size="9" fill="#334155">소신</text>
+    <circle cx="605" cy="14" r="4" fill="#6D28D9"/><text x="612" y="17" font-size="9" fill="#334155">도전</text>
+  </svg>`;
+
+  // P2 Chart 1: Variance Band SVG (selected top 8 fit/bold/safe depts around student mid)
+  const vItems = p1Rows.slice(0, 6);
+  const vxVals = vItems.flatMap(x => [x.bc.c90 ?? x.bc.c70, x.bc.c50 ?? x.bc.c70]).concat([sMin, sMax]);
+  const vxLo = Math.max(0, Math.floor(Math.min(...vxVals) - 2));
+  const vxHi = Math.min(100, Math.ceil(Math.max(...vxVals) + 2));
+  const vxSpan = Math.max(6, vxHi - vxLo);
+  const vx = v => 185 + ((v - vxLo) / vxSpan) * 450;
+  const vBars = vItems.map((x, i) => {
+    const cy = 28 + i * 24;
+    const nm = `${x.d.univ_name} ${x.d.dept_name}`;
+    const lbl = nm.length > 18 ? nm.slice(0, 17) + '…' : nm;
+    const col = x.ev.tier === 1 ? '#0F766E' : x.ev.tier === 2 ? '#B45309' : '#DC2626';
+    return `<line x1="${vx(x.bc.c90 ?? x.bc.c70).toFixed(1)}" y1="${cy}" x2="${vx(x.bc.c50 ?? x.bc.c70).toFixed(1)}" y2="${cy}" stroke="#CBD5E1" stroke-width="5" stroke-linecap="round"/>
+      <line x1="${vx(x.bc.c80 ?? x.bc.c70).toFixed(1)}" y1="${cy}" x2="${vx(x.bc.c50 ?? x.bc.c70).toFixed(1)}" y2="${cy}" stroke="${col}" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+      <circle cx="${vx(x.bc.c70).toFixed(1)}" cy="${cy}" r="4.5" fill="${col}" stroke="#fff" stroke-width="1.2"/>
+      <text x="176" y="${cy+3.5}" font-size="9.5" font-weight="700" fill="#1E293B" text-anchor="end">${lbl}</text>`;
+  }).join('');
+  const varSvg = `<svg viewBox="0 0 660 170" width="100%" style="display:block;" role="img" aria-label="변동폭 밴드 내 현재 위치">
+    <line x1="${vx(mid).toFixed(1)}" y1="14" x2="${vx(mid).toFixed(1)}" y2="158" stroke="#F4B400" stroke-width="2.4"/>
+    <text x="${vx(mid).toFixed(1)}" y="11" font-size="9" font-weight="900" fill="#B45309" text-anchor="middle">내 중간 ${mid.toFixed(2)}</text>
+    ${vBars}
+  </svg>`;
+
+  // P2 Chart 2: Subject Density Comparison Bar Chart (D_tie vs D_up2)
+  const sdKeys = ['kor', 'math', 'inq1', 'inq2'];
+  const sdLabels = { kor: '국어', math: '수학', inq1: '탐구 1', inq2: '탐구 2' };
+  const sdRows = sdKeys.map(k => ({ k, label: sdLabels[k], m: strat.subject_density?.[k] })).filter(x => x.m);
+  const maxD = Math.max(2.5, ...sdRows.flatMap(x => [x.m.d_tie_pct, x.m.d_up2_pct]));
+  const dBars = sdRows.map((x, i) => {
+    const cx = 110 + i * 145;
+    const h1 = (x.m.d_tie_pct / maxD) * 95;
+    const h2 = (x.m.d_up2_pct / maxD) * 95;
+    return `<rect x="${cx-24}" y="${(124-h1).toFixed(1)}" width="22" height="${h1.toFixed(1)}" rx="3" fill="#F4B400"/>
+      <text x="${cx-13}" y="${(119-h1).toFixed(1)}" font-size="8.5" font-weight="800" fill="#B45309" text-anchor="middle">${x.m.d_tie_pct.toFixed(2)}%</text>
+      <rect x="${cx+2}" y="${(124-h2).toFixed(1)}" width="22" height="${h2.toFixed(1)}" rx="3" fill="#0F766E"/>
+      <text x="${cx+13}" y="${(119-h2).toFixed(1)}" font-size="8.5" font-weight="800" fill="#0F766E" text-anchor="middle">${x.m.d_up2_pct.toFixed(2)}%</text>
+      <text x="${cx}" y="140" font-size="10" font-weight="800" fill="#1E293B" text-anchor="middle">${x.m.subject || x.label} (R=${x.m.ratio.toFixed(2)})</text>`;
+  }).join('');
+  const densSvg = `<svg viewBox="0 0 660 152" width="100%" style="display:block;" role="img" aria-label="과목별 동점자 vs +1~2점 밀도 비교">
+    <line x1="40" y1="124" x2="625" y2="124" stroke="#94A3B8" stroke-width="1"/>
+    ${dBars}
+    <rect x="440" y="6" width="10" height="10" rx="2" fill="#F4B400"/><text x="454" y="14" font-size="9" font-weight="700" fill="#334155">내 점수 동점자 밀도</text>
+    <rect x="546" y="6" width="10" height="10" rx="2" fill="#0F766E"/><text x="560" y="14" font-size="9" font-weight="700" fill="#334155">+1~2점 상단 밀도</text>
+  </svg>`;
+
+  // P3 Tail 80% challenge candidates (sort by deepest c70->c90 tail among reach/bold)
+  const tailCandidates = [...bReach, ...bBold]
+    .filter(x => x.bc.c80 != null && x.bc.c90 != null)
+    .sort((a,b) => (b.bc.c70 - b.bc.c90) - (a.bc.c70 - a.bc.c90))
+    .slice(0, 5);
+
+  // Pick gun-distinct 3-card execution combo
+  const pickGun = (arr, preferredGun) => arr.find(x => x.d.gun === preferredGun) || arr[0] || null;
+  const cardSafe = pickGun(bSafe, '가');
+  const cardBold = pickGun(bBold.length ? bBold : bReach, '나');
+  const cardFit = pickGun(bFit, '다');
+
+  const densTblRows = sdRows.map(x => `<tr>
+    <td><strong>${x.m.subject || x.label}</strong></td>
+    <td class="num">${x.m.std}점</td>
+    <td class="num">${x.m.d_tie_pct.toFixed(2)}%</td>
+    <td class="num">${x.m.d_up2_pct.toFixed(2)}%</td>
+    <td class="num"><strong>${x.m.ratio.toFixed(2)}</strong></td>
+    <td class="num">${Math.round(x.m.weight * 100)}%</td>
+    <td>${x.m.ratio >= 1.25 ? '상단 희소 · 상향 유리' : x.m.ratio >= 0.85 ? '동점·상단 균형' : '상단 밀집 · 저항 주의'}</td>
+  </tr>`).join('');
+
+  const p1BadgeCls = strat.cls;
+  mount.innerHTML = `
+    <!-- PAGE 1 -->
+    <div class="brief-page">
+      <div class="brief-head">
+        <div>
+          <div style="font-size:9.5px;font-weight:900;color:#B45309;">2027 정시 간략 상담 보고서 · ${isSample ? '샘플 성적 기준' : '내 성적 맞춤 출력'}</div>
+          <h3>내 성적 위치 진단 &amp; 원서 3장 배치 요약</h3>
+          <div class="brief-meta">국어 ${s.kor}${s.korStd ? `(${s.korStd})` : ''} · 수학 ${s.math}${s.mathStd ? `(${s.mathStd})` : ''} · 영어 ${s.eng}등급 · 탐구평균 ${s.tamAvg} (${s.tam1Subj} ${s.tam1} / ${s.tam2Subj} ${s.tam2})</div>
+        </div>
+        <span class="snipe-badge ${p1BadgeCls}" style="font-size:10.5px;padding:4px 10px;">${strat.label} · R=${strat.r_snipe_weighted.toFixed(2)}</span>
+      </div>
+      <div class="brief-kpi-row">
+        <div class="brief-kpi"><div class="bk-l">학생 점수 · 최대 (가장 유리)</div><div class="bk-v">${sMax.toFixed(2)}점</div><div class="bk-s">상위 강점 반영비 대학 기준</div></div>
+        <div class="brief-kpi"><div class="bk-l">학생 점수 · 중간 (적정/기준)</div><div class="bk-v">${mid.toFixed(2)}점</div><div class="bk-s">표준 4영역 환산 기준점</div></div>
+        <div class="brief-kpi"><div class="bk-l">학생 점수 · 최소 (가장 불리)</div><div class="bk-v">${sMin.toFixed(2)}점</div><div class="bk-s">불리 반영비 적용 하단</div></div>
+        <div class="brief-kpi"><div class="bk-l">2027 핵심 체크 플래그</div><div class="bk-v" style="font-size:12.5px;">영어 1등급 9.76%</div><div class="bk-s">${strat.flags.includes('ENG_GRADE1_CONGESTION') ? '동점 밀집 주의' : `적정 ${bFit.length} · 소신 ${bBold.length}건`}</div></div>
+      </div>
+      <h4>1. 후보 대학·학과 버블 차트 (4영역 환산 70%컷* vs 70→90% 추합 꼬리폭)</h4>
+      <div class="brief-chart-box">${bubbleSvg}</div>
+      <h4>2. 상·중·하(소신·적정·안정) 대표 배치 요약표 (pred_2027_cuts_v4.json 실시간)</h4>
+      <table class="brief-tbl">
+        <thead><tr><th>배치 구간</th><th>군</th><th>대학 · 모집단위</th><th>계층</th><th class="num">70%컷*</th><th class="num">80% 예상</th><th class="num">90% 꼬리</th><th class="num">내 점수 차</th></tr></thead>
+        <tbody>
+          ${p1Rows.map(x => `<tr>
+            <td><span class="brief-tag ${x.tagCls}">${x.role}</span></td>
+            <td>${x.d.gun || '-'}</td>
+            <td><strong>${x.d.univ_name}</strong> ${x.d.dept_name}</td>
+            <td>${x.d.tier === 'calibrated' ? '1계층' : '2계층'}</td>
+            <td class="num"><strong>${x.bc.c70.toFixed(2)}</strong></td>
+            <td class="num">${x.bc.c80 != null ? x.bc.c80.toFixed(2) : '-'}</td>
+            <td class="num">${x.bc.c90 != null ? x.bc.c90.toFixed(2) : '-'}</td>
+            <td class="num">${x.ev.diff >= 0 ? '+' : ''}${x.ev.diff.toFixed(2)}</td>
+          </tr>`).join('') || '<tr><td colspan="8" style="text-align:center;">후보 데이터를 불러오는 중입니다.</td></tr>'}
+        </tbody>
+      </table>
+      <div style="font-size:9.2px;color:#475569;margin-top:6px;">척도 안내: 70%컷*은 합격 확률 70%가 아니라 <strong>10명 중 7등 위치(상위 70% 등록선)</strong>입니다. 학생 점수 3단계(최대·중간·최소)는 대학 관점 상향·적정·안정과 엄격히 구분됩니다.</div>
+      <div class="brief-foot"><span>@JESUABY | www.jesuaby.com · 재수아비 이응TV (무단 재배포 금지)</span><span>1 / 3</span></div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="brief-page">
+      <div class="brief-head">
+        <div>
+          <div style="font-size:9.5px;font-weight:900;color:#B45309;">2027 정시 간략 상담 보고서 · 변동폭 &amp; 도수 밀도 진단</div>
+          <h3>3개년 변동폭 밴드 위치 &amp; 2027 수능 도수분포 밀도</h3>
+        </div>
+        <span class="snipe-badge ${p1BadgeCls}" style="font-size:10px;padding:3px 9px;">R=${strat.r_snipe_weighted.toFixed(2)}</span>
+      </div>
+      <h4>1. 주요 후보 모집단위 50~90% 변동폭 밴드 대비 내 중간점수(${mid.toFixed(2)}점) 위치</h4>
+      <div class="brief-chart-box">${varSvg}</div>
+      <h4>2. 2027 수능 과목별 동점자 밀도 vs +1~2점 상단 밀도 비교</h4>
+      <div class="brief-chart-box">${densSvg}</div>
+      <h4>표 2. 과목별 도수분포 밀도 지표 및 전략 판정 상세</h4>
+      <table class="brief-tbl">
+        <thead><tr><th>영역</th><th class="num">표준점수</th><th class="num">동점자 밀도</th><th class="num">+1~2점 밀도</th><th class="num">밀도 비율(R)</th><th class="num">반영 비중</th><th>전략 해석</th></tr></thead>
+        <tbody>
+          ${densTblRows}
+          <tr style="font-weight:900;background:#FEF9C3;">
+            <td>가중 종합</td><td class="num">−</td><td class="num">−</td><td class="num">−</td>
+            <td class="num">${strat.r_snipe_weighted.toFixed(2)}</td><td class="num">100%</td>
+            <td><strong>${strat.label}</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="rep-callout" style="font-size:10px;padding:7px 10px;"><strong>판정 해석:</strong> ${strat.desc}. R ≥ 1.25는 상향 스나이핑 우위, 0.85 ≤ R &lt; 1.25는 혼합·분산 전략, R &lt; 0.85는 동일 레벨 인기학과 우위로 기계적 판별합니다.</div>
+      <div class="brief-foot"><span>@JESUABY | www.jesuaby.com · 재수아비 이응TV (무단 재배포 금지)</span><span>2 / 3</span></div>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="brief-page">
+      <div class="brief-head">
+        <div>
+          <div style="font-size:9.5px;font-weight:900;color:#B45309;">2027 정시 간략 상담 보고서 · 꼬리 도전권 &amp; 실행안</div>
+          <h3>추가합격 꼬리(80% 이하) 도전권 선별 &amp; 원서 3장 실행안</h3>
+        </div>
+        <span class="rep-pg-badge" style="font-size:9.5px;">3 / 3</span>
+      </div>
+      <h4>표 3. 꼬리계수 실측 반영 80% 이하 도전·스나이핑 선별 후보 (pred_2027_cuts_v4.json)</h4>
+      <table class="brief-tbl">
+        <thead><tr><th>군</th><th>대학 · 모집단위</th><th>계층</th><th class="num">공식 70%*</th><th class="num">80% 예상</th><th class="num">90% 예상</th><th class="num">하방 폭</th><th>권장 판단</th></tr></thead>
+        <tbody>
+          ${tailCandidates.map(x => `<tr>
+            <td>${x.d.gun || '-'}</td>
+            <td><strong>${x.d.univ_name}</strong> ${x.d.dept_name}</td>
+            <td>${x.d.tier === 'calibrated' ? '1계층' : '2계층'}</td>
+            <td class="num">${x.bc.c70.toFixed(2)}</td>
+            <td class="num">${x.bc.c80.toFixed(2)}</td>
+            <td class="num"><strong>${x.bc.c90.toFixed(2)}</strong></td>
+            <td class="num" style="color:#DC2626;font-weight:800;">−${(x.bc.c70 - x.bc.c90).toFixed(2)}</td>
+            <td>${x.d.tier === 'expanded' ? '꼬리 확장 주의·도전' : '실측 표본 기반 도전'}</td>
+          </tr>`).join('') || '<tr><td colspan="8" style="text-align:center;">해당 점수대 꼬리 후보 없음</td></tr>'}
+        </tbody>
+      </table>
+      <h4>표 4. 최종 권장 가·나·다군 원서 3장 실행 조합 (참고안)</h4>
+      <table class="brief-tbl">
+        <thead><tr><th>모집군</th><th>추천 역할</th><th>선별 예시 (대학 · 학과)</th><th class="num">70%컷*</th><th>핵심 실행 체크포인트</th></tr></thead>
+        <tbody>
+          <tr><td><strong>가군</strong></td><td><span class="brief-tag brief-tag-safe">안정·방어</span></td><td>${cardSafe ? `<strong>${cardSafe.d.univ_name}</strong> ${cardSafe.d.dept_name}` : '적합 후보 탐색'}</td><td class="num">${cardSafe ? cardSafe.bc.c70.toFixed(2) : '-'}</td><td>최소점수(${sMin.toFixed(2)}) 여유 확보 · 방어축 고정</td></tr>
+          <tr><td><strong>나군</strong></td><td><span class="brief-tag brief-tag-bold">소신·스나이핑</span></td><td>${cardBold ? `<strong>${cardBold.d.univ_name}</strong> ${cardBold.d.dept_name}` : '적합 후보 탐색'}</td><td class="num">${cardBold ? cardBold.bc.c70.toFixed(2) : '-'}</td><td>충원율 ≥120%·80~90% 꼬리 구간 공략</td></tr>
+          <tr><td><strong>다군</strong></td><td><span class="brief-tag brief-tag-fit">적정·주력</span></td><td>${cardFit ? `<strong>${cardFit.d.univ_name}</strong> ${cardFit.d.dept_name}` : '적합 후보 탐색'}</td><td class="num">${cardFit ? cardFit.bc.c70.toFixed(2) : '-'}</td><td>마감 직전 실질경쟁률 확인 후 확정</td></tr>
+        </tbody>
+      </table>
+      <div class="yt-banner-box">
+        <div>
+          <strong>더 상세한 1:1 심층 풀상담은 유튜브 영상으로만 제공합니다</strong>
+          <span>본 PDF는 웹에서 즉시 열람·인쇄하는 간략 진단 요약본입니다. 모집단위별 과거 5개년 추합 시나리오, 대학별 환산 유불리 비교, 군별 최종 3장 확정 전략은 재수아비 이응TV(@Jesuaby) 심층 풀상담 영상에서 확인하세요.</span>
+        </div>
+        <div style="text-align:right;font-size:10px;color:#F4B400;font-weight:900;">실시간 진단 직행<br>www.jesuaby.com/?view=csatdist</div>
+      </div>
+      <div class="brief-disclaimer">
+        <strong>법적 표준 면책 고지:</strong> 본 간략 상담 보고서는 한국교육과정평가원 공식 채점결과(2024~2027학년도), 대학어디가·대학알리미 공시 자료 및 자체 통계 검증 모델을 기반으로 작성된 참고 자료입니다. 대학별 모집요강 변경, 최종 변환표준점수 적용, 실시간 경쟁률 및 지원자 성향에 따라 실제 합격 결과는 달라질 수 있으며, 최종 원서 접수 및 지원 전략 결정에 대한 책임은 전적으로 수험생과 학부모 본인에게 있습니다. 본 자료의 무단 복제·배포·상업적 이용을 금합니다.
+      </div>
+      <div class="brief-foot"><span>@JESUABY | www.jesuaby.com · 재수아비 이응TV (무단 재배포 금지)</span><span>3 / 3</span></div>
+    </div>
+  `;
 }
 
 window.JESUABY_CSAT_DIST_API = {
@@ -3283,7 +4376,7 @@ function renderScoreTierCardHtml(s) {
   if (!s || !s.boj || !s.cum) return '';
   const stdTxt = s.simpleStdSum !== null ? `${s.simpleStdSum.toFixed(0)}점` : '미입력';
   const predCnt = STATE.pred2027Data && Array.isArray(STATE.pred2027Data.departments) ? STATE.pred2027Data.departments.length : 0;
-  // 2027 예상컷 전체 평균 비교(보정백평/하위누백) — 70%컷은 상위 70% 등록선(10명 중 7등)
+  // 2027 예상컷 전체 평균 비교(4영역 환산/하위누백) — 70%컷은 상위 70% 등록선(10명 중 7등)
   let cutSvg = '';
   if (predCnt > 0) {
     const depts = STATE.pred2027Data.departments;
@@ -3430,6 +4523,8 @@ function saveMyScore() {
   renderMyReport();
   if (BUBBLE_STATE.initialized) updateBubbleView();
   if (typeof renderCsatStep4Panel === 'function') renderCsatStep4Panel();
+  if (typeof renderPlacement2027 === 'function') renderPlacement2027();
+  if (typeof renderBriefPrint2027 === 'function') renderBriefPrint2027();
   if (typeof renderCsatNativeChart === 'function' && STATE.csatNativeData) renderCsatNativeChart();
   switchView('myreport');
 }
@@ -5245,13 +6340,13 @@ function setPred27Metric(metric) {
 
 function renderPred27CandleView(area) {
   if (!STATE.pred2027Data || !Array.isArray(STATE.pred2027Data.departments) || !STATE.pred2027Data.departments.length) {
-    area.innerHTML = `<div class="candle-empty-guide">2027 예상컷 DB(pred_2027_cuts_v1.json)를 불러오는 중입니다...</div>`;
+    area.innerHTML = `<div class="candle-empty-guide">2027 예상컷 DB(pred_2027_cuts_v4.json)를 불러오는 중입니다...</div>`;
     return;
   }
   const allDepts = populatePred27Selectors();
   const metric = STATE.pred27Metric;
   const isCum = metric === 'cum';
-  const metricLabel = isCum ? '하위누적백분위 (100점 근접 상위권)' : '보정백평 (100점 만점)';
+  const metricLabel = isCum ? '하위누적백분위 (100점 근접 상위권)' : '4영역 환산 (100점 만점)';
   const selected = STATE.pred27Dept === '__ALL__'
     ? allDepts
     : allDepts.filter(d => String(d.dept_name) === STATE.pred27Dept);
@@ -5260,7 +6355,7 @@ function renderPred27CandleView(area) {
   const mini = document.getElementById('pred27ScoreMiniBadge');
   if (mini) {
     mini.innerHTML = stu
-      ? `내 점수 (${isCum ? '하위누백' : '보정백평'}): <span style="color:#10B981;">최대 ${stu.max.toFixed(2)}</span> · <span style="color:#D9A400;">중간 ${stu.mid.toFixed(2)}</span> · <span style="color:#64748B;">최소 ${stu.min.toFixed(2)}</span>`
+      ? `내 점수 (${isCum ? '하위누백' : '4영역 환산'}): <span style="color:#10B981;">최대 ${stu.max.toFixed(2)}</span> · <span style="color:#D9A400;">중간 ${stu.mid.toFixed(2)}</span> · <span style="color:#64748B;">최소 ${stu.min.toFixed(2)}</span>`
       : `<span style="color:var(--text-muted);">내 점수 미입력 — 입력 시 최대·중간·최소 수평 횡선 표시</span>`;
   }
 
@@ -5839,7 +6934,7 @@ const BUBBLE_STATE = {
   metric: 'quota',     // 'quota' (Stage 1)
   selectedUnivSlug: 'snu',
   regionFilter: 'ALL',
-  xMetric: 'boj',      // 'boj' (보정백평) | 'cum' (하위누적백분위)
+  xMetric: 'boj',      // 'boj' (4영역 환산) | 'cum' (하위누적백분위)
   focusField: 'ALL',   // 'ALL' | '인문' | '사회상경' | '자연' | '공학' | '의약' | '예체능'
   focusQuery: '',      // 대학·학과 키워드 포커스
   focusNearStudent: false,
@@ -6058,7 +7153,7 @@ function updateBubbleFocusStatus() {
   const nodes = BUBBLE_STATE.nodes || [];
   const total = nodes.length;
   const focused = nodes.filter(isNodeFocused).length;
-  const metricTxt = BUBBLE_STATE.xMetric === 'cum' ? '하위누적백분위' : '보정백평';
+  const metricTxt = BUBBLE_STATE.xMetric === 'cum' ? '하위누적백분위' : '4영역 환산';
   const predCnt = STATE.pred2027Data?.departments?.length || 0;
   const baseTxt = BUBBLE_STATE.unit === 'univ'
     ? `표시 ${total}개교 (2027 예상 70%컷* 연동 ${STATE.pred2027Data?.universities?.length || 0}개교·${predCnt}건)`
@@ -6413,7 +7508,7 @@ async function updateBubbleView() {
       excludedCnt = raw.length - kept.length;
       raw = kept;
     }
-    const mLbl = BUBBLE_STATE.xMetric === 'cum' ? '하위누적백분위(100점 근접 상위권)' : '보정백평(100점 만점)';
+    const mLbl = BUBBLE_STATE.xMetric === 'cum' ? '하위누적백분위(100점 근접 상위권)' : '4영역 환산(100점 만점)';
     subEl.textContent = BUBBLE_STATE.layout === 'beeswarm'
       ? `가로축: 2027 추정 합격선 ${mLbl} · 70%컷*=10명 중 7등 위치(상위 70% 등록선) · 클릭 시 대학 상세 이동`
       : '원 크기: 모집정원(면적 비례) · 색상: 권역별 · 원을 클릭하면 대학 상세로 이동합니다.';
@@ -6501,7 +7596,7 @@ async function updateBubbleView() {
       excludedCnt = raw.length - kept.length;
       raw = kept;
     }
-    const mLblD = BUBBLE_STATE.xMetric === 'cum' ? '하위누적백분위' : '보정백평';
+    const mLblD = BUBBLE_STATE.xMetric === 'cum' ? '하위누적백분위' : '4영역 환산';
     subEl.textContent = BUBBLE_STATE.layout === 'beeswarm'
       ? `${univMeta ? univMeta.name : '선택 대학'} 학과별 분포 · 가로축: 2027 추정 합격선 ${mLblD} (70%컷*=10명 중 7등)`
       : `${univMeta ? univMeta.name : '선택 대학'} 학과별 규모 · 색상: 계열`;
@@ -6632,7 +7727,7 @@ function drawBubbleFrame() {
     ctx.textAlign = 'right';
     const axCap = BUBBLE_STATE.xMetric === 'cum'
       ? '2027 추정 합격선 · 하위누적백분위 (100점 근접 상위권) →'
-      : '2027 추정 합격선 · 보정백평 (우측 상위권) →';
+      : '2027 추정 합격선 · 4영역 환산 (우측 상위권) →';
     ctx.fillText(axCap, W - ax.padR, H - 6);
   }
 
@@ -6799,7 +7894,7 @@ function showBubbleTooltip(n, px, py) {
   if (!tt || !stage || !n) return;
   const univName = BUBBLE_STATE.unit === 'univ' ? n.title : n.subtitle;
   const logoHtml = getUnivLogoHtml(n.slug, univName, n.color, 26);
-  const scoreLabel = BUBBLE_STATE.xMetric === 'cum' ? '2027 예상 70%컷* (하위누백)' : '2027 예상 70%컷* (보정백평)';
+  const scoreLabel = BUBBLE_STATE.xMetric === 'cum' ? '2027 예상 70%컷* (하위누백)' : '2027 예상 70%컷* (4영역 환산)';
   const scoreTxt = n.score !== null && Number.isFinite(n.score) ? `${n.score.toFixed(2)}` : '집계 보류';
   const bothTxt = (n.scoreBoj != null && n.scoreCum != null) ? `보정 ${n.scoreBoj.toFixed(2)} · 하위누백 ${n.scoreCum.toFixed(2)}` : scoreTxt;
   const rows = [];
@@ -6817,6 +7912,13 @@ function showBubbleTooltip(n, px, py) {
     rows.push(`<div class="bubble-tt-row"><span>${scoreLabel}</span><b>${scoreTxt}</b></div>`);
     rows.push(`<div class="bubble-tt-row"><span>70%컷* 의미</span><b>10명 중 7등 위치</b></div>`);
     rows.push(`<div class="bubble-tt-row"><span>두 지표 병기</span><b>${bothTxt}</b></div>`);
+  }
+  const bBasis = p27GetUnivBasisMeta(univName);
+  if (bBasis) {
+    rows.push(`<div class="bubble-tt-row"><span>반영기준</span><b>${bBasis.group} (${bBasis.relBadge})</b></div>`);
+    if (bBasis.isVariant) {
+      rows.push(`<div class="bubble-tt-row"><span>보정·캡</span><b>${bBasis.detail}</b></div>`);
+    }
   }
   tt.innerHTML = `<div class="bubble-tt-head">${logoHtml}<span>${n.title}</span></div>${rows.join('')}`;
   tt.style.display = 'block';
