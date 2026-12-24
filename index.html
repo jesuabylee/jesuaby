@@ -2083,7 +2083,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
           <h2 style="margin:0;">2027 웹 배치표</h2>
           <span id="p27TotalBadge" class="wr-year-badge"><span data-univ-count="pred_total">162</span>개교 · <span data-univ-count="pred_records">4,272</span>건 (1·2계층 하이브리드)</span>
         </div>
-        <div class="sub">순수 수능 일반·계약 모집단위 4,258건의 2027 예상 50·70·80·90%컷*을 내 성적 기준선과 실시간 대조합니다. (JSON 탑재 자체 차트 · 70%컷* = 최종 등록자 10명 중 7등 위치)</div>
+        <div class="sub">순수 수능 일반·계약 모집단위 <span data-univ-count="pred_records">4,272</span>건의 2027 예상 50·70·80·90%컷*을 내 성적 기준선과 실시간 대조합니다. (JSON 탑재 자체 차트 · 70%컷* = 최종 등록자 10명 중 7등 위치)</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button type="button" class="chip-btn" onclick="openScoreModal()">🎯 내 성적통지표 입력</button>
@@ -2213,7 +2213,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
         <div class="rep-kpi-card"><div class="rk-lbl">실측 검증 표본</div><div class="rk-val">630건</div><div class="rk-sub">편향보정 후 적중률 80.8%</div></div>
         <div class="rep-kpi-card"><div class="rk-lbl">주요 16개교 정합성</div><div class="rk-val">81.3%</div><div class="rk-sub">13/16개교 적정~도전 적중</div></div>
         <div class="rep-kpi-card"><div class="rk-lbl">추합 꼬리 실측 규모</div><div class="rk-val">438학과</div><div class="rk-sub">유효표본 8,249건 검증</div></div>
-        <div class="rep-kpi-card"><div class="rk-lbl">2027 예상컷 확장</div><div class="rk-val"><span data-univ-count="pred_total">162</span>개교</div><div class="rk-sub">총 4,258건 · 오류 0건</div></div>
+        <div class="rep-kpi-card"><div class="rk-lbl">2027 예상컷 확장</div><div class="rk-val"><span data-univ-count="pred_total">162</span>개교</div><div class="rk-sub">총 <span data-univ-count="pred_records">4,272</span>건 · 오류 0건</div></div>
       </div>
       <h3 style="margin:14px 0 8px;font-size:15px;">이 리포트가 증명하는 4가지 정시 핵심 원칙</h3>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;">
@@ -2575,7 +2575,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
 <div id="candleTooltip" class="candle-tooltip" role="tooltip"></div>
 
 <script>
-const JESUABY_VER = '4324';
+const JESUABY_VER = '4325';
 const vUrl = (p) => p.includes('?') ? p : `${p}?v=${JESUABY_VER}`;
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.getRegistrations()
@@ -2853,7 +2853,7 @@ function renderV42StatusBar() {
     : '⏳ 12/30~1/3 수시이월 자동 연동 대기';
   const predCnt = STATE.pred2027Data && Array.isArray(STATE.pred2027Data.departments) ? STATE.pred2027Data.departments.length : 0;
   const predTxt = predCnt > 0
-    ? `✅ 2027 예상컷 DB 탑재 (${STATE.pred2027Data.universities.length}개교 · ${predCnt.toLocaleString()}건)`
+    ? `✅ 2027 예상컷 DB 탑재 (${(STATE.pred2027Data?.metadata?.calibrated_univ_count || STATE.pred2027Data.universities.length)}개교 · ${predCnt.toLocaleString()}건)`
     : '⏳ 2027 예상컷 DB 대기';
   el.innerHTML = `${predTxt} <span style="color:var(--text-muted);margin:0 6px;">|</span> ${bpTxt} <span style="color:var(--text-muted);margin:0 6px;">|</span> ${coTxt}`;
   if (ctrl) ctrl.style.display = bpCnt > 0 ? 'flex' : 'none';
@@ -7156,7 +7156,7 @@ function updateBubbleFocusStatus() {
   const metricTxt = BUBBLE_STATE.xMetric === 'cum' ? '하위누적백분위' : '4영역 환산';
   const predCnt = STATE.pred2027Data?.departments?.length || 0;
   const baseTxt = BUBBLE_STATE.unit === 'univ'
-    ? `표시 ${total}개교 (2027 예상 70%컷* 연동 ${STATE.pred2027Data?.universities?.length || 0}개교·${predCnt}건)`
+    ? `표시 ${total}개교 (2027 예상 70%컷* 연동 ${(STATE.pred2027Data?.metadata?.calibrated_univ_count || STATE.pred2027Data?.universities?.length || 0)}개교·${predCnt}건)`
     : `표시 ${total}개 학과`;
   const focusTxt = isBubbleFocusActive() ? ` · 포커스 ${focused}건` : '';
   statusEl.textContent = `${baseTxt}${focusTxt} · X축: ${metricTxt} (70%컷* = 10명 중 7등 위치)`;
