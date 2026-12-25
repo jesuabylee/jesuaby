@@ -2174,7 +2174,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
     </div>
     <div id="p27MoreWrap" style="text-align:center;margin:12px 0;"></div>
     <div style="font-size:11px;color:var(--text-muted);margin-top:8px;">
-      ※ 출처: 대학어디가·대학알리미 공시 및 자체 검증 모델 기반 <code>pred_2027_cuts_v8.json</code> (<span data-univ-count="pred_total">162</span>개교 · <span data-univ-count="pred_records">4,272</span>건). 학생 점수 3단계(최대·중간·최소)는 대학 관점의 상향·적정·안정과 엄격히 구분되며, 본 표는 참고용 자료로 최종 지원 결정 책임은 수험생·학부모 본인에게 있습니다.
+      ※ 출처: 대학어디가·대학알리미 공시 및 자체 검증 모델 기반 <code>pred_2027_cuts_v9.json</code> (<span data-univ-count="pred_total">162</span>개교 · <span data-univ-count="pred_records">4,272</span>건). 학생 점수 3단계(최대·중간·최소)는 대학 관점의 상향·적정·안정과 엄격히 구분되며, 본 표는 참고용 자료로 최종 지원 결정 책임은 수험생·학부모 본인에게 있습니다.
     </div>
   </section>
 
@@ -2377,7 +2377,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
     <div class="rep-sticky-bar no-print">
       <div>
         <strong style="font-size:13.5px;">🖨️ 2027 정시 간략 상담 보고서 (A4 3쪽 정량 분할)</strong>
-        <span style="font-size:11.5px;color:var(--text-muted);margin-left:8px;">내 성적 + pred_2027_cuts_v8.json + 도수분포 전략 배지 실시간 생성</span>
+        <span style="font-size:11.5px;color:var(--text-muted);margin-left:8px;">내 성적 + pred_2027_cuts_v9.json + 도수분포 전략 배지 실시간 생성</span>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
         <button type="button" class="chip-btn" style="font-size:12px;" onclick="openScoreModal()">🎯 성적 수정</button>
@@ -2575,7 +2575,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
 <div id="candleTooltip" class="candle-tooltip" role="tooltip"></div>
 
 <script>
-const JESUABY_VER = '4325';
+const JESUABY_VER = '4327';
 const vUrl = (p) => p.includes('?') ? p : `${p}?v=${JESUABY_VER}`;
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.getRegistrations()
@@ -2808,7 +2808,7 @@ async function loadV42Datasets() {
   const [bp, co, pred27] = await Promise.all([
     safeFetchOptionalJson('data/v42_byeonpyo_filter.json', 'byeonpyoData'),
     safeFetchOptionalJson('data/carryover_2027.json', 'carryoverData'),
-    safeFetchOptionalJson('data/pred_2027_cuts_v8.json', 'pred2027Data')
+    safeFetchOptionalJson('data/pred_2027_cuts_v9.json', 'pred2027Data')
   ]);
   STATE.byeonpyoData = bp;
   STATE.byeonpyoMap = {};
@@ -3648,7 +3648,7 @@ function renderSnipeStrategyBarHtml(strat, extraRightHtml) {
 STATE.p27Filtered = [];
 STATE.p27ShowLimit = 80;
 
-// v4.3.20: 대학명 정규화 기반 권역 매핑 (pred_2027_cuts_v8.json 원본 보존)
+// v4.3.20: 대학명 정규화 기반 권역 매핑 (pred_2027_cuts_v9.json 원본 보존)
 const P27_UNIV_REGION_NORM = {"seoul":"서울권","서울":"서울권","korea":"서울권","고려":"충청권","skku":"서울권","성균관":"서울권","yonsei":"서울권","연세":"강원권","hanyang":"서울권","한양":"경기권","cau":"서울권","중앙":"서울권","sogang":"서울권","서강":"서울권","ewha":"서울권","이화여":"서울권","khu":"서울권","경희":"서울권","hufs":"서울권","hufs_global":"경기권","한국외":"서울권","한국외국어대학교(서울)":"서울권","한국외국어대학교(글로벌)":"경기권","konkuk":"서울권","건국":"충청권","uos":"서울권","서울시립":"서울권","dongguk":"서울권","동국":"영남권","gachon":"경기권","가천":"경기권","seoultech":"서울권","서울과기":"서울권","kookmin":"서울권","국민":"서울권","ajou":"경기권","아주":"경기권","hongik":"서울권","홍익":"충청권","ssu":"서울권","숭실":"서울권","inha":"경기권","인하":"경기권","sejong":"서울권","세종":"서울권","kau":"경기권","한국항공":"경기권","sookmyung":"서울권","숙명여":"서울권","knu":"영남권","경북":"영남권","kw":"서울권","광운":"서울권","dankook":"경기권","단국":"충청권","hanyang_erica":"경기권","sungshin":"서울권","성신여":"서울권","myongji":"경기권","명지":"서울권","sangmyung":"서울권","상명":"충청권","incheon":"경기권","인천":"경기권","cnu":"충청권","충남":"충청권","dongduk":"서울권","동덕여":"서울권","swu":"서울권","서울여":"서울권","cbnu":"충청권","충북":"충청권","syu":"서울권","삼육":"서울권","tukorea":"경기권","한국공학":"경기권","duksung":"서울권","덕성여":"서울권","jbnu":"호남권","전북":"호남권","korea_sejong":"충청권","suwon":"경기권","수원":"경기권","hansung":"서울권","한성":"서울권","kangnam":"경기권","강남":"경기권","u_90ec68":"강원권","한림":"강원권","u_2bf595":"경기권","대진":"경기권","gnu":"영남권","경상국립":"영남권","sch":"충청권","순천향":"충청권","yonsei_mirae":"강원권","u_93a649":"호남권","제주":"호남권","u_64626c":"영남권","계명":"영남권","u_98d00a":"영남권","u_273baa":"서울권","감리교신학":"서울권","u_5160c8":"서울권","강서":"서울권","u_e639fd":"서울권","경기":"경기권","u_42f046":"서울권","u_d97a6d":"서울권","서경":"서울권","u_236166":"서울권","서울교육":"서울권","u_c5b6de":"서울권","서울기독":"서울권","u_0cc8f3":"서울권","서울한영":"서울권","u_5fe870":"서울권","성공회":"서울권","u_3ade41":"서울권","장로회신학":"서울권","u_9c66e6":"서울권","한국성서":"서울권","u_95134d":"경기권","가톨릭":"경기권","u_a3d6c9":"경기권","u_029a0c":"경기권","경동":"경기권","u_ac8c42":"경기권","루터":"경기권","u_80f72f":"경기권","서울신학":"경기권","u_92079e":"경기권","서울장신":"경기권","u_c1b82c":"경기권","성결":"경기권","u_dbaf0a":"경기권","신한":"경기권","u_f74b48":"경기권","신한대학교":"경기권","u_287f0e":"경기권","안양":"경기권","u_3a45b6":"경기권","용인":"경기권","u_52c7e5":"경기권","중앙대학교(다빈치/안성)":"경기권","u_7b8a60":"경기권","차의과학":"경기권","u_90e43a":"경기권","한경국립":"경기권","u_3ad3a0":"경기권","한세":"경기권","u_d62476":"경기권","한신":"경기권","u_730c2f":"경기권","협성":"경기권","u_a0154a":"경기권","화성의과학":"경기권","u_f2d708":"충청권","가톨릭꽃동네":"충청권","u_961264":"충청권","u_f6d4ea":"충청권","건양":"충청권","u_3d88c5":"충청권","u_e1bbe0":"충청권","공주교육":"충청권","u_36175c":"충청권","국립공주":"충청권","u_88dea9":"충청권","국립한국교통":"충청권","u_ca4a13":"충청권","극동":"충청권","u_e87e4e":"충청권","금강":"충청권","u_2eb99c":"충청권","나사렛":"충청권","u_da56de":"충청권","남서울":"충청권","u_c98d85":"충청권","u_e28668":"충청권","대전":"충청권","u_044486":"충청권","목원":"충청권","u_f1afd1":"충청권","백석":"충청권","u_9de80c":"충청권","u_d5c57c":"충청권","서원":"충청권","u_b67c3f":"충청권","선문":"충청권","u_97a5c0":"충청권","세명":"충청권","u_5733b9":"충청권","우송":"충청권","u_ffbca2":"충청권","유원":"충청권","u_0a02e3":"충청권","을지":"충청권","u_b7d8e8":"충청권","중부":"충청권","u_1f45bd":"충청권","중원":"충청권","u_b04cea":"충청권","청운":"충청권","u_3cf68a":"충청권","청주교육":"충청권","u_eed60c":"충청권","청주":"충청권","u_6edd0c":"충청권","한국교원":"충청권","u_4879fb":"충청권","한국기술교육":"충청권","u_f602b2":"충청권","한남":"충청권","u_ebd3de":"충청권","한밭":"충청권","u_600f5a":"충청권","한서":"충청권","u_daf0e3":"충청권","u_fb1315":"영남권","가야":"영남권","u_9624b7":"영남권","경남":"영남권","u_dc2990":"영남권","경성":"영남권","u_3703dd":"영남권","경운":"영남권","u_2d8e37":"영남권","경일":"영남권","u_aa3a1a":"영남권","고신":"영남권","u_df09bb":"영남권","국립경국":"영남권","u_528241":"영남권","국립금오공과":"영남권","u_824eb4":"영남권","국립부경":"영남권","u_ed6d8f":"영남권","국립창원":"영남권","u_6e4ce4":"영남권","국립한국해양":"영남권","u_7c7ba5":"영남권","김천":"영남권","u_e53cdc":"영남권","대구가톨릭":"영남권","u_7ef3bd":"영남권","대구교육":"영남권","u_36beab":"영남권","대구":"영남권","u_bb6431":"영남권","대구한의":"영남권","u_67c801":"영남권","동명":"영남권","u_f82416":"영남권","동서":"영남권","u_e729ea":"영남권","동아":"영남권","u_ff5d21":"영남권","동양":"영남권","u_ea327c":"영남권","동의":"영남권","u_6c58c1":"영남권","부산가톨릭":"영남권","u_51a496":"영남권","부산교육":"영남권","u_d7f9c5":"영남권","부산":"영남권","u_7c89a5":"영남권","부산외국어":"영남권","u_51adb2":"영남권","신라":"영남권","u_1c0d71":"영남권","영남":"영남권","u_de0dd3":"영남권","울산":"영남권","u_6f16a3":"영남권","위덕":"영남권","u_65e6aa":"영남권","인제":"영남권","u_ebb692":"영남권","창신":"영남권","u_1866fd":"영남권","한동":"영남권","u_662727":"호남권","광주교육":"호남권","u_e7babc":"호남권","광주":"호남권","u_ad6d77":"호남권","광주여자":"호남권","u_ea8f7c":"호남권","국립군산":"호남권","u_a548e6":"호남권","국립목포":"호남권","u_383db8":"호남권","국립목포해양":"호남권","u_88f318":"호남권","국립순천":"호남권","u_194481":"호남권","동신":"호남권","u_a959af":"호남권","목포가톨릭":"호남권","u_930b15":"호남권","예수":"호남권","u_b1cee5":"호남권","우석":"호남권","u_623270":"호남권","원광":"호남권","u_e6b7bf":"호남권","전남":"호남권","u_f1059a":"호남권","u_e56e20":"호남권","전주":"호남권","u_5e5ccd":"호남권","조선":"호남권","u_bb2d6f":"호남권","초당":"호남권","u_7f6be0":"호남권","호남":"호남권","u_288109":"강원권","가톨릭관동":"강원권","u_85c852":"강원권","강원":"강원권","u_6dc437":"강원권","u_414823":"강원권","상지":"강원권","u_9cc313":"강원권","한라":"강원권"};
 function p27NormUnivKey(name) {
   return String(name || '').replace(/\(.*?\)/g, '').replace(/대학교$/g, '').replace(/대$/g, '').trim();
@@ -3738,7 +3738,7 @@ async function renderPlacement2027() {
   }
   const pred = STATE.pred2027Data;
   if (!pred || !Array.isArray(pred.departments) || !pred.departments.length) {
-    document.getElementById('p27TableBody').innerHTML = '<tr><td colspan="12" style="text-align:center;padding:24px;color:var(--text-muted);">2027 배치표 데이터(pred_2027_cuts_v8.json)를 불러오는 중입니다...</td></tr>';
+    document.getElementById('p27TableBody').innerHTML = '<tr><td colspan="12" style="text-align:center;padding:24px;color:var(--text-muted);">2027 배치표 데이터(pred_2027_cuts_v9.json)를 불러오는 중입니다...</td></tr>';
     return;
   }
   if (totalBadge) {
@@ -3941,7 +3941,7 @@ async function renderBriefPrint2027() {
   const sMax = s.boj?.max ?? mid;
   const sMin = s.boj?.min ?? mid;
 
-  // Build candidate buckets from pred_2027_cuts_v8.json
+  // Build candidate buckets from pred_2027_cuts_v9.json
   const bSafe = [], bFit = [], bBold = [], bReach = [];
   depts.forEach(d => {
     const bc = d.boj_cuts || {};
@@ -4084,7 +4084,7 @@ async function renderBriefPrint2027() {
       </div>
       <h4>1. 후보 대학·학과 버블 차트 (4영역 환산 70%컷* vs 70→90% 추합 꼬리폭)</h4>
       <div class="brief-chart-box">${bubbleSvg}</div>
-      <h4>2. 상·중·하(소신·적정·안정) 대표 배치 요약표 (pred_2027_cuts_v8.json 실시간)</h4>
+      <h4>2. 상·중·하(소신·적정·안정) 대표 배치 요약표 (pred_2027_cuts_v9.json 실시간)</h4>
       <table class="brief-tbl">
         <thead><tr><th>배치 구간</th><th>군</th><th>대학 · 모집단위</th><th>계층</th><th class="num">70%컷*</th><th class="num">80% 예상</th><th class="num">90% 꼬리</th><th class="num">내 점수 차</th></tr></thead>
         <tbody>
@@ -4142,7 +4142,7 @@ async function renderBriefPrint2027() {
         </div>
         <span class="rep-pg-badge" style="font-size:9.5px;">3 / 3</span>
       </div>
-      <h4>표 3. 꼬리계수 실측 반영 80% 이하 도전·스나이핑 선별 후보 (pred_2027_cuts_v8.json)</h4>
+      <h4>표 3. 꼬리계수 실측 반영 80% 이하 도전·스나이핑 선별 후보 (pred_2027_cuts_v9.json)</h4>
       <table class="brief-tbl">
         <thead><tr><th>군</th><th>대학 · 모집단위</th><th>계층</th><th class="num">공식 70%*</th><th class="num">80% 예상</th><th class="num">90% 예상</th><th class="num">하방 폭</th><th>권장 판단</th></tr></thead>
         <tbody>
@@ -6267,7 +6267,7 @@ function computePred27ChartGeometry(records, metric, stuLines, svgH) {
   records.forEach(r => {
     const c = isCum ? r.cum_cuts : r.boj_cuts;
     if (!c) return;
-    ['c50', 'c70', 'c80', 'c90'].forEach(k => {
+    ['c_top', 'c50', 'c70', 'c80', 'c90', 'c95', 'c100'].forEach(k => {
       const v = Number(c[k]);
       if (Number.isFinite(v)) vals.push(v);
     });
@@ -6338,9 +6338,17 @@ function setPred27Metric(metric) {
   if (area) renderPred27CandleView(area);
 }
 
+function getPred27CandleTierInfo(cm) {
+  const t = (cm && cm.tier) ? String(cm.tier).toUpperCase() : '';
+  if (t === 'T1') return { code: 'T1', label: '정밀실측', badge: (cm && cm.badge) || '①', color: '#10B981', bg: 'rgba(16,185,129,0.14)', border: 'rgba(16,185,129,0.45)', desc: '다수 실제 합격·불합격 표본 기반 정밀 산출' };
+  if (t === 'T2') return { code: 'T2', label: '준실측', badge: (cm && cm.badge) || '③', color: '#38BDF8', bg: 'rgba(56,189,248,0.14)', border: 'rgba(56,189,248,0.45)', desc: '공식 입결 및 유사 분포 결합 산출' };
+  if (t === 'T3') return { code: 'T3', label: '통계추정', badge: (cm && cm.badge) || '④', color: '#F59E0B', bg: 'rgba(245,158,11,0.14)', border: 'rgba(245,158,11,0.45)', desc: '과거 추이 및 대학 기준선 통계 추정' };
+  return { code: '-', label: '참고', badge: '', color: '#94A3B8', bg: 'rgba(148,163,184,0.12)', border: 'rgba(148,163,184,0.35)', desc: '기본 참고 구간' };
+}
+
 function renderPred27CandleView(area) {
   if (!STATE.pred2027Data || !Array.isArray(STATE.pred2027Data.departments) || !STATE.pred2027Data.departments.length) {
-    area.innerHTML = `<div class="candle-empty-guide">2027 예상컷 DB(pred_2027_cuts_v8.json)를 불러오는 중입니다...</div>`;
+    area.innerHTML = `<div class="candle-empty-guide">2027 예상컷 DB(pred_2027_cuts_v9.json)를 불러오는 중입니다...</div>`;
     return;
   }
   const allDepts = populatePred27Selectors();
@@ -6360,11 +6368,11 @@ function renderPred27CandleView(area) {
   }
 
   const isSingle = selected.length === 1;
-  const svgH = isSingle ? 330 : 360;
+  const svgH = isSingle ? 380 : 370;
   const padL = 50;
-  const padR = 132;
-  const colW = isSingle ? 190 : 88;
-  const plotW = Math.max(isSingle ? 240 : 320, selected.length * colW);
+  const padR = isSingle ? 210 : 132;
+  const colW = isSingle ? 210 : 92;
+  const plotW = Math.max(isSingle ? 260 : 340, selected.length * colW);
   const svgW = padL + plotW + padR;
   const geo = computePred27ChartGeometry(selected, metric, stu, svgH);
 
@@ -6381,24 +6389,84 @@ function renderPred27CandleView(area) {
       <text x="${padL - 8}" y="${(Number(y) + 3.5).toFixed(1)}" font-size="11" fill="#94A3B8" text-anchor="end">${t.toFixed(1)}</text>`;
   }).join('');
 
-  // Candles (50·70·80·90% cuts)
+  // Candles (c_top · 50 · 70 · 80 · 90 · 95 · c100) + candle_meta reliability tooltip
   const candlesSvg = selected.map((d, i) => {
     const cuts = isCum ? d.cum_cuts : d.boj_cuts;
     const c50 = Number(cuts.c50), c70 = Number(cuts.c70), c80 = Number(cuts.c80), c90 = Number(cuts.c90);
+    const hasTop = cuts.c_top != null && Number.isFinite(Number(cuts.c_top));
+    const has95 = cuts.c95 != null && Number.isFinite(Number(cuts.c95));
+    const has100 = cuts.c100 != null && Number.isFinite(Number(cuts.c100));
+    const cTop = hasTop ? Number(cuts.c_top) : c50;
+    const c95 = has95 ? Number(cuts.c95) : null;
+    const c100 = has100 ? Number(cuts.c100) : c90;
+
+    const cm = d.candle_meta || {};
+    const ti = getPred27CandleTierInfo(cm);
+    const spreadVal = (cm.spread != null && !isCum) ? Number(cm.spread) : Math.max(0, cTop - c100);
+    const tooltipLines = [
+      `${d.univ_name || STATE.pred27Univ} · ${d.dept_name} [${d.track || '-'} · ${d.gun || '-'}]`,
+      `신뢰도: ${ti.code}(${ti.label}) — ${ti.desc}`,
+      hasTop ? `상단(최고) ${cTop.toFixed(2)}` : null,
+      `50%컷 ${c50.toFixed(2)}`,
+      `70%컷* ${c70.toFixed(2)} (상위 70% 등록선)`,
+      `80%컷 ${c80.toFixed(2)}`,
+      `90%컷 ${c90.toFixed(2)}`,
+      has95 ? `95%컷 ${c95.toFixed(2)}` : null,
+      has100 ? `100%컷(최저 문닫기) ${c100.toFixed(2)}` : null,
+      `전체 폭: ${spreadVal.toFixed(2)}점`
+    ].filter(Boolean).join('\n');
+
     const cx = padL + i * colW + colW / 2;
-    const boxW = isSingle ? 58 : 30;
-    const y50 = geo.yOf(c50), y70 = geo.yOf(c70), y80 = geo.yOf(c80), y90 = geo.yOf(c90);
+    const boxW = isSingle ? 60 : 30;
+    const yTop = geo.yOf(cTop), y50 = geo.yOf(c50), y70 = geo.yOf(c70), y80 = geo.yOf(c80), y90 = geo.yOf(c90);
+    const y95 = has95 ? geo.yOf(c95) : null;
+    const y100 = geo.yOf(c100);
     const shortDept = String(d.dept_name || '').length > (isSingle ? 16 : 7)
       ? String(d.dept_name).slice(0, isSingle ? 16 : 6) + '…'
       : String(d.dept_name || '');
-    const cut70Label = isSingle
-      ? `<text x="${cx + boxW / 2 + 10}" y="${(y50 + 4).toFixed(1)}" font-size="11" fill="#CBD5E1" font-weight="700">50%컷 ${c50.toFixed(2)}</text>
-         <text x="${cx + boxW / 2 + 10}" y="${(y70 + 4).toFixed(1)}" font-size="11.5" fill="#38BDF8" font-weight="900">70%컷* ${c70.toFixed(2)} (10명 중 7등)</text>
-         <text x="${cx + boxW / 2 + 10}" y="${(y80 + 4).toFixed(1)}" font-size="11" fill="#CBD5E1" font-weight="700">80%컷 ${c80.toFixed(2)}</text>
-         <text x="${cx + boxW / 2 + 10}" y="${(y90 + 4).toFixed(1)}" font-size="11" fill="#94A3B8" font-weight="700">90%컷 ${c90.toFixed(2)}</text>`
-      : `<text x="${cx}" y="${(y70 - 8).toFixed(1)}" font-size="9.5" fill="#38BDF8" font-weight="800" text-anchor="middle">${c70.toFixed(1)}</text>`;
+
+    let labelsSvg = '';
+    if (isSingle) {
+      const items = [];
+      if (hasTop && Math.abs(cTop - c50) > 0.005) {
+        items.push({ y: yTop, ly: yTop, text: `상단(최고) ${cTop.toFixed(2)}`, color: '#10B981', size: 11, weight: 800 });
+      }
+      items.push({ y: y50, ly: y50, text: hasTop && Math.abs(cTop - c50) <= 0.005 ? `상단/50% ${c50.toFixed(2)}` : `50%컷 ${c50.toFixed(2)}`, color: '#CBD5E1', size: 11, weight: 700 });
+      items.push({ y: y70, ly: y70, text: `70%컷* ${c70.toFixed(2)} (상위 70% 등록선)`, color: '#38BDF8', size: 11.5, weight: 900 });
+      items.push({ y: y80, ly: y80, text: `80%컷 ${c80.toFixed(2)}`, color: '#CBD5E1', size: 10.5, weight: 700 });
+      items.push({ y: y90, ly: y90, text: `90%컷 ${c90.toFixed(2)}`, color: '#94A3B8', size: 10.5, weight: 700 });
+      if (has95) items.push({ y: y95, ly: y95, text: `95%컷 ${c95.toFixed(2)}`, color: '#F59E0B', size: 10.5, weight: 700 });
+      if (has100) items.push({ y: y100, ly: y100, text: `100%컷(문닫기) ${c100.toFixed(2)}`, color: '#F87171', size: 11, weight: 800 });
+      items.sort((a, b) => a.y - b.y);
+      for (let k = 1; k < items.length; k++) {
+        if (items[k].ly - items[k - 1].ly < 15) items[k].ly = items[k - 1].ly + 15;
+      }
+      labelsSvg = items.map(it =>
+        `<line x1="${cx + boxW / 2 + 2}" y1="${it.y.toFixed(1)}" x2="${cx + boxW / 2 + 8}" y2="${it.ly.toFixed(1)}" stroke="${it.color}" stroke-opacity="0.5" stroke-width="0.9"/>
+         <text x="${cx + boxW / 2 + 12}" y="${(it.ly + 3.5).toFixed(1)}" font-size="${it.size}" fill="${it.color}" font-weight="${it.weight}">${it.text}</text>`
+      ).join('');
+    } else {
+      labelsSvg = `<text x="${cx}" y="${(Math.min(yTop, y70) - 8).toFixed(1)}" font-size="9.5" fill="#38BDF8" font-weight="800" text-anchor="middle">${c70.toFixed(1)}</text>
+        <text x="${cx}" y="${(Math.min(yTop, y70) - 19).toFixed(1)}" font-size="8.5" fill="${ti.color}" font-weight="800" text-anchor="middle">${ti.code}</text>`;
+    }
+
+    const upperWhisker = yTop < y50
+      ? `<line x1="${cx}" y1="${yTop.toFixed(1)}" x2="${cx}" y2="${y50.toFixed(1)}" stroke="#10B981" stroke-width="2.2"/>
+         <line x1="${cx - boxW / 3}" y1="${yTop.toFixed(1)}" x2="${cx + boxW / 3}" y2="${yTop.toFixed(1)}" stroke="#10B981" stroke-width="2.2"/>`
+      : '';
+    const lowerWhisker = y100 > y90
+      ? `<line x1="${cx}" y1="${y90.toFixed(1)}" x2="${cx}" y2="${y100.toFixed(1)}" stroke="#F87171" stroke-width="2.2"/>
+         <line x1="${cx - boxW / 3}" y1="${y100.toFixed(1)}" x2="${cx + boxW / 3}" y2="${y100.toFixed(1)}" stroke="#F87171" stroke-width="2.2"/>`
+      : '';
+    const tick95 = has95
+      ? `<line x1="${cx - boxW / 3}" y1="${y95.toFixed(1)}" x2="${cx + boxW / 3}" y2="${y95.toFixed(1)}" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="2,2"/>`
+      : '';
+
     return `
-      <g>
+      <g style="cursor:help;">
+        <title>${tooltipLines.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</title>
+        ${upperWhisker}
+        ${lowerWhisker}
         <line x1="${cx}" y1="${y50.toFixed(1)}" x2="${cx}" y2="${y90.toFixed(1)}" stroke="#64748B" stroke-width="2"/>
         <rect x="${cx - boxW / 2}" y="${y50.toFixed(1)}" width="${boxW}" height="${Math.max(4, y90 - y50).toFixed(1)}" rx="5" fill="#1E3A5F" fill-opacity="0.32" stroke="#38BDF8" stroke-width="1"/>
         <rect x="${cx - boxW / 2 + 4}" y="${y70.toFixed(1)}" width="${boxW - 8}" height="${Math.max(3, y80 - y70).toFixed(1)}" rx="3" fill="#0284C7" fill-opacity="0.58"/>
@@ -6407,7 +6475,8 @@ function renderPred27CandleView(area) {
         <circle cx="${cx}" cy="${y70.toFixed(1)}" r="${isSingle ? 5.5 : 3.8}" fill="#38BDF8" stroke="#0F172A" stroke-width="1.3"/>
         <line x1="${cx - boxW / 2 - 4}" y1="${y80.toFixed(1)}" x2="${cx + boxW / 2 + 4}" y2="${y80.toFixed(1)}" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="2,2"/>
         <line x1="${cx - boxW / 2 - 4}" y1="${y90.toFixed(1)}" x2="${cx + boxW / 2 + 4}" y2="${y90.toFixed(1)}" stroke="#94A3B8" stroke-width="1.4"/>
-        ${cut70Label}
+        ${tick95}
+        ${labelsSvg}
         <text x="${cx}" y="${svgH - 34}" font-size="${isSingle ? 12 : 10.5}" fill="currentColor" font-weight="800" text-anchor="middle">${shortDept}</text>
         <text x="${cx}" y="${svgH - 18}" font-size="9.5" fill="#94A3B8" text-anchor="middle">${d.track || '-'} · ${d.gun || '-'}</text>
       </g>`;
@@ -6421,7 +6490,6 @@ function renderPred27CandleView(area) {
       { key: 'mid', label: `중간(기준) ${stu.mid.toFixed(2)}`, v: stu.mid, color: '#FFC600', dash: '', w: 2.8 },
       { key: 'min', label: `최소(불리) ${stu.min.toFixed(2)}`, v: stu.min, color: '#94A3B8', dash: '4,3', w: 1.9 }
     ];
-    // Prevent label collision on right side
     const positioned = lineDefs.map(ld => ({ ...ld, y: geo.yOf(ld.v), ly: geo.yOf(ld.v) }));
     positioned.sort((a, b) => a.y - b.y);
     for (let i = 1; i < positioned.length; i++) {
@@ -6435,28 +6503,52 @@ function renderPred27CandleView(area) {
       </g>`).join('');
   }
 
+  const singleTierBadge = (() => {
+    if (!isSingle) return '';
+    const cm = selected[0].candle_meta || {};
+    const ti = getPred27CandleTierInfo(cm);
+    const sp = cm.spread != null && !isCum ? ` · 전체 폭 ${Number(cm.spread).toFixed(2)}점` : '';
+    return `<span title="${ti.desc}" style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;background:${ti.bg};color:${ti.color};border:1px solid ${ti.border};">${ti.code} ${ti.label}${sp}</span>`;
+  })();
+
   const rowsHtml = selected.slice(0, 40).map(d => {
     const c = isCum ? d.cum_cuts : d.boj_cuts;
-    return `<tr style="cursor:pointer;" onclick="onPred27DeptChange('${String(d.dept_name || '').replace(/'/g, "\'")}')">
+    const ti = getPred27CandleTierInfo(d.candle_meta);
+    const cTopTxt = c.c_top != null ? Number(c.c_top).toFixed(2) : '-';
+    const c95Txt = c.c95 != null ? Number(c.c95).toFixed(2) : '-';
+    const c100Txt = c.c100 != null ? Number(c.c100).toFixed(2) : '-';
+    return `<tr style="cursor:pointer;" onclick="onPred27DeptChange('${String(d.dept_name || '').replace(/'/g, "\\'")}')">
       <td style="text-align:left;font-weight:700;">${d.dept_name}</td>
       <td>${d.track || '-'}</td>
       <td>${d.gun || '-'}</td>
+      <td style="color:#10B981;font-weight:700;">${cTopTxt}</td>
       <td>${Number(c.c50).toFixed(2)}</td>
       <td style="font-weight:900;color:#0284C7;">${Number(c.c70).toFixed(2)}*</td>
       <td>${Number(c.c80).toFixed(2)}</td>
       <td>${Number(c.c90).toFixed(2)}</td>
-      <td style="font-size:11px;color:var(--text-muted);">${d.confidence_grade || '-'}</td>
+      <td style="color:#F59E0B;">${c95Txt}</td>
+      <td style="color:#F87171;font-weight:700;">${c100Txt}</td>
+      <td><span title="${ti.desc}" style="display:inline-block;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:800;background:${ti.bg};color:${ti.color};border:1px solid ${ti.border};">${ti.code} ${ti.label}</span></td>
     </tr>`;
   }).join('');
 
   area.innerHTML = `
     <div class="card" style="padding:14px;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-        <div style="font-size:14px;font-weight:900;">${STATE.pred27Univ} · ${STATE.pred27Dept === '__ALL__' ? `전체 ${selected.length}개 학과` : STATE.pred27Dept} 2027 예상 50·70·80·90%컷</div>
-        <div style="font-size:11.5px;color:var(--text-muted);">Y축: ${metricLabel} · 굵은 파란선 = 70%컷* (10명 중 7등 위치)</div>
+        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div style="font-size:14px;font-weight:900;">${STATE.pred27Univ} · ${STATE.pred27Dept === '__ALL__' ? `전체 ${selected.length}개 학과` : STATE.pred27Dept} 2027 예상 7단계 합격 범위</div>
+          ${singleTierBadge}
+        </div>
+        <div style="font-size:11.5px;color:var(--text-muted);">Y축: ${metricLabel} · 굵은 파란선 = 70%컷* (상위 70% 등록선) · 캔들 호버 시 상세 툴팁</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:11px;color:var(--text-muted);margin-bottom:8px;">
+        <span>신뢰도 배지:</span>
+        <span title="다수 실제 합격·불합격 표본 기반 정밀 산출" style="padding:1px 6px;border-radius:999px;background:rgba(16,185,129,0.14);color:#10B981;border:1px solid rgba(16,185,129,0.4);font-weight:700;">T1 정밀실측</span>
+        <span title="공식 입결 및 유사 분포 결합 산출" style="padding:1px 6px;border-radius:999px;background:rgba(56,189,248,0.14);color:#38BDF8;border:1px solid rgba(56,189,248,0.4);font-weight:700;">T2 준실측</span>
+        <span title="과거 추이 및 대학 기준선 통계 추정" style="padding:1px 6px;border-radius:999px;background:rgba(245,158,11,0.14);color:#F59E0B;border:1px solid rgba(245,158,11,0.4);font-weight:700;">T3 통계추정</span>
       </div>
       <div class="pred27-scroll">
-        <svg viewBox="0 0 ${svgW} ${svgH}" width="${svgW}" height="${svgH}" style="min-width:100%;max-width:none;display:block;" role="img" aria-label="2027 예상컷 50·70·80·90% 캔들 및 학생 점수 수평 횡선 3종">
+        <svg viewBox="0 0 ${svgW} ${svgH}" width="${svgW}" height="${svgH}" style="min-width:100%;max-width:none;display:block;" role="img" aria-label="2027 예상컷 7단계(상단·50·70·80·90·95·100%) 캔들 및 학생 점수 수평 횡선 3종">
           ${gridSvg}
           ${candlesSvg}
           ${stuSvg}
@@ -6470,11 +6562,14 @@ function renderPred27CandleView(area) {
               <th style="text-align:left;">세부 학과</th>
               <th>계열</th>
               <th>군</th>
+              <th style="color:#10B981;">상단(최고)</th>
               <th>50%컷</th>
-              <th style="color:#0284C7;">70%컷* (10명 중 7등)</th>
+              <th style="color:#0284C7;">70%컷* (상위 70% 등록선)</th>
               <th>80%컷</th>
               <th>90%컷</th>
-              <th>신뢰등급</th>
+              <th style="color:#F59E0B;">95%컷</th>
+              <th style="color:#F87171;">100%컷(문닫기)</th>
+              <th>신뢰도</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
@@ -8025,7 +8120,7 @@ document.addEventListener('DOMContentLoaded', initApp);
 </script>
 <div id="appToast" style="position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:#111827;color:#FFC600;border:1px solid #FFC600;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:800;z-index:200;display:none;box-shadow:0 10px 30px rgba(0,0,0,0.3);"></div>
 <script>
-// Single Source of Truth dynamic university count binder (v4.3.26)
+// Single Source of Truth dynamic university count binder (v4.3.27)
 (function() {
   window.JESUABY_COUNTS = {
     total: 191,
@@ -8045,11 +8140,11 @@ document.addEventListener('DOMContentLoaded', initApp);
     });
   }
   window.applyJesuabyCounts = applyCounts;
-  const ver = typeof JESUABY_VER !== 'undefined' ? JESUABY_VER : '4323';
+  const ver = typeof JESUABY_VER !== 'undefined' ? JESUABY_VER : '4327';
   Promise.allSettled([
     fetch('data/bollinger_index.json?v=' + ver).then(r => r.ok ? r.json() : null),
     fetch('data/candle_all.json?v=' + ver).then(r => r.ok ? r.json() : null),
-    fetch('data/pred_2027_cuts_v8.json?v=' + ver).then(r => r.ok ? r.json() : null)
+    fetch('data/pred_2027_cuts_v9.json?v=' + ver).then(r => r.ok ? r.json() : null)
   ]).then(([biRes, caRes, p4Res]) => {
     if (biRes.status === 'fulfilled' && biRes.value) {
       if (biRes.value.total_univs) window.JESUABY_COUNTS.total = biRes.value.total_univs;
