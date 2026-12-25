@@ -2175,7 +2175,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
     </div>
     <div id="p27MoreWrap" style="text-align:center;margin:12px 0;"></div>
     <div style="font-size:11px;color:var(--text-muted);margin-top:8px;">
-      ※ 출처: 대학어디가·대학알리미 공시 및 자체 검증 모델 기반 <code>pred_2027_cuts_v11.json</code> (<span data-univ-count="pred_total">162</span>개교 · <span data-univ-count="pred_records">4,272</span>건). 학생 점수 3단계(최대·중간·최소)는 대학 관점의 상향·적정·안정과 엄격히 구분되며, 본 표는 참고용 자료로 최종 지원 결정 책임은 수험생·학부모 본인에게 있습니다.
+      ※ 출처: 대학어디가·대학알리미 공시 및 자체 검증 모델 기반 <code>pred_2027_cuts_v12.json</code> (<span data-univ-count="pred_total">162</span>개교 · <span data-univ-count="pred_records">4,272</span>건). 학생 점수 3단계(최대·중간·최소)는 대학 관점의 상향·적정·안정과 엄격히 구분되며, 본 표는 참고용 자료로 최종 지원 결정 책임은 수험생·학부모 본인에게 있습니다.
     </div>
   </section>
 
@@ -2378,7 +2378,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
     <div class="rep-sticky-bar no-print">
       <div>
         <strong style="font-size:13.5px;">🖨️ 2027 정시 간략 상담 보고서 (A4 3쪽 정량 분할)</strong>
-        <span style="font-size:11.5px;color:var(--text-muted);margin-left:8px;">내 성적 + pred_2027_cuts_v11.json + 도수분포 전략 배지 실시간 생성</span>
+        <span style="font-size:11.5px;color:var(--text-muted);margin-left:8px;">내 성적 + pred_2027_cuts_v12.json + 도수분포 전략 배지 실시간 생성</span>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
         <button type="button" class="chip-btn" style="font-size:12px;" onclick="openScoreModal()">🎯 성적 수정</button>
@@ -2576,7 +2576,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
 <div id="candleTooltip" class="candle-tooltip" role="tooltip"></div>
 
 <script>
-const JESUABY_VER = '4329';
+const JESUABY_VER = '4330';
 const vUrl = (p) => p.includes('?') ? p : `${p}?v=${JESUABY_VER}`;
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.getRegistrations()
@@ -2809,7 +2809,7 @@ async function loadV42Datasets() {
   const [bp, co, pred27] = await Promise.all([
     safeFetchOptionalJson('data/v42_byeonpyo_filter.json', 'byeonpyoData'),
     safeFetchOptionalJson('data/carryover_2027.json', 'carryoverData'),
-    safeFetchOptionalJson('data/pred_2027_cuts_v11.json', 'pred2027Data')
+    safeFetchOptionalJson('data/pred_2027_cuts_v12.json', 'pred2027Data')
   ]);
   STATE.byeonpyoData = bp;
   STATE.byeonpyoMap = {};
@@ -3649,7 +3649,7 @@ function renderSnipeStrategyBarHtml(strat, extraRightHtml) {
 STATE.p27Filtered = [];
 STATE.p27ShowLimit = 80;
 
-// v4.3.20: 대학명 정규화 기반 권역 매핑 (pred_2027_cuts_v11.json 원본 보존)
+// v4.3.20: 대학명 정규화 기반 권역 매핑 (pred_2027_cuts_v12.json 원본 보존)
 const P27_UNIV_REGION_NORM = {"seoul":"서울권","서울":"서울권","korea":"서울권","고려":"충청권","skku":"서울권","성균관":"서울권","yonsei":"서울권","연세":"강원권","hanyang":"서울권","한양":"경기권","cau":"서울권","중앙":"서울권","sogang":"서울권","서강":"서울권","ewha":"서울권","이화여":"서울권","khu":"서울권","경희":"서울권","hufs":"서울권","hufs_global":"경기권","한국외":"서울권","한국외국어대학교(서울)":"서울권","한국외국어대학교(글로벌)":"경기권","konkuk":"서울권","건국":"충청권","uos":"서울권","서울시립":"서울권","dongguk":"서울권","동국":"영남권","gachon":"경기권","가천":"경기권","seoultech":"서울권","서울과기":"서울권","kookmin":"서울권","국민":"서울권","ajou":"경기권","아주":"경기권","hongik":"서울권","홍익":"충청권","ssu":"서울권","숭실":"서울권","inha":"경기권","인하":"경기권","sejong":"서울권","세종":"서울권","kau":"경기권","한국항공":"경기권","sookmyung":"서울권","숙명여":"서울권","knu":"영남권","경북":"영남권","kw":"서울권","광운":"서울권","dankook":"경기권","단국":"충청권","hanyang_erica":"경기권","sungshin":"서울권","성신여":"서울권","myongji":"경기권","명지":"서울권","sangmyung":"서울권","상명":"충청권","incheon":"경기권","인천":"경기권","cnu":"충청권","충남":"충청권","dongduk":"서울권","동덕여":"서울권","swu":"서울권","서울여":"서울권","cbnu":"충청권","충북":"충청권","syu":"서울권","삼육":"서울권","tukorea":"경기권","한국공학":"경기권","duksung":"서울권","덕성여":"서울권","jbnu":"호남권","전북":"호남권","korea_sejong":"충청권","suwon":"경기권","수원":"경기권","hansung":"서울권","한성":"서울권","kangnam":"경기권","강남":"경기권","u_90ec68":"강원권","한림":"강원권","u_2bf595":"경기권","대진":"경기권","gnu":"영남권","경상국립":"영남권","sch":"충청권","순천향":"충청권","yonsei_mirae":"강원권","u_93a649":"호남권","제주":"호남권","u_64626c":"영남권","계명":"영남권","u_98d00a":"영남권","u_273baa":"서울권","감리교신학":"서울권","u_5160c8":"서울권","강서":"서울권","u_e639fd":"서울권","경기":"경기권","u_42f046":"서울권","u_d97a6d":"서울권","서경":"서울권","u_236166":"서울권","서울교육":"서울권","u_c5b6de":"서울권","서울기독":"서울권","u_0cc8f3":"서울권","서울한영":"서울권","u_5fe870":"서울권","성공회":"서울권","u_3ade41":"서울권","장로회신학":"서울권","u_9c66e6":"서울권","한국성서":"서울권","u_95134d":"경기권","가톨릭":"경기권","u_a3d6c9":"경기권","u_029a0c":"경기권","경동":"경기권","u_ac8c42":"경기권","루터":"경기권","u_80f72f":"경기권","서울신학":"경기권","u_92079e":"경기권","서울장신":"경기권","u_c1b82c":"경기권","성결":"경기권","u_dbaf0a":"경기권","신한":"경기권","u_f74b48":"경기권","신한대학교":"경기권","u_287f0e":"경기권","안양":"경기권","u_3a45b6":"경기권","용인":"경기권","u_52c7e5":"경기권","중앙대학교(다빈치/안성)":"경기권","u_7b8a60":"경기권","차의과학":"경기권","u_90e43a":"경기권","한경국립":"경기권","u_3ad3a0":"경기권","한세":"경기권","u_d62476":"경기권","한신":"경기권","u_730c2f":"경기권","협성":"경기권","u_a0154a":"경기권","화성의과학":"경기권","u_f2d708":"충청권","가톨릭꽃동네":"충청권","u_961264":"충청권","u_f6d4ea":"충청권","건양":"충청권","u_3d88c5":"충청권","u_e1bbe0":"충청권","공주교육":"충청권","u_36175c":"충청권","국립공주":"충청권","u_88dea9":"충청권","국립한국교통":"충청권","u_ca4a13":"충청권","극동":"충청권","u_e87e4e":"충청권","금강":"충청권","u_2eb99c":"충청권","나사렛":"충청권","u_da56de":"충청권","남서울":"충청권","u_c98d85":"충청권","u_e28668":"충청권","대전":"충청권","u_044486":"충청권","목원":"충청권","u_f1afd1":"충청권","백석":"충청권","u_9de80c":"충청권","u_d5c57c":"충청권","서원":"충청권","u_b67c3f":"충청권","선문":"충청권","u_97a5c0":"충청권","세명":"충청권","u_5733b9":"충청권","우송":"충청권","u_ffbca2":"충청권","유원":"충청권","u_0a02e3":"충청권","을지":"충청권","u_b7d8e8":"충청권","중부":"충청권","u_1f45bd":"충청권","중원":"충청권","u_b04cea":"충청권","청운":"충청권","u_3cf68a":"충청권","청주교육":"충청권","u_eed60c":"충청권","청주":"충청권","u_6edd0c":"충청권","한국교원":"충청권","u_4879fb":"충청권","한국기술교육":"충청권","u_f602b2":"충청권","한남":"충청권","u_ebd3de":"충청권","한밭":"충청권","u_600f5a":"충청권","한서":"충청권","u_daf0e3":"충청권","u_fb1315":"영남권","가야":"영남권","u_9624b7":"영남권","경남":"영남권","u_dc2990":"영남권","경성":"영남권","u_3703dd":"영남권","경운":"영남권","u_2d8e37":"영남권","경일":"영남권","u_aa3a1a":"영남권","고신":"영남권","u_df09bb":"영남권","국립경국":"영남권","u_528241":"영남권","국립금오공과":"영남권","u_824eb4":"영남권","국립부경":"영남권","u_ed6d8f":"영남권","국립창원":"영남권","u_6e4ce4":"영남권","국립한국해양":"영남권","u_7c7ba5":"영남권","김천":"영남권","u_e53cdc":"영남권","대구가톨릭":"영남권","u_7ef3bd":"영남권","대구교육":"영남권","u_36beab":"영남권","대구":"영남권","u_bb6431":"영남권","대구한의":"영남권","u_67c801":"영남권","동명":"영남권","u_f82416":"영남권","동서":"영남권","u_e729ea":"영남권","동아":"영남권","u_ff5d21":"영남권","동양":"영남권","u_ea327c":"영남권","동의":"영남권","u_6c58c1":"영남권","부산가톨릭":"영남권","u_51a496":"영남권","부산교육":"영남권","u_d7f9c5":"영남권","부산":"영남권","u_7c89a5":"영남권","부산외국어":"영남권","u_51adb2":"영남권","신라":"영남권","u_1c0d71":"영남권","영남":"영남권","u_de0dd3":"영남권","울산":"영남권","u_6f16a3":"영남권","위덕":"영남권","u_65e6aa":"영남권","인제":"영남권","u_ebb692":"영남권","창신":"영남권","u_1866fd":"영남권","한동":"영남권","u_662727":"호남권","광주교육":"호남권","u_e7babc":"호남권","광주":"호남권","u_ad6d77":"호남권","광주여자":"호남권","u_ea8f7c":"호남권","국립군산":"호남권","u_a548e6":"호남권","국립목포":"호남권","u_383db8":"호남권","국립목포해양":"호남권","u_88f318":"호남권","국립순천":"호남권","u_194481":"호남권","동신":"호남권","u_a959af":"호남권","목포가톨릭":"호남권","u_930b15":"호남권","예수":"호남권","u_b1cee5":"호남권","우석":"호남권","u_623270":"호남권","원광":"호남권","u_e6b7bf":"호남권","전남":"호남권","u_f1059a":"호남권","u_e56e20":"호남권","전주":"호남권","u_5e5ccd":"호남권","조선":"호남권","u_bb2d6f":"호남권","초당":"호남권","u_7f6be0":"호남권","호남":"호남권","u_288109":"강원권","가톨릭관동":"강원권","u_85c852":"강원권","강원":"강원권","u_6dc437":"강원권","u_414823":"강원권","상지":"강원권","u_9cc313":"강원권","한라":"강원권"};
 function p27NormUnivKey(name) {
   return String(name || '').replace(/\(.*?\)/g, '').replace(/대학교$/g, '').replace(/대$/g, '').trim();
@@ -3739,7 +3739,7 @@ async function renderPlacement2027() {
   }
   const pred = STATE.pred2027Data;
   if (!pred || !Array.isArray(pred.departments) || !pred.departments.length) {
-    document.getElementById('p27TableBody').innerHTML = '<tr><td colspan="12" style="text-align:center;padding:24px;color:var(--text-muted);">2027 배치표 데이터(pred_2027_cuts_v11.json)를 불러오는 중입니다...</td></tr>';
+    document.getElementById('p27TableBody').innerHTML = '<tr><td colspan="12" style="text-align:center;padding:24px;color:var(--text-muted);">2027 배치표 데이터(pred_2027_cuts_v12.json)를 불러오는 중입니다...</td></tr>';
     return;
   }
   if (totalBadge) {
@@ -3948,7 +3948,7 @@ async function renderBriefPrint2027() {
   const sMax = s.boj?.max ?? mid;
   const sMin = s.boj?.min ?? mid;
 
-  // Build candidate buckets from pred_2027_cuts_v11.json
+  // Build candidate buckets from pred_2027_cuts_v12.json
   const bSafe = [], bFit = [], bBold = [], bReach = [];
   depts.forEach(d => {
     const bc = d.boj_cuts || {};
@@ -4091,7 +4091,7 @@ async function renderBriefPrint2027() {
       </div>
       <h4>1. 후보 대학·학과 버블 차트 (4영역 환산 70%컷* vs 70→90% 추합 꼬리폭)</h4>
       <div class="brief-chart-box">${bubbleSvg}</div>
-      <h4>2. 상·중·하(소신·적정·안정) 대표 배치 요약표 (pred_2027_cuts_v11.json 실시간)</h4>
+      <h4>2. 상·중·하(소신·적정·안정) 대표 배치 요약표 (pred_2027_cuts_v12.json 실시간)</h4>
       <table class="brief-tbl">
         <thead><tr><th>배치 구간</th><th>군</th><th>대학 · 모집단위</th><th>계층</th><th class="num">70%컷*</th><th class="num">80% 예상</th><th class="num">90% 꼬리</th><th class="num">내 점수 차</th></tr></thead>
         <tbody>
@@ -4149,7 +4149,7 @@ async function renderBriefPrint2027() {
         </div>
         <span class="rep-pg-badge" style="font-size:9.5px;">3 / 3</span>
       </div>
-      <h4>표 3. 꼬리계수 실측 반영 80% 이하 도전·스나이핑 선별 후보 (pred_2027_cuts_v11.json)</h4>
+      <h4>표 3. 꼬리계수 실측 반영 80% 이하 도전·스나이핑 선별 후보 (pred_2027_cuts_v12.json)</h4>
       <table class="brief-tbl">
         <thead><tr><th>군</th><th>대학 · 모집단위</th><th>계층</th><th class="num">공식 70%*</th><th class="num">80% 예상</th><th class="num">90% 예상</th><th class="num">하방 폭</th><th>권장 판단</th></tr></thead>
         <tbody>
@@ -6355,7 +6355,7 @@ function getPred27CandleTierInfo(cm) {
 
 function renderPred27CandleView(area) {
   if (!STATE.pred2027Data || !Array.isArray(STATE.pred2027Data.departments) || !STATE.pred2027Data.departments.length) {
-    area.innerHTML = `<div class="candle-empty-guide">2027 예상컷 DB(pred_2027_cuts_v11.json)를 불러오는 중입니다...</div>`;
+    area.innerHTML = `<div class="candle-empty-guide">2027 예상컷 DB(pred_2027_cuts_v12.json)를 불러오는 중입니다...</div>`;
     return;
   }
   const allDepts = populatePred27Selectors();
@@ -8129,7 +8129,7 @@ document.addEventListener('DOMContentLoaded', initApp);
 </script>
 <div id="appToast" style="position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:#111827;color:#FFC600;border:1px solid #FFC600;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:800;z-index:200;display:none;box-shadow:0 10px 30px rgba(0,0,0,0.3);"></div>
 <script>
-// Single Source of Truth dynamic university count binder (v4.3.29)
+// Single Source of Truth dynamic university count binder (v4.3.30)
 (function() {
   window.JESUABY_COUNTS = {
     total: 191,
@@ -8149,11 +8149,11 @@ document.addEventListener('DOMContentLoaded', initApp);
     });
   }
   window.applyJesuabyCounts = applyCounts;
-  const ver = typeof JESUABY_VER !== 'undefined' ? JESUABY_VER : '4329';
+  const ver = typeof JESUABY_VER !== 'undefined' ? JESUABY_VER : '4330';
   Promise.allSettled([
     fetch('data/bollinger_index.json?v=' + ver).then(r => r.ok ? r.json() : null),
     fetch('data/candle_all.json?v=' + ver).then(r => r.ok ? r.json() : null),
-    fetch('data/pred_2027_cuts_v11.json?v=' + ver).then(r => r.ok ? r.json() : null)
+    fetch('data/pred_2027_cuts_v12.json?v=' + ver).then(r => r.ok ? r.json() : null)
   ]).then(([biRes, caRes, p4Res]) => {
     if (biRes.status === 'fulfilled' && biRes.value) {
       if (biRes.value.total_univs) window.JESUABY_COUNTS.total = biRes.value.total_univs;
