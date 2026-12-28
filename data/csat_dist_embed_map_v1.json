@@ -38,7 +38,7 @@
         "step_id": "step-3",
         "step_order": 3,
         "title": "Step 3 · 전국 대학 누적·군별 배치",
-        "description": "내 점수대 위치를 전국 대학 4영역 환산 누적 위상(2026 기준) 및 가·나·다군 배치 구조(2025 기준)와 대조합니다.",
+        "description": "내 점수대 위치를 전국 대학 국·수·탐 예상 누적 위상(2026 기준) 및 가·나·다군 배치 구조(2025 기준)와 대조합니다.",
         "chart_subtabs": [
           "S3-A",
           "S3-B"
@@ -289,8 +289,8 @@
       "subtab_id": "S3-A",
       "subtab_label": "전국 대학 누적 입결 위상",
       "is_extension": false,
-      "title": "[웹임베드-2026기준] 전국 대학 누적 입결 위상(4영역 환산 기준)",
-      "display_title": "전국 대학 누적 입결 위상(4영역 환산 기준)",
+      "title": "[웹임베드-2026기준] 전국 대학 누적 입결 위상(국·수·탐 예상 기준)",
+      "display_title": "전국 대학 누적 입결 위상(국·수·탐 예상 기준)",
       "internal_subtitle": "전국 대학 위상 배치표 (2026년 ver.0.1)",
       "chart_type": "scatter",
       "data_year": "2026",

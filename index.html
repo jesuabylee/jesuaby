@@ -1416,8 +1416,8 @@ html, body { max-width: 100%; overflow-x: hidden; }
   .brief-chart-box, .rep-table, .brief-tbl, .yt-banner-box, .brief-disclaimer { break-inside:avoid; page-break-inside:avoid; }
 }
 </style>
-  <script src="01_site_home_mode_config.js?v=4332"></script>
-  <script src="03_jeongsi_home_v15_dropin.js?v=4332"></script>
+  <script src="01_site_home_mode_config.js?v=4333"></script>
+  <script src="03_jeongsi_home_v15_5_dropin.js?v=4333"></script>
   <script>
     (function() {
       var mode = (window.JESUABY_HOME_CONFIG && typeof window.JESUABY_HOME_CONFIG.resolveMode === 'function')
@@ -1543,7 +1543,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
             <button type="button" id="bLayoutPack" onclick="setBubbleLayout('pack')">모음형</button>
           </div>
           <div class="bubble-seg" role="group" aria-label="X축 지표 전환">
-            <button type="button" id="bXMetricBoj" class="active" onclick="setBubbleXMetric('boj')">4영역 환산</button>
+            <button type="button" id="bXMetricBoj" class="active" onclick="setBubbleXMetric('boj')">국·수·탐 예상</button>
             <button type="button" id="bXMetricCum" onclick="setBubbleXMetric('cum')">하위누적백분위</button>
           </div>
         </div>
@@ -1726,7 +1726,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
     <div class="sec-head">
       <div>
         <h2>전체 대학 입결 볼린저 캔들 차트</h2>
-        <div class="sub">2024–2026 최근 3년 순수 수능 일반·계약 학과 정원가중 평균 · 4영역 환산 입결 점수 기준</div>
+        <div class="sub">2024–2026 최근 3년 순수 수능 일반·계약 학과 정원가중 평균 · 국·수·탐 예상 입결 점수 기준</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="chip-btn" onclick="openScoreModal()">🎯 내 점수 기준선 설정</button>
@@ -1796,7 +1796,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
         <select id="pred27UnivSel" class="select-ctrl" style="max-width:210px;" onchange="onPred27UnivChange(this.value)" aria-label="예측 대상 대학 선택"></select>
         <select id="pred27DeptSel" class="select-ctrl" style="max-width:280px;" onchange="onPred27DeptChange(this.value)" aria-label="세부 학과 선택"></select>
         <div class="pred27-seg" role="group" aria-label="2027 예상컷 지표 전환">
-          <button type="button" id="pred27MetricBoj" class="active" onclick="setPred27Metric('boj')">4영역 환산</button>
+          <button type="button" id="pred27MetricBoj" class="active" onclick="setPred27Metric('boj')">국·수·탐 예상</button>
           <button type="button" id="pred27MetricCum" onclick="setPred27Metric('cum')">하위누적백분위</button>
         </div>
         <button type="button" class="chip-btn" onclick="openScoreModal()">🎯 내 점수 설정</button>
@@ -2169,7 +2169,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
         <option value="5">상향 주의</option>
       </select>
       <select id="p27FilterMetric" onchange="p27ApplyFilters(false)" aria-label="점수 척도 선택">
-        <option value="boj">4영역 환산 (100점 만점)</option>
+        <option value="boj">국·수·탐 예상 (100점 만점)</option>
         <option value="cum">하위누적백분위 (100점 근접)</option>
       </select>
       <input id="p27FilterQuery" type="text" placeholder="대학명·학과명 검색" oninput="p27ApplyFilters(true)" aria-label="대학명·학과명 검색" style="min-width:160px;">
@@ -2576,7 +2576,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
     </div>
 
     <div class="disclaimer-strong" style="margin:8px 0 12px;font-size:11.5px;padding:10px 12px;">
-      <strong>[개인화 참고용 면책 고지]</strong> 입력하신 성적은 브라우저 기기 내부에만 저장되며 서버로 전송되지 않습니다. 산출되는 4영역 환산 점수(참고용) 및 구간 판정은 대학별 실제 환산점수·변환표준점수와 다를 수 있으며 합격을 보장하지 않습니다.
+      <strong>[개인화 참고용 면책 고지]</strong> 입력하신 성적은 브라우저 기기 내부에만 저장되며 서버로 전송되지 않습니다. 산출되는 국·수·탐 예상 점수(참고용) 및 구간 판정은 대학별 실제 환산점수·변환표준점수와 다를 수 있으며 합격을 보장하지 않습니다.
     </div>
 
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -2607,7 +2607,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
 <div id="candleTooltip" class="candle-tooltip" role="tooltip"></div>
 
 <script>
-const JESUABY_VER = '4332';
+const JESUABY_VER = '4333';
 const vUrl = (p) => p.includes('?') ? p : `${p}?v=${JESUABY_VER}`;
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.getRegistrations()
@@ -2840,7 +2840,7 @@ async function loadV42Datasets() {
   const [bp, co, pred27] = await Promise.all([
     safeFetchOptionalJson('data/v42_byeonpyo_filter.json', 'byeonpyoData'),
     safeFetchOptionalJson('data/carryover_2027.json', 'carryoverData'),
-    safeFetchOptionalJson('data/pred_2027_cuts_v15.json', 'pred2027Data')
+    safeFetchOptionalJson('data/pred_2027_cuts_v15_5.json', 'pred2027Data')
   ]);
   STATE.byeonpyoData = bp;
   STATE.byeonpyoMap = {};
@@ -3104,7 +3104,7 @@ const CSAT_DIST_FALLBACK_MAP = {
     funnel_steps: [
       { step_id: 'step-1', title: 'Step 1 · 내 점수대 밀집도 진단', description: '2027 수능 국어·수학·영어·한국사·사탐·과탐 표준점수/등급 도수분포로 동점자 밀집 구간을 확인합니다.', chart_subtabs: ['S1-A', 'S1-B', 'S1-C', 'S1-D', 'S1-E', 'S1-F'] },
       { step_id: 'step-2', title: 'Step 2 · 3~4개년 난이도·비율 비교', description: '최근 3~4개년 수능 국어·수학 도수 추이와 구간별 변별력 변화를 비교해 체감 난이도와 유불리를 판독합니다.', chart_subtabs: ['S2-A', 'S2-B'] },
-      { step_id: 'step-3', title: 'Step 3 · 전국 대학 누적·군별 배치', description: '내 점수대 위치를 전국 대학 4영역 환산 누적 위상(2026 기준) 및 가·나·다군 배치 구조(2025 기준)와 대조합니다.', chart_subtabs: ['S3-A', 'S3-B'] },
+      { step_id: 'step-3', title: 'Step 3 · 전국 대학 누적·군별 배치', description: '내 점수대 위치를 전국 대학 국·수·탐 예상 누적 위상(2026 기준) 및 가·나·다군 배치 구조(2025 기준)와 대조합니다.', chart_subtabs: ['S3-A', 'S3-B'] },
       { step_id: 'step-4', title: 'Step 4 · 원서 3장 검증 직결', description: '저장된 내 성적(jesuaby_my_score_v1)을 바탕으로 지원 가능 대학과 가·나·다군 3장 조합 검증으로 즉시 이동합니다.', local_storage_key: 'jesuaby_my_score_v1', chart_subtabs: [] }
     ]
   },
@@ -3118,7 +3118,7 @@ const CSAT_DIST_FALLBACK_MAP = {
     { subtab_id: 'S1-F', step_id: 'step-1', subtab_label: '과학탐구 II 4과목 (2027)', display_title: '2027 수능 과학탐구 II 4과목 표준점수 도수·만점자 분포', year_badge: '2027 기준', public_url: 'https://public.flourish.studio/visualisation/31306009/', embed_iframe_url: 'https://flo.uri.sh/visualisation/31306009/embed', recommended_height_px: { desktop: 640, mobile: 520 }, loading: 'lazy', sandbox: 'allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation' },
     { subtab_id: 'S2-A', step_id: 'step-2', subtab_label: '국어·수학 4개년 도수 비교', display_title: '최근 4개년 수능 국어·수학 표준점수 도수 비교', year_badge: '2024~2027 4개년 (2027 반영)', public_url: 'https://public.flourish.studio/visualisation/31305705/', embed_iframe_url: 'https://flo.uri.sh/visualisation/31305705/embed', recommended_height_px: { desktop: 660, mobile: 540 }, loading: 'lazy', sandbox: 'allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation' },
     { subtab_id: 'S2-B', step_id: 'step-2', subtab_label: '국어 구간별 비율·변별력', display_title: '최근 3개년 수능 국어 표준점수 구간별 비율·변별력', year_badge: '2025~2027 3개년 (2027 반영)', public_url: 'https://public.flourish.studio/visualisation/31305713/', embed_iframe_url: 'https://flo.uri.sh/visualisation/31305713/embed', recommended_height_px: { desktop: 640, mobile: 520 }, loading: 'lazy', sandbox: 'allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation' },
-    { subtab_id: 'S3-A', step_id: 'step-3', subtab_label: '전국 대학 누적 입결 위상', display_title: '전국 대학 4영역 환산 누적 입결 위상 (2026 기준)', year_badge: '2026 기준', public_url: 'https://public.flourish.studio/visualisation/31305698/', embed_iframe_url: 'https://flo.uri.sh/visualisation/31305698/embed', recommended_height_px: { desktop: 700, mobile: 580 }, loading: 'lazy', sandbox: 'allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation' },
+    { subtab_id: 'S3-A', step_id: 'step-3', subtab_label: '전국 대학 누적 입결 위상', display_title: '전국 대학 국·수·탐 예상 누적 입결 위상 (2026 기준)', year_badge: '2026 기준', public_url: 'https://public.flourish.studio/visualisation/31305698/', embed_iframe_url: 'https://flo.uri.sh/visualisation/31305698/embed', recommended_height_px: { desktop: 700, mobile: 580 }, loading: 'lazy', sandbox: 'allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation' },
     { subtab_id: 'S3-B', step_id: 'step-3', subtab_label: '전국 대학 가·나·다군별 배치', display_title: '전국 대학 가·나·다군별 정시 입결 배치 (2025 기준)', year_badge: '2025 기준', public_url: 'https://public.flourish.studio/visualisation/31305694/', embed_iframe_url: 'https://flo.uri.sh/visualisation/31305694/embed', recommended_height_px: { desktop: 700, mobile: 580 }, loading: 'lazy', sandbox: 'allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation' }
   ]
 };
@@ -3186,7 +3186,7 @@ function renderCsatStep4Panel() {
   const avgVal = Number(s.avg || s.simplePctAvg || 0).toFixed(2);
   const stdTxt = (s.simpleStdSum !== null && s.simpleStdSum !== undefined) ? ` · 표점합 ${Number(s.simpleStdSum).toFixed(0)}점` : '';
   const tierTxt = (s.boj && s.cum)
-    ? `4영역 환산 점수 범위: 최대 ${Number(s.boj.max).toFixed(2)} · 중간 ${Number(s.boj.mid).toFixed(2)} · 최소 ${Number(s.boj.min).toFixed(2)} (하위누적백분위 ${Number(s.cum.mid).toFixed(2)})`
+    ? `국·수·탐 예상 점수 범위: 최대 ${Number(s.boj.max).toFixed(2)} · 중간 ${Number(s.boj.mid).toFixed(2)} · 최소 ${Number(s.boj.min).toFixed(2)} (하위누적백분위 ${Number(s.cum.mid).toFixed(2)})`
     : `국어 ${s.kor} · 수학 ${s.math} · 탐구평균 ${s.tamAvg}`;
   panel.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
@@ -3680,7 +3680,7 @@ function renderSnipeStrategyBarHtml(strat, extraRightHtml) {
 STATE.p27Filtered = [];
 STATE.p27ShowLimit = 80;
 
-// v4.3.20: 대학명 정규화 기반 권역 매핑 (pred_2027_cuts_v15.json 원본 보존)
+// v4.3.20: 대학명 정규화 기반 권역 매핑 (pred_2027_cuts_v15_5.json 원본 보존)
 const P27_UNIV_REGION_NORM = {"seoul":"서울권","서울":"서울권","korea":"서울권","고려":"충청권","skku":"서울권","성균관":"서울권","yonsei":"서울권","연세":"강원권","hanyang":"서울권","한양":"경기권","cau":"서울권","중앙":"서울권","sogang":"서울권","서강":"서울권","ewha":"서울권","이화여":"서울권","khu":"서울권","경희":"서울권","hufs":"서울권","hufs_global":"경기권","한국외":"서울권","한국외국어대학교(서울)":"서울권","한국외국어대학교(글로벌)":"경기권","konkuk":"서울권","건국":"충청권","uos":"서울권","서울시립":"서울권","dongguk":"서울권","동국":"영남권","gachon":"경기권","가천":"경기권","seoultech":"서울권","서울과기":"서울권","kookmin":"서울권","국민":"서울권","ajou":"경기권","아주":"경기권","hongik":"서울권","홍익":"충청권","ssu":"서울권","숭실":"서울권","inha":"경기권","인하":"경기권","sejong":"서울권","세종":"서울권","kau":"경기권","한국항공":"경기권","sookmyung":"서울권","숙명여":"서울권","knu":"영남권","경북":"영남권","kw":"서울권","광운":"서울권","dankook":"경기권","단국":"충청권","hanyang_erica":"경기권","sungshin":"서울권","성신여":"서울권","myongji":"경기권","명지":"서울권","sangmyung":"서울권","상명":"충청권","incheon":"경기권","인천":"경기권","cnu":"충청권","충남":"충청권","dongduk":"서울권","동덕여":"서울권","swu":"서울권","서울여":"서울권","cbnu":"충청권","충북":"충청권","syu":"서울권","삼육":"서울권","tukorea":"경기권","한국공학":"경기권","duksung":"서울권","덕성여":"서울권","jbnu":"호남권","전북":"호남권","korea_sejong":"충청권","suwon":"경기권","수원":"경기권","hansung":"서울권","한성":"서울권","kangnam":"경기권","강남":"경기권","u_90ec68":"강원권","한림":"강원권","u_2bf595":"경기권","대진":"경기권","gnu":"영남권","경상국립":"영남권","sch":"충청권","순천향":"충청권","yonsei_mirae":"강원권","u_93a649":"호남권","제주":"호남권","u_64626c":"영남권","계명":"영남권","u_98d00a":"영남권","u_273baa":"서울권","감리교신학":"서울권","u_5160c8":"서울권","강서":"서울권","u_e639fd":"서울권","경기":"경기권","u_42f046":"서울권","u_d97a6d":"서울권","서경":"서울권","u_236166":"서울권","서울교육":"서울권","u_c5b6de":"서울권","서울기독":"서울권","u_0cc8f3":"서울권","서울한영":"서울권","u_5fe870":"서울권","성공회":"서울권","u_3ade41":"서울권","장로회신학":"서울권","u_9c66e6":"서울권","한국성서":"서울권","u_95134d":"경기권","가톨릭":"경기권","u_a3d6c9":"경기권","u_029a0c":"경기권","경동":"경기권","u_ac8c42":"경기권","루터":"경기권","u_80f72f":"경기권","서울신학":"경기권","u_92079e":"경기권","서울장신":"경기권","u_c1b82c":"경기권","성결":"경기권","u_dbaf0a":"경기권","신한":"경기권","u_f74b48":"경기권","신한대학교":"경기권","u_287f0e":"경기권","안양":"경기권","u_3a45b6":"경기권","용인":"경기권","u_52c7e5":"경기권","중앙대학교(다빈치/안성)":"경기권","u_7b8a60":"경기권","차의과학":"경기권","u_90e43a":"경기권","한경국립":"경기권","u_3ad3a0":"경기권","한세":"경기권","u_d62476":"경기권","한신":"경기권","u_730c2f":"경기권","협성":"경기권","u_a0154a":"경기권","화성의과학":"경기권","u_f2d708":"충청권","가톨릭꽃동네":"충청권","u_961264":"충청권","u_f6d4ea":"충청권","건양":"충청권","u_3d88c5":"충청권","u_e1bbe0":"충청권","공주교육":"충청권","u_36175c":"충청권","국립공주":"충청권","u_88dea9":"충청권","국립한국교통":"충청권","u_ca4a13":"충청권","극동":"충청권","u_e87e4e":"충청권","금강":"충청권","u_2eb99c":"충청권","나사렛":"충청권","u_da56de":"충청권","남서울":"충청권","u_c98d85":"충청권","u_e28668":"충청권","대전":"충청권","u_044486":"충청권","목원":"충청권","u_f1afd1":"충청권","백석":"충청권","u_9de80c":"충청권","u_d5c57c":"충청권","서원":"충청권","u_b67c3f":"충청권","선문":"충청권","u_97a5c0":"충청권","세명":"충청권","u_5733b9":"충청권","우송":"충청권","u_ffbca2":"충청권","유원":"충청권","u_0a02e3":"충청권","을지":"충청권","u_b7d8e8":"충청권","중부":"충청권","u_1f45bd":"충청권","중원":"충청권","u_b04cea":"충청권","청운":"충청권","u_3cf68a":"충청권","청주교육":"충청권","u_eed60c":"충청권","청주":"충청권","u_6edd0c":"충청권","한국교원":"충청권","u_4879fb":"충청권","한국기술교육":"충청권","u_f602b2":"충청권","한남":"충청권","u_ebd3de":"충청권","한밭":"충청권","u_600f5a":"충청권","한서":"충청권","u_daf0e3":"충청권","u_fb1315":"영남권","가야":"영남권","u_9624b7":"영남권","경남":"영남권","u_dc2990":"영남권","경성":"영남권","u_3703dd":"영남권","경운":"영남권","u_2d8e37":"영남권","경일":"영남권","u_aa3a1a":"영남권","고신":"영남권","u_df09bb":"영남권","국립경국":"영남권","u_528241":"영남권","국립금오공과":"영남권","u_824eb4":"영남권","국립부경":"영남권","u_ed6d8f":"영남권","국립창원":"영남권","u_6e4ce4":"영남권","국립한국해양":"영남권","u_7c7ba5":"영남권","김천":"영남권","u_e53cdc":"영남권","대구가톨릭":"영남권","u_7ef3bd":"영남권","대구교육":"영남권","u_36beab":"영남권","대구":"영남권","u_bb6431":"영남권","대구한의":"영남권","u_67c801":"영남권","동명":"영남권","u_f82416":"영남권","동서":"영남권","u_e729ea":"영남권","동아":"영남권","u_ff5d21":"영남권","동양":"영남권","u_ea327c":"영남권","동의":"영남권","u_6c58c1":"영남권","부산가톨릭":"영남권","u_51a496":"영남권","부산교육":"영남권","u_d7f9c5":"영남권","부산":"영남권","u_7c89a5":"영남권","부산외국어":"영남권","u_51adb2":"영남권","신라":"영남권","u_1c0d71":"영남권","영남":"영남권","u_de0dd3":"영남권","울산":"영남권","u_6f16a3":"영남권","위덕":"영남권","u_65e6aa":"영남권","인제":"영남권","u_ebb692":"영남권","창신":"영남권","u_1866fd":"영남권","한동":"영남권","u_662727":"호남권","광주교육":"호남권","u_e7babc":"호남권","광주":"호남권","u_ad6d77":"호남권","광주여자":"호남권","u_ea8f7c":"호남권","국립군산":"호남권","u_a548e6":"호남권","국립목포":"호남권","u_383db8":"호남권","국립목포해양":"호남권","u_88f318":"호남권","국립순천":"호남권","u_194481":"호남권","동신":"호남권","u_a959af":"호남권","목포가톨릭":"호남권","u_930b15":"호남권","예수":"호남권","u_b1cee5":"호남권","우석":"호남권","u_623270":"호남권","원광":"호남권","u_e6b7bf":"호남권","전남":"호남권","u_f1059a":"호남권","u_e56e20":"호남권","전주":"호남권","u_5e5ccd":"호남권","조선":"호남권","u_bb2d6f":"호남권","초당":"호남권","u_7f6be0":"호남권","호남":"호남권","u_288109":"강원권","가톨릭관동":"강원권","u_85c852":"강원권","강원":"강원권","u_6dc437":"강원권","u_414823":"강원권","상지":"강원권","u_9cc313":"강원권","한라":"강원권"};
 function p27NormUnivKey(name) {
   return String(name || '').replace(/\(.*?\)/g, '').replace(/대학교$/g, '').replace(/대$/g, '').trim();
@@ -3841,7 +3841,7 @@ function p27ApplyFilters(resetLimit) {
   if (kpi) {
     const stuTxt = stuMid != null ? `${stuMid.toFixed(2)}점 <span style="font-size:11px;color:var(--text-muted)">(${stu.min.toFixed(1)}~${stu.max.toFixed(1)})</span>` : '미입력';
     kpi.innerHTML = `
-      <div class="csat-kpi-box"><div class="k-lbl">내 기준 점수 (${metric === 'cum' ? '하위누백' : '4영역 환산'})</div><div class="k-val">${stuTxt}</div></div>
+      <div class="csat-kpi-box"><div class="k-lbl">내 기준 점수 (${metric === 'cum' ? '하위누백' : '국·수·탐 예상'})</div><div class="k-val">${stuTxt}</div></div>
       <div class="csat-kpi-box"><div class="k-lbl">필터 결과</div><div class="k-val">${rows.length.toLocaleString()}건</div></div>
       <div class="csat-kpi-box"><div class="k-lbl">안전 · 적정</div><div class="k-val" style="color:#0F766E;">${bandCounts[1].toLocaleString()} · <span style="color:#B45309;">${bandCounts[2].toLocaleString()}</span></div></div>
       <div class="csat-kpi-box"><div class="k-lbl">소신 · 도전</div><div class="k-val" style="color:#DC2626;">${bandCounts[3].toLocaleString()} · <span style="color:#7c3aed;">${bandCounts[4].toLocaleString()}</span></div></div>
@@ -3953,7 +3953,7 @@ function p27RenderSvgChart(items, stu, metric) {
     ${gridHtml}
     ${barsHtml}
     ${stuLines}
-    <text x="${pl}" y="14" font-size="10.5" font-weight="800" fill="var(--text-sub)">${metric === 'cum' ? '하위누적백분위 (100점 근접)' : '4영역 환산 점수 (100점 만점)'} · 상위 24건 표시</text>
+    <text x="${pl}" y="14" font-size="10.5" font-weight="800" fill="var(--text-sub)">${metric === 'cum' ? '하위누적백분위 (100점 근접)' : '국·수·탐 예상 점수 (100점 만점)'} · 상위 24건 표시</text>
   </svg>`;
 }
 
@@ -3979,7 +3979,7 @@ async function renderBriefPrint2027() {
   const sMax = s.boj?.max ?? mid;
   const sMin = s.boj?.min ?? mid;
 
-  // Build candidate buckets from pred_2027_cuts_v15.json
+  // Build candidate buckets from pred_2027_cuts_v15_5.json
   const bSafe = [], bFit = [], bBold = [], bReach = [];
   depts.forEach(d => {
     const bc = d.boj_cuts || {};
@@ -4027,7 +4027,7 @@ async function renderBriefPrint2027() {
     <line x1="${bx(sMax).toFixed(1)}" y1="24" x2="${bx(sMax).toFixed(1)}" y2="148" stroke="#10B981" stroke-width="1.2" stroke-dasharray="3,2"/>
     ${bubbles}
     <text x="${bx(mid).toFixed(1)}" y="13" font-size="9.5" font-weight="900" fill="#B45309" text-anchor="middle">내 중간 ${mid.toFixed(2)}</text>
-    <text x="340" y="169" font-size="9.5" font-weight="700" fill="#475569" text-anchor="middle">2027 예상 70%컷* (4영역 환산 점수 · 100점 만점)</text>
+    <text x="340" y="169" font-size="9.5" font-weight="700" fill="#475569" text-anchor="middle">2027 예상 70%컷* (국·수·탐 예상 점수 · 100점 만점)</text>
     <text x="14" y="88" font-size="9" font-weight="700" fill="#475569" transform="rotate(-90 14 88)" text-anchor="middle">70→90% 꼬리폭(%p)</text>
     <circle cx="485" cy="14" r="4" fill="#0F766E"/><text x="492" y="17" font-size="9" fill="#334155">안정</text>
     <circle cx="525" cy="14" r="4" fill="#B45309"/><text x="532" y="17" font-size="9" fill="#334155">적정</text>
@@ -4116,11 +4116,11 @@ async function renderBriefPrint2027() {
       </div>
       <div class="brief-kpi-row">
         <div class="brief-kpi"><div class="bk-l">학생 점수 · 최대 (가장 유리)</div><div class="bk-v">${sMax.toFixed(2)}점</div><div class="bk-s">상위 강점 반영비 대학 기준</div></div>
-        <div class="brief-kpi"><div class="bk-l">학생 점수 · 중간 (적정/기준)</div><div class="bk-v">${mid.toFixed(2)}점</div><div class="bk-s">표준 4영역 환산 기준점</div></div>
+        <div class="brief-kpi"><div class="bk-l">학생 점수 · 중간 (적정/기준)</div><div class="bk-v">${mid.toFixed(2)}점</div><div class="bk-s">표준 환산 예상 기준점</div></div>
         <div class="brief-kpi"><div class="bk-l">학생 점수 · 최소 (가장 불리)</div><div class="bk-v">${sMin.toFixed(2)}점</div><div class="bk-s">불리 반영비 적용 하단</div></div>
         <div class="brief-kpi"><div class="bk-l">2027 핵심 체크 플래그</div><div class="bk-v" style="font-size:12.5px;">영어 1등급 9.76%</div><div class="bk-s">${strat.flags.includes('ENG_GRADE1_CONGESTION') ? '동점 밀집 주의' : `적정 ${bFit.length} · 소신 ${bBold.length}건`}</div></div>
       </div>
-      <h4>1. 후보 대학·학과 버블 차트 (4영역 환산 70%컷* vs 70→90% 추합 꼬리폭)</h4>
+      <h4>1. 후보 대학·학과 버블 차트 (국·수·탐 예상 70%컷* vs 70→90% 추합 꼬리폭)</h4>
       <div class="brief-chart-box">${bubbleSvg}</div>
       <h4>2. 상·중·하(소신·적정·안정) 대표 배치 요약표 (2027 예상컷 DB 실시간)</h4>
       <table class="brief-tbl">
@@ -4430,7 +4430,7 @@ function renderScoreTierCardHtml(s) {
     cutSvg = `
       <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
         <div style="font-size:11.5px;color:var(--text-sub);margin-bottom:6px;">
-          내 4영역 환산 점수 범위(최소~최대) vs 2027 예측 ${predCnt}건 평균 등록선 <span style="color:var(--text-muted)">(70%컷* = 최종 등록자 10명 중 7등 위치)</span>
+          내 국·수·탐 예상 점수 범위(최소~최대) vs 2027 예측 ${predCnt}건 평균 등록선 <span style="color:var(--text-muted)">(70%컷* = 최종 등록자 10명 중 7등 위치)</span>
         </div>
         <svg id="myReportMiniGaugeSvg" viewBox="0 0 360 78" width="100%" style="max-width:560px;display:block;" role="img" aria-label="내 점수 최소·중간·최대 및 2027 예상컷 등록선 비교">
           <line x1="24" y1="39" x2="336" y2="39" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
@@ -6392,7 +6392,7 @@ function renderPred27CandleView(area) {
   const allDepts = populatePred27Selectors();
   const metric = STATE.pred27Metric;
   const isCum = metric === 'cum';
-  const metricLabel = isCum ? '하위누적백분위 (100점 근접 상위권)' : '4영역 환산 (100점 만점)';
+  const metricLabel = isCum ? '하위누적백분위 (100점 근접 상위권)' : '국·수·탐 예상 (100점 만점)';
   const selected = STATE.pred27Dept === '__ALL__'
     ? allDepts
     : allDepts.filter(d => String(d.dept_name) === STATE.pred27Dept);
@@ -6401,7 +6401,7 @@ function renderPred27CandleView(area) {
   const mini = document.getElementById('pred27ScoreMiniBadge');
   if (mini) {
     mini.innerHTML = stu
-      ? `내 점수 (${isCum ? '하위누백' : '4영역 환산'}): <span style="color:#10B981;">최대 ${stu.max.toFixed(2)}</span> · <span style="color:#D9A400;">중간 ${stu.mid.toFixed(2)}</span> · <span style="color:#64748B;">최소 ${stu.min.toFixed(2)}</span>`
+      ? `내 점수 (${isCum ? '하위누백' : '국·수·탐 예상'}): <span style="color:#10B981;">최대 ${stu.max.toFixed(2)}</span> · <span style="color:#D9A400;">중간 ${stu.mid.toFixed(2)}</span> · <span style="color:#64748B;">최소 ${stu.min.toFixed(2)}</span>`
       : `<span style="color:var(--text-muted);">내 점수 미입력 — 입력 시 최대·중간·최소 수평 횡선 표시</span>`;
   }
 
@@ -7288,7 +7288,7 @@ function updateBubbleFocusStatus() {
   const nodes = BUBBLE_STATE.nodes || [];
   const total = nodes.length;
   const focused = nodes.filter(isNodeFocused).length;
-  const metricTxt = BUBBLE_STATE.xMetric === 'cum' ? '하위누적백분위' : '4영역 환산';
+  const metricTxt = BUBBLE_STATE.xMetric === 'cum' ? '하위누적백분위' : '국·수·탐 예상';
   const predCnt = STATE.pred2027Data?.departments?.length || 0;
   const baseTxt = BUBBLE_STATE.unit === 'univ'
     ? `표시 ${total}개교 (2027 예상 70%컷* 연동 ${(STATE.pred2027Data?.metadata?.calibrated_univ_count || STATE.pred2027Data?.universities?.length || 0)}개교·${predCnt}건)`
@@ -7643,7 +7643,7 @@ async function updateBubbleView() {
       excludedCnt = raw.length - kept.length;
       raw = kept;
     }
-    const mLbl = BUBBLE_STATE.xMetric === 'cum' ? '하위누적백분위(100점 근접 상위권)' : '4영역 환산(100점 만점)';
+    const mLbl = BUBBLE_STATE.xMetric === 'cum' ? '하위누적백분위(100점 근접 상위권)' : '국·수·탐 예상(100점 만점)';
     subEl.textContent = BUBBLE_STATE.layout === 'beeswarm'
       ? `가로축: 2027 추정 합격선 ${mLbl} · 70%컷*=10명 중 7등 위치(상위 70% 등록선) · 클릭 시 대학 상세 이동`
       : '원 크기: 모집정원(면적 비례) · 색상: 권역별 · 원을 클릭하면 대학 상세로 이동합니다.';
@@ -7731,7 +7731,7 @@ async function updateBubbleView() {
       excludedCnt = raw.length - kept.length;
       raw = kept;
     }
-    const mLblD = BUBBLE_STATE.xMetric === 'cum' ? '하위누적백분위' : '4영역 환산';
+    const mLblD = BUBBLE_STATE.xMetric === 'cum' ? '하위누적백분위' : '국·수·탐 예상';
     subEl.textContent = BUBBLE_STATE.layout === 'beeswarm'
       ? `${univMeta ? univMeta.name : '선택 대학'} 학과별 분포 · 가로축: 2027 추정 합격선 ${mLblD} (70%컷*=10명 중 7등)`
       : `${univMeta ? univMeta.name : '선택 대학'} 학과별 규모 · 색상: 계열`;
@@ -7862,7 +7862,7 @@ function drawBubbleFrame() {
     ctx.textAlign = 'right';
     const axCap = BUBBLE_STATE.xMetric === 'cum'
       ? '2027 추정 합격선 · 하위누적백분위 (100점 근접 상위권) →'
-      : '2027 추정 합격선 · 4영역 환산 (우측 상위권) →';
+      : '2027 추정 합격선 · 국·수·탐 예상 (우측 상위권) →';
     ctx.fillText(axCap, W - ax.padR, H - 6);
   }
 
@@ -8029,7 +8029,7 @@ function showBubbleTooltip(n, px, py) {
   if (!tt || !stage || !n) return;
   const univName = BUBBLE_STATE.unit === 'univ' ? n.title : n.subtitle;
   const logoHtml = getUnivLogoHtml(n.slug, univName, n.color, 26);
-  const scoreLabel = BUBBLE_STATE.xMetric === 'cum' ? '2027 예상 70%컷* (하위누백)' : '2027 예상 70%컷* (4영역 환산)';
+  const scoreLabel = BUBBLE_STATE.xMetric === 'cum' ? '2027 예상 70%컷* (하위누백)' : '2027 예상 70%컷* (국·수·탐 예상)';
   const scoreTxt = n.score !== null && Number.isFinite(n.score) ? `${n.score.toFixed(2)}` : '집계 보류';
   const bothTxt = (n.scoreBoj != null && n.scoreCum != null) ? `보정 ${n.scoreBoj.toFixed(2)} · 하위누백 ${n.scoreCum.toFixed(2)}` : scoreTxt;
   const rows = [];
@@ -8160,7 +8160,7 @@ document.addEventListener('DOMContentLoaded', initApp);
 </script>
 <div id="appToast" style="position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:#111827;color:#FFC600;border:1px solid #FFC600;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:800;z-index:200;display:none;box-shadow:0 10px 30px rgba(0,0,0,0.3);"></div>
 <script>
-// Single Source of Truth dynamic university count binder (v4.3.32)
+// Single Source of Truth dynamic university count binder (v4.3.33)
 (function() {
   window.JESUABY_COUNTS = {
     total: 191,
@@ -8184,7 +8184,7 @@ document.addEventListener('DOMContentLoaded', initApp);
   Promise.allSettled([
     fetch('data/bollinger_index.json?v=' + ver).then(r => r.ok ? r.json() : null),
     fetch('data/candle_all.json?v=' + ver).then(r => r.ok ? r.json() : null),
-    fetch('data/pred_2027_cuts_v15.json?v=' + ver).then(r => r.ok ? r.json() : null)
+    fetch('data/pred_2027_cuts_v15_5.json?v=' + ver).then(r => r.ok ? r.json() : null)
   ]).then(([biRes, caRes, p4Res]) => {
     if (biRes.status === 'fulfilled' && biRes.value) {
       if (biRes.value.total_univs) window.JESUABY_COUNTS.total = biRes.value.total_univs;
@@ -8218,7 +8218,7 @@ document.addEventListener('DOMContentLoaded', initApp);
 
       var frame = document.getElementById('jeongsiSpecialHomeFrame');
       if (mode === 'jeongsi_special' && frame) {
-        frame.src = 'jeongsi_home.html?v=4332';
+        frame.src = 'jeongsi_home.html?v=4333';
       }
 
       var origSwitchView = window.switchView;
@@ -8228,7 +8228,7 @@ document.addEventListener('DOMContentLoaded', initApp);
           var res = origSwitchView.apply(this, arguments);
           if (mode === 'jeongsi_special' && frame && (view === 'home' || !view)) {
             if (!frame.getAttribute('src') || frame.getAttribute('src') === 'about:blank') {
-              frame.src = 'jeongsi_home.html?v=4332';
+              frame.src = 'jeongsi_home.html?v=4333';
             }
           }
           return res;

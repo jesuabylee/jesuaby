@@ -68,7 +68,7 @@
       var s = JSON.parse(raw);
       if (s && s.avg) {
         var el = document.getElementById('jesuaby-myscore-pill');
-        el.textContent = '내 입력 점수(참고용): 4영역 환산 평균 ' + Number(s.avg).toFixed(2) + '점 (영어 ' + (s.eng || '-') + '등급 · ' + (s.track || '전체') + ')';
+        el.textContent = '내 입력 점수(참고용): 국·수·탐 예상 평균 ' + Number(s.avg).toFixed(2) + '점 (영어 ' + (s.eng || '-') + '등급 · ' + (s.track || '전체') + ')';
       }
     }
   } catch(e){}

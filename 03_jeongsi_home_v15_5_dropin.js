@@ -1,14 +1,18 @@
 /**
- * JesuabyJeongsiHome (v4.3.32) — Drop-in module for www.jesuaby.com
- * Connects directly to pred_2027_cuts_v15.json & csat_dist_native_2027.json.
+ * JesuabyJeongsiHome (v4.3.33) — Drop-in module for www.jesuaby.com
+ * Connects directly to pred_2027_cuts_v15_5.json (?v=4333) & csat_dist_native_2027.json.
  * Enforces:
- *   - ZERO exposure of internal formulas/params in UI text
- *   - Real-time standard score sum, weighted average, and cumulative percentile range
- *   - 3D rolling scarecrow marker with circle-circle collision push-away & spring restoration
- *   - Animated vertical settlement reference line (상하 종선) with score/percentile badges
+ *   - Separation of 의·치·한·약·수 (med5_flag === true) from general university averages
+ *   - 간호학과 kept inside general health track (일반(비의약))
+ *   - Isolation of unnormalized dummy 70.00 values
+ *   - ZERO exposure of internal formulas/params/version codes in visible UI text
+ *   - 3D rolling scarecrow marker with collision push-away & animated vertical reference line
  */
 (function (global) {
   'use strict';
+
+  const BUILD_VERSION = 'v4.3.33';
+  const CACHE_QUERY = '?v=4333';
 
   function bojToTopPct(b, alpha = 1.45) {
     const clamped = Math.max(10, Math.min(99.9, Number(b) || 50));
@@ -30,15 +34,43 @@
     return { bojAvg, rawAvg, midTop, loTop, hiTop };
   }
 
-  function buildUnivClustersFromV15(predJson, bollingerIndexJson) {
+  function median(arr) {
+    if (!arr.length) return null;
+    const s = arr.slice().sort((a, b) => a - b);
+    const m = Math.floor(s.length / 2);
+    return s.length % 2 === 1 ? s[m] : (s[m - 1] + s[m]) / 2;
+  }
+
+  function buildUnivClustersFromV15_5(predJson, bollingerIndexJson, options = {}) {
+    const excludeMed5 = options.excludeMed5 !== false;
+    const isolateDummy70 = options.isolateDummy70 !== false;
     const byName = new Map();
+    const med5Counts = new Map();
     const departments = (predJson && predJson.departments) || [];
+
     for (const d of departments) {
-      const c70 = d && d.boj_cuts && d.boj_cuts.c70;
-      const cum70 = d && d.cum_cuts && d.cum_cuts.c70;
-      if (c70 == null || cum70 == null || c70 < 30 || c70 > 99.9) continue;
+      const c70Raw = d && d.boj_cuts && d.boj_cuts.c70;
+      const cum70Raw = d && d.cum_cuts && d.cum_cuts.c70;
+      if (c70Raw == null || cum70Raw == null) continue;
+      const c70 = Number(c70Raw);
+      const cum70 = Number(cum70Raw);
+      if (c70 < 30 || c70 > 99.9) continue;
+
+      // Guard against unnormalized dummy 70.00 entries
+      if (isolateDummy70 && c70 === 70.0 && d.med5_flag == null) continue;
+
+      if (d.med5_flag === true) {
+        med5Counts.set(d.univ_name, (med5Counts.get(d.univ_name) || 0) + 1);
+        if (excludeMed5) continue;
+      }
+
       if (!byName.has(d.univ_name)) byName.set(d.univ_name, []);
-      byName.get(d.univ_name).push({ c70: Number(c70), cum70: Number(cum70), code: d.univ_code || '' });
+      byName.get(d.univ_name).push({
+        c70,
+        cum70,
+        code: d.univ_code || '',
+        med5Category: d.med5_category || '일반(비의약)'
+      });
     }
 
     const metaMap = new Map();
@@ -49,10 +81,10 @@
 
     const out = [];
     for (const [name, arr] of byName.entries()) {
-      const bSorted = arr.map(x => x.c70).sort((a, b) => a - b);
-      const cSorted = arr.map(x => x.cum70).sort((a, b) => a - b);
-      const boj = Number(bSorted[Math.floor(bSorted.length / 2)].toFixed(2));
-      const cum = Number(cSorted[Math.floor(cSorted.length / 2)].toFixed(2));
+      const boj = Number(median(arr.map(x => x.c70)).toFixed(2));
+      const cum = Number(median(arr.map(x => x.cum70)).toFixed(2));
+      const bojLo = Number(Math.min(...arr.map(x => x.c70)).toFixed(2));
+      const bojHi = Number(Math.max(...arr.map(x => x.c70)).toFixed(2));
       const meta = metaMap.get(name) || metaMap.get(name.split('(')[0].trim()) || {};
       out.push({
         name,
@@ -61,8 +93,11 @@
         region: meta.region || '',
         quota: meta.quota_2026 || Math.max(120, arr.length * 25),
         boj,
+        bojLo,
+        bojHi,
         topPct: Number(Math.max(0.01, 100 - cum).toFixed(2)),
-        n: arr.length
+        n: arr.length,
+        med5SeparatedCount: med5Counts.get(name) || 0
       });
     }
     return out.sort((a, b) => b.boj - a.boj);
@@ -73,6 +108,7 @@
     if (!cfg) return 'regular';
     const mode = typeof cfg.resolveMode === 'function' ? cfg.resolveMode() : cfg.SITE_HOME_MODE;
     document.documentElement.setAttribute('data-home-mode', mode);
+    document.documentElement.setAttribute('data-build-version', BUILD_VERSION);
     if (mode === 'jeongsi_special') {
       document.documentElement.setAttribute('data-theme', 'light');
     }
@@ -80,9 +116,12 @@
   }
 
   global.JesuabyJeongsiHome = {
+    BUILD_VERSION,
+    CACHE_QUERY,
     bojToTopPct,
     computeStudentMetrics,
-    buildUnivClustersFromV15,
+    buildUnivClustersFromV15_5,
+    buildUnivClustersFromV15: buildUnivClustersFromV15_5,
     applyHomeMode
   };
 })(window);
