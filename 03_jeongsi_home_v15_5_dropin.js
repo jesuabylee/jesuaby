@@ -1,6 +1,6 @@
 /**
- * JesuabyJeongsiHome (v4.3.33) — Drop-in module for www.jesuaby.com
- * Connects directly to pred_2027_cuts_v15_5.json (?v=4333) & csat_dist_native_2027.json.
+ * JesuabyJeongsiHome (v4.3.34) — Drop-in module for www.jesuaby.com
+ * Connects directly to pred_2027_cuts_v16_2.json (?v=4334) & csat_dist_native_2027.json.
  * Enforces:
  *   - Separation of 의·치·한·약·수 (med5_flag === true) from general university averages
  *   - 간호학과 kept inside general health track (일반(비의약))
@@ -11,8 +11,8 @@
 (function (global) {
   'use strict';
 
-  const BUILD_VERSION = 'v4.3.33';
-  const CACHE_QUERY = '?v=4333';
+  const BUILD_VERSION = 'v4.3.34';
+  const CACHE_QUERY = '?v=4334';
 
   function bojToTopPct(b, alpha = 1.45) {
     const clamped = Math.max(10, Math.min(99.9, Number(b) || 50));
