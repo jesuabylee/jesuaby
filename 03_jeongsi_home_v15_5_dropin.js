@@ -1,6 +1,6 @@
 /**
- * JesuabyJeongsiHome (v4.3.34) — Drop-in module for www.jesuaby.com
- * Connects directly to pred_2027_cuts_v16_2.json (?v=4334) & csat_dist_native_2027.json.
+ * JesuabyJeongsiHome (v4.3.35) — Drop-in module for www.jesuaby.com
+ * Connects directly to pred_2027_cuts_v16_2.json (?v=4335) & csat_dist_native_2027.json.
  * Enforces:
  *   - Separation of 의·치·한·약·수 (med5_flag === true) from general university averages
  *   - 간호학과 kept inside general health track (일반(비의약))
@@ -11,25 +11,41 @@
 (function (global) {
   'use strict';
 
-  const BUILD_VERSION = 'v4.3.34';
-  const CACHE_QUERY = '?v=4334';
+  const BUILD_VERSION = 'v4.3.35';
+  const CACHE_QUERY = '?v=4335';
 
-  function bojToTopPct(b, alpha = 1.45) {
+  const S2_POLY7_MU = 61.8381;
+  const S2_POLY7_SIGMA = 26.7031;
+  const S2_POLY7_COEFFS_DESC = [
+    0.0005622671194875172,
+    0.0012693834271957259,
+    -0.002123450881222316,
+    3.857820978349353e-06,
+    0.007390229416950683,
+    -0.06525699207591491,
+    -0.3205673473874305,
+    0.561008075219154
+  ];
+  function bojToTopPct(b) {
     const clamped = Math.max(10, Math.min(99.9, Number(b) || 50));
-    const cumLow = 100 * (1 - Math.pow((100 - clamped) / 100, alpha));
-    return Math.max(0.05, Math.min(99.5, 100 - cumLow));
+    const z = (clamped - S2_POLY7_MU) / S2_POLY7_SIGMA;
+    let val = 0;
+    for (let i = 0; i < S2_POLY7_COEFFS_DESC.length; i++) {
+      val = val * z + S2_POLY7_COEFFS_DESC[i];
+    }
+    return Math.max(0.05, Math.min(99.5, val * 100));
   }
 
-  function computeStudentMetrics({ korPct, mathPct, tam1Pct, tam2Pct, engGrade, alpha = 1.45 }) {
+  function computeStudentMetrics({ korPct, mathPct, tam1Pct, tam2Pct, engGrade, useS2 = true }) {
     const tamAvg = (tam1Pct + tam2Pct) / 2;
     const rawAvg = (korPct + mathPct + tamAvg) / 3;
     const engAdj = engGrade <= 1 ? 0.35 : (engGrade === 2 ? 0 : -Math.min(6.5, (engGrade - 2) * 1.15));
     const bojAvg = Math.round(Math.max(35.0, Math.min(99.5, rawAvg + engAdj)) * 100) / 100;
 
     const spread = Math.max(0.45, Math.min(2.2, (100 - bojAvg) * 0.045));
-    const midTop = bojToTopPct(bojAvg, alpha);
-    const loTop = Math.min(midTop, bojToTopPct(Math.min(99.6, bojAvg + spread * 1.1), alpha));
-    const hiTop = Math.max(midTop, bojToTopPct(Math.max(25, bojAvg - spread * 1.1), alpha));
+    const midTop = bojToTopPct(bojAvg);
+    const loTop = Math.min(midTop, bojToTopPct(Math.min(99.6, bojAvg + spread * 1.1)));
+    const hiTop = Math.max(midTop, bojToTopPct(Math.max(25, bojAvg - spread * 1.1)));
 
     return { bojAvg, rawAvg, midTop, loTop, hiTop };
   }
