@@ -1,5 +1,5 @@
 /**
- * www.jesuaby.com Homepage Mode Switch Configuration (v4.3.35)
+ * www.jesuaby.com Homepage Mode Switch Configuration (v4.3.36)
  * Data Update: Replaced v15_5 with pred_2027_cuts_v16_2.json (2026-12-29, Track 1 v2 + Track 2 merged)
  * Purpose: Safe toggle between Jeongsi Special Front Page and Regular Mode (v4.3.31 backup)
  * Rollback options:
@@ -7,8 +7,8 @@
  *   - Regular mode after Jeongsi deadline: change SITE_HOME_MODE to 'regular' (v4.3.31 backup)
  */
 window.JESUABY_HOME_CONFIG = {
-  BUILD_VERSION: 'v4.3.35',
-  CACHE_QUERY: '?v=4335',
+  BUILD_VERSION: 'v4.3.36',
+  CACHE_QUERY: '?v=4336',
 
   // 'jeongsi_special' | 'regular'
   SITE_HOME_MODE: 'jeongsi_special',
@@ -30,12 +30,12 @@ window.JESUABY_HOME_CONFIG = {
 
   // Authoritative 2027 prediction dataset (v16_2)
   DATA_SOURCES: {
-    predCutsJson: 'data/pred_2027_cuts_v16_2.json?v=4335',
+    predCutsJson: 'data/pred_2027_cuts_v16_2.json?v=4336',
     predCutsDriveId: '1EHM0iWmcfim-CMfAbvglWeY1chghEUKm',
     masterWorkbook: '2026_2027_단일마스터_v5_6_변형플래그정규화.xlsx',
     masterWorkbookDriveId: '1H5cPRvHYbUkSdQPydz0tpmk4qG3IOkn3',
-    csatDistJson: 'data/csat_dist_native_2027.json?v=4335',
-    bollingerIndexJson: 'data/bollinger_index.json?v=4335'
+    csatDistJson: 'data/csat_dist_native_2027.json?v=4336',
+    bollingerIndexJson: 'data/bollinger_index.json?v=4336'
   },
 
   // Feature flags active in 'jeongsi_special' mode (unchanged from v4.3.32)

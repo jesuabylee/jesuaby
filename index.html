@@ -1416,8 +1416,8 @@ html, body { max-width: 100%; overflow-x: hidden; }
   .brief-chart-box, .rep-table, .brief-tbl, .yt-banner-box, .brief-disclaimer { break-inside:avoid; page-break-inside:avoid; }
 }
 </style>
-  <script src="01_site_home_mode_config.js?v=4335"></script>
-  <script src="03_jeongsi_home_v15_5_dropin.js?v=4335"></script>
+  <script src="01_site_home_mode_config.js?v=4336"></script>
+  <script src="03_jeongsi_home_v15_5_dropin.js?v=4336"></script>
   <script>
     (function() {
       var mode = (window.JESUABY_HOME_CONFIG && typeof window.JESUABY_HOME_CONFIG.resolveMode === 'function')
@@ -2607,7 +2607,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
 <div id="candleTooltip" class="candle-tooltip" role="tooltip"></div>
 
 <script>
-const JESUABY_VER = '4333';
+const JESUABY_VER = '4336';
 const vUrl = (p) => p.includes('?') ? p : `${p}?v=${JESUABY_VER}`;
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.getRegistrations()
@@ -4414,7 +4414,7 @@ function renderScoreTierCardHtml(s) {
   if (!s || !s.boj || !s.cum) return '';
   const stdTxt = s.simpleStdSum !== null ? `${s.simpleStdSum.toFixed(0)}점` : '미입력';
   const predCnt = STATE.pred2027Data && Array.isArray(STATE.pred2027Data.departments) ? STATE.pred2027Data.departments.length : 0;
-  // 2027 예상컷 전체 평균 비교(4영역 환산/하위누백) — 70%컷은 상위 70% 등록선(10명 중 7등)
+  // 2027 예상컷 전체 평균 비교(국·수·탐 예상/하위누백) — 70%컷은 상위 70% 등록선(10명 중 7등)
   let cutSvg = '';
   if (predCnt > 0) {
     const depts = STATE.pred2027Data.departments;
@@ -7069,7 +7069,7 @@ const BUBBLE_STATE = {
   metric: 'quota',     // 'quota' (Stage 1)
   selectedUnivSlug: 'snu',
   regionFilter: 'ALL',
-  xMetric: 'boj',      // 'boj' (4영역 환산) | 'cum' (하위누적백분위)
+  xMetric: 'boj',      // 'boj' (국·수·탐 예상) | 'cum' (하위누적백분위)
   focusField: 'ALL',   // 'ALL' | '인문' | '사회상경' | '자연' | '공학' | '의약' | '예체능'
   focusQuery: '',      // 대학·학과 키워드 포커스
   focusNearStudent: false,
@@ -8160,7 +8160,7 @@ document.addEventListener('DOMContentLoaded', initApp);
 </script>
 <div id="appToast" style="position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:#111827;color:#FFC600;border:1px solid #FFC600;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:800;z-index:200;display:none;box-shadow:0 10px 30px rgba(0,0,0,0.3);"></div>
 <script>
-// Single Source of Truth dynamic university count binder (v4.3.35)
+// Single Source of Truth dynamic university count binder (v4.3.36)
 (function() {
   window.JESUABY_COUNTS = {
     total: 191,
@@ -8180,7 +8180,7 @@ document.addEventListener('DOMContentLoaded', initApp);
     });
   }
   window.applyJesuabyCounts = applyCounts;
-  const ver = typeof JESUABY_VER !== 'undefined' ? JESUABY_VER : '4335';
+  const ver = typeof JESUABY_VER !== 'undefined' ? JESUABY_VER : '4336';
   Promise.allSettled([
     fetch('data/bollinger_index.json?v=' + ver).then(r => r.ok ? r.json() : null),
     fetch('data/candle_all.json?v=' + ver).then(r => r.ok ? r.json() : null),
@@ -8218,7 +8218,7 @@ document.addEventListener('DOMContentLoaded', initApp);
 
       var frame = document.getElementById('jeongsiSpecialHomeFrame');
       if (mode === 'jeongsi_special' && frame) {
-        frame.src = 'jeongsi_home.html?v=4335';
+        frame.src = 'jeongsi_home.html?v=4336';
       }
 
       var origSwitchView = window.switchView;
@@ -8228,7 +8228,7 @@ document.addEventListener('DOMContentLoaded', initApp);
           var res = origSwitchView.apply(this, arguments);
           if (mode === 'jeongsi_special' && frame && (view === 'home' || !view)) {
             if (!frame.getAttribute('src') || frame.getAttribute('src') === 'about:blank') {
-              frame.src = 'jeongsi_home.html?v=4335';
+              frame.src = 'jeongsi_home.html?v=4336';
             }
           }
           return res;
